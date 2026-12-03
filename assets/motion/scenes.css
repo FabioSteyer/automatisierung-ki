@@ -1,0 +1,168 @@
+/* Projektszenen. Jede Szene liest nur --scene (0 bis 1); ohne den Wert gilt 1, also der fertige Endzustand. */
+
+.scene-track { grid-area: visual; min-inline-size: 0; }
+.scene-track > [data-chapter-scene] { transform-origin: top center; }
+/* The reading column follows the document even as the drawing enters. */
+body[data-home-page] [data-scroll-story][data-story-motion="active"] .scene-track + .project-chapter-copy { transform: none; }
+
+@media screen and (width > 64rem) {
+  /* Grid items are centred. A leading margin shifts the copy centre by half its size. */
+  .project-chapter:has(> .scene-track) > .project-chapter-copy { margin-block-start: var(--scene-copy-lead, 0px); }
+  .project-chapter-copy[data-copy-fit] { line-height: 1.35; }
+  .project-chapter-copy[data-copy-fit] > * { margin-block: 0; }
+  .project-chapter-copy[data-copy-fit] > * + * { margin-block-start: clamp(.3rem, 1vh, .65rem); }
+  .project-chapter-copy[data-copy-fit] .project-benefit { line-height: 1.42; }
+  .project-chapter-copy[data-copy-fit="comfortable"] h3 { font-size: clamp(1.75rem, min(4vw, 6vh), 4rem); }
+  .project-chapter-copy[data-copy-fit="comfortable"] :is(.project-benefit, .project-role) { font-size: clamp(1rem, 2.4vh, 1.2rem); }
+  .project-chapter-copy[data-copy-fit] .project-role { line-height: 1.4; }
+  .project-chapter-copy[data-copy-fit="spacing"] { margin-inline: max(-1vw, -1rem); }
+  .project-chapter-copy[data-copy-fit="compact"] { max-inline-size: none; margin-inline: max(-3.65vw, -2.5rem); }
+  .project-chapter-copy[data-copy-fit="compact"] > * + * { margin-block-start: .15rem; }
+  .project-chapter-copy[data-copy-fit="compact"] > .eyebrow { display: inline-block; margin-inline-end: .6rem; }
+  .project-chapter-copy[data-copy-fit="compact"] h3 { font-size: clamp(1.5rem, 5vh, 2.6rem); }
+  .project-chapter-copy[data-copy-fit="compact"] :is(.project-benefit, .project-role) { font-size: 1rem; line-height: 1.25; }
+}
+
+@media screen and (width <= 64rem) {
+  .project-chapter:has(> .scene-track) { grid-template-areas: "visual" "copy"; }
+}
+
+@media screen and (max-height: 700px) {
+  .scene-track > [data-chapter-scene] { min-block-size: 0; padding: clamp(.75rem, 2vh, 1.25rem); }
+  .scene-track .scene-art { max-block-size: 57vh; }
+}
+
+@media print {
+  .scene-track { block-size: auto !important; }
+  .scene-track > [data-chapter-scene] { translate: none !important; scale: none !important; }
+}
+
+/* Gemeinsame Bausteine der gezeichneten Szenen: Flächen mit Verlauf, feine Kanten, weiche Schatten, Leuchtpunkte. */
+.scene-art { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.scene-art text { fill: var(--chapter-ink); font-weight: 600; }
+.scene-art .art-label { fill: color-mix(in srgb, var(--chapter-ink) 84%, transparent); font-size: 15px; letter-spacing: .03em; text-anchor: middle; }
+.scene-art .art-kicker { fill: color-mix(in srgb, var(--chapter-ink) 68%, transparent); font-size: 12px; letter-spacing: .04em; }
+.scene-art .art-num { fill: color-mix(in srgb, var(--chapter-ink) 56%, transparent); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.scene-art .on-acc { fill: var(--signal-result); }
+.art-dot { fill: color-mix(in srgb, var(--chapter-ink) 28%, transparent); }
+.art-hair { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 14%, transparent); stroke-width: 1; }
+.art-row { fill: color-mix(in srgb, var(--chapter-ink) 5%, transparent); }
+.art-flow { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 40%, transparent); stroke-dasharray: 2 7; stroke-linecap: round; stroke-width: 2; }
+.art-glyph { fill: none; stroke: var(--chapter-ink); stroke-linecap: round; stroke-width: 2.2; }
+.art-check { fill: none; stroke: var(--signal-result); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4; }
+.art-ghost { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 45%, transparent); stroke-width: 1.2; }
+.art-slot { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 34%, transparent); stroke-dasharray: 3 4; stroke-width: 1.2; }
+.s-card1 { stop-color: color-mix(in srgb, var(--chapter-surface) 94%, var(--chapter-accent)); }
+.s-card2 { stop-color: color-mix(in srgb, var(--chapter-surface) 78%, var(--signal-panel)); }
+.s-edge1 { stop-color: color-mix(in srgb, var(--chapter-accent) 80%, transparent); }
+.s-edge2 { stop-color: color-mix(in srgb, var(--chapter-accent) 14%, transparent); }
+.s-acc1 { stop-color: color-mix(in srgb, var(--chapter-accent) 82%, var(--signal-bg)); }
+.s-acc2 { stop-color: color-mix(in srgb, var(--chapter-accent) 54%, var(--signal-bg)); }
+.s-warn1 { stop-color: color-mix(in srgb, var(--signal-question) 86%, var(--signal-bg)); }
+.s-warn2 { stop-color: color-mix(in srgb, var(--signal-question) 58%, var(--signal-bg)); }
+.s-soft1 { stop-color: color-mix(in srgb, var(--chapter-ink) 32%, transparent); }
+.s-soft2 { stop-color: color-mix(in srgb, var(--chapter-ink) 9%, transparent); }
+.s-ink1 { stop-color: color-mix(in srgb, var(--chapter-ink) 70%, transparent); }
+.s-ink2 { stop-color: color-mix(in srgb, var(--chapter-ink) 42%, transparent); }
+.s-glow1 { stop-color: var(--chapter-accent); stop-opacity: .3; }
+.s-glow2 { stop-color: var(--chapter-accent); stop-opacity: 0; }
+.s-dot { fill: color-mix(in srgb, var(--chapter-ink) 13%, transparent); }
+.s-shadow { flood-color: var(--signal-bg); flood-opacity: .26; }
+
+/* Szene 1, Ausschreibungen: Preise wandern aus der Preisdatei ins Verzeichnis, zwei Sonderfälle warten auf die Prüfung, am Ende die Freigabe. */
+.tender-row { --p: clamp(0, calc((var(--scene, 1) - (.04 + var(--k) * .095)) / .35), 1); }
+.tender-k0 { --k: 0; --dy: 113px; }
+.tender-k1 { --k: 1; --dy: 63px; }
+.tender-k2 { --k: 2; --dy: -37px; }
+.tender-k3 { --k: 3; --dy: -87px; }
+.tender-chip { opacity: calc(clamp(0, calc(var(--p) / .25), 1) * (1 - clamp(0, calc((var(--p) - .62) / .38), 1))); transform: translate(calc((1 - var(--p)) * -282px), calc((1 - var(--p)) * var(--dy))); }
+.tender-value { opacity: clamp(0, calc((var(--p) - .62) / .38), 1); }
+.tender-special { --flag: clamp(0, calc((var(--scene, 1) - var(--at)) / .15), 1); --release: clamp(0, calc((var(--scene, 1) - .8) / .17), 1); }
+.tender-s0 { --at: .36; }
+.tender-s1 { --at: .6; }
+.scene-art .tender-flag { fill: var(--signal-question); opacity: calc(var(--flag) * (1 - var(--release))); }
+.tender-checked { opacity: var(--release); }
+.tender-step-review { opacity: clamp(0, calc((var(--scene, 1) - .58) / .17), 1); }
+.tender-step-stamp { opacity: clamp(0, calc((var(--scene, 1) - .8) / .17), 1); }
+
+/* Szene 2, Bewerbungen: ein Radar findet Stellen, eine wird gewählt, Unterlagen entstehen, ein Mensch entscheidet. */
+.apply-scene, .docs-scene, .lanes-scene, .voice-scene { display: grid; gap: .8rem; }
+.apply-ring { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 18%, transparent); stroke-width: 1; }
+.apply-rim { stroke: color-mix(in srgb, var(--chapter-accent) 55%, transparent); stroke-width: 1.5; }
+.apply-sweep { transform: rotate(calc(var(--scene, 1) * 90deg)); transform-origin: 170px 200px; }
+.apply-wedge { opacity: .22; }
+.apply-hand { fill: none; stroke: var(--chapter-accent); stroke-linecap: round; stroke-width: 2; }
+.apply-dot { opacity: clamp(0, calc((var(--scene, 1) - (.04 + var(--i) * .045)) / .15), 1); }
+.apply-dot:not(.apply-hit) { fill: color-mix(in srgb, var(--chapter-ink) 58%, transparent); }
+.apply-d0 { --i: 0; }
+.apply-d1 { --i: 1; }
+.apply-d2 { --i: 2; }
+.apply-d3 { --i: 3; }
+.apply-d4 { --i: 4; }
+.apply-d5 { --i: 5; }
+.apply-match { opacity: clamp(0, calc((var(--scene, 1) - .36) / .16), 1); }
+.apply-match circle { fill: none; stroke: var(--chapter-accent); stroke-width: 2; }
+.apply-match .apply-echo { opacity: .4; stroke-width: 1; }
+.apply-wire { fill: none; stroke: var(--chapter-accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, calc((var(--scene, 1) - .42) / .24), 1)); stroke-linecap: round; stroke-width: 2; }
+.apply-doc { --in: clamp(0, calc((var(--scene, 1) - var(--at)) / .16), 1); opacity: var(--in); transform: translateY(calc((1 - var(--in)) * 6px)); }
+.apply-doc0 { --at: .55; }
+.apply-doc1 { --at: .62; }
+.apply-choice { opacity: clamp(0, calc((var(--scene, 1) - .81) / .17), 1); }
+
+/* Szene 4, Dokumentenverarbeitung: ein Stapel läuft durch die Weiche des Skripts und landet als geordnetes Raster. */
+.docs-token, .docs-cell { --p: clamp(0, calc((var(--scene, 1) - (.035 + var(--i) * .075)) / .42), 1); }
+.docs-i0 { --i: 0; }
+.docs-i1 { --i: 1; }
+.docs-i2 { --i: 2; }
+.docs-i3 { --i: 3; }
+.docs-i4 { --i: 4; }
+.docs-i5 { --i: 5; }
+.docs-sheet { opacity: calc(1 - .7 * clamp(0, calc((var(--scene, 1) - (.035 + var(--i, 9) * .075)) / .2), 1)); }
+.docs-cell { opacity: clamp(0, calc((var(--p) - .72) / .28), 1); }
+.docs-up { --way: -90px; }
+.docs-down { --way: 90px; }
+.docs-token { --a: clamp(0, calc(var(--p) / .44), 1); --b: clamp(0, calc((var(--p) - .44) / .315), 1); --c: clamp(0, calc((var(--p) - .755) / .245), 1); opacity: calc(clamp(0, calc(var(--p) / .22), 1) * (1 - clamp(0, calc((var(--p) - .72) / .28), 1))); transform: translate(calc(var(--a) * 200px + var(--b) * 110px + var(--c) * 64px), calc((var(--b) - var(--c)) * var(--way))); }
+.docs-scene .reuse-branch { opacity: clamp(0, calc((var(--scene, 1) - .87) / .12), 1); }
+
+/* Szene 5, Wissensbetrieb: zwei Bahnen laufen auf dieselbe Stelle zu, eine hält an, liest neu und schreibt danach. */
+.lanes-scene { --go-a: clamp(0, calc((var(--scene, 1) - .025) / .51), 1); --go-b: clamp(0, calc((var(--scene, 1) - .025) / .4), 1); --on-b: clamp(0, calc((var(--scene, 1) - .59) / .29), 1); }
+.lanes-pulse-a { opacity: calc(1 - clamp(0, calc((var(--scene, 1) - .535) / .14), 1)); transform: translate(calc(var(--go-a) * 286px), calc(var(--go-a) * 48px)); }
+.lanes-pulse-b { opacity: calc(1 - clamp(0, calc((var(--scene, 1) - .88) / .11), 1)); transform: translate(calc((var(--go-b) * .6 + var(--on-b) * .4) * 286px), calc((var(--go-b) * .6 + var(--on-b) * .4) * -94px)); }
+.lanes-stopmark { opacity: clamp(0, calc((var(--scene, 1) - .35) / .14), 1); }
+.lanes-stopring { stroke: var(--signal-question); stroke-width: 2.5; }
+.lanes-stopbar { fill: var(--signal-question); }
+.lanes-write-a { opacity: clamp(0, calc((var(--scene, 1) - .51) / .14), 1); }
+.lanes-write-b { opacity: clamp(0, calc((var(--scene, 1) - .85) / .13), 1); }
+.lanes-reread { opacity: clamp(0, calc((var(--scene, 1) - .46) / .14), 1); }
+.lanes-reread path { fill: none; stroke: var(--chapter-accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, calc((var(--scene, 1) - .46) / .22), 1)); stroke-linecap: round; stroke-width: 2; }
+.lanes-done { opacity: clamp(0, calc((var(--scene, 1) - .87) / .12), 1); }
+.lanes-scene .stop-branch { opacity: clamp(0, calc((var(--scene, 1) - .87) / .12), 1); }
+
+/* Szene 6, Sprachcoach: ein gesprochener Satz wird zu Text, der Fehler wird verbessert und wandert als Lernkarte in den Lernstand. */
+.voice-scene { --right: clamp(0, calc((var(--scene, 1) - .56) / .14), 1); }
+.voice-stand { fill: none; stroke: var(--chapter-ink); stroke-linecap: round; stroke-width: 2.5; }
+.voice-grille { fill: none; stroke: var(--signal-result); stroke-linecap: round; stroke-width: 1.5; opacity: .6; }
+.voice-bar { opacity: clamp(0, calc((var(--scene, 1) - (.04 + var(--j) * .018)) / .14), 1); }
+.voice-bar:nth-child(1) { --j: 0; }
+.voice-bar:nth-child(2) { --j: 1; }
+.voice-bar:nth-child(3) { --j: 2; }
+.voice-bar:nth-child(4) { --j: 3; }
+.voice-bar:nth-child(5) { --j: 4; }
+.voice-bar:nth-child(6) { --j: 5; }
+.voice-bar:nth-child(7) { --j: 6; }
+.voice-bar:nth-child(8) { --j: 7; }
+.voice-bar:nth-child(9) { --j: 8; }
+.voice-bar:nth-child(10) { --j: 9; }
+.voice-bar:nth-child(11) { --j: 10; }
+.voice-bar:nth-child(12) { --j: 11; }
+.voice-bar:nth-child(13) { --j: 12; }
+.voice-bar:nth-child(14) { --j: 13; }
+.voice-text { opacity: clamp(0, calc((var(--scene, 1) - .26) / .15), 1); }
+.voice-old { opacity: calc(1 - var(--right)); }
+.voice-wrong { opacity: clamp(0, calc((var(--scene, 1) - .42) / .12), 1); }
+.voice-right { opacity: var(--right); }
+.voice-deck { opacity: .55; }
+.voice-card { --in: clamp(0, calc((var(--scene, 1) - .63) / .34), 1); opacity: var(--in); transform: translate(calc((1 - var(--in)) * 26px), calc((1 - var(--in)) * -24px)) scale(calc(.92 + var(--in) * .08)); transform-box: fill-box; transform-origin: center; }
+.voice-scene .stop-branch { opacity: clamp(0, calc((var(--scene, 1) - .88) / .11), 1); }
+
+@media print { .tender-scene, .apply-scene, .docs-scene, .lanes-scene, .voice-scene { --scene: 1; } }

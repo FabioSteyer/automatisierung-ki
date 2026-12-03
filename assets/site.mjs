@@ -1,5 +1,7 @@
 import { initMotionCore } from './motion/core.mjs';
-import { initSignalField } from './motion/signal-field.mjs';
+import { initLightGuide } from './motion/light-guide.mjs';
+import { initJourney } from './motion/journey.mjs';
+import { initScenes } from './motion/scenes.mjs';
 
 export function resolveMotionPreference(stored, systemReduced) {
   if (stored === 'reduced' || stored === 'full') return stored;
@@ -754,8 +756,8 @@ export function resolveCoordinationTrace(mode) {
   ];
 }
 
-export function resolveCoordinationStepDuration(action) {
-  return action === 'write' ? 850 : 450;
+export function resolveCoordinationStepDuration(mode) {
+  return mode === 'safe' ? 1250 : 950;
 }
 
 export function initPortfolioHero(root, { reduced = false, windowObject = globalThis, IntersectionObserverCtor } = {}) {
@@ -942,46 +944,43 @@ export function initPortfolioShowcase(root, { reduced = false, windowObject = gl
       demo.dataset.runPhase = 'complete';
     };
 
+    const showEvent = (event, index) => {
+      clearProcesses();
+      syncEntries(event.stored);
+      demo.dataset.traceIndex = String(index);
+      const process = processes.find(candidate => candidate.dataset.process === event.process);
+      if (process) {
+        process.dataset.active = 'true';
+        process.querySelector('[data-process-state]').textContent = event.action === 'read' ? 'liest' : 'schreibt';
+      }
+      if (event.action === 'write') syncWriteFlow(event.process);
+    };
+
     const run = (mode) => {
       cancel(runTimer);
-      runTimer = null;
-      const state = syncMode(mode);
-      demo.dataset.run = String(Number(demo.dataset.run || 0) + 1);
       if (reduced) {
-        syncStatic(state.mode);
+        demo.dataset.run = String(Number(demo.dataset.run || 0) + 1);
+        syncStatic(mode);
         return;
       }
+
+      const state = syncMode(mode);
       const trace = resolveCoordinationTrace(state.mode);
       let index = 0;
-      demo.dataset.runPhase = 'running';
-      demo.dataset.traceIndex = '0';
-      syncEntries([]);
-      clearProcesses();
-
       const advance = () => {
         if (stopped) return;
-        if (index >= trace.length) {
-          syncEntries(state.entries);
-          clearProcesses('geschrieben');
-          demo.dataset.runPhase = 'complete';
-          runTimer = null;
-          return;
+        if (index === 0) {
+          demo.dataset.run = String(Number(demo.dataset.run || 0) + 1);
+          demo.dataset.runPhase = 'running';
         }
         const event = trace[index];
-        clearProcesses();
-        const process = processes.find((candidate) => candidate.dataset.process === event.process);
-        if (process) {
-          process.dataset.active = 'true';
-          const processState = process.querySelector('[data-process-state]');
-          if (processState) processState.textContent = event.action === 'read' ? 'liest' : 'schreibt';
-        }
-        if (event.action === 'write') {
-          syncEntries(event.stored);
-          syncWriteFlow(event.process);
-        }
         index += 1;
-        demo.dataset.traceIndex = String(index);
-        runTimer = schedule(advance, resolveCoordinationStepDuration(event.action));
+        showEvent(event, index);
+        if (index === trace.length) {
+          demo.dataset.runPhase = 'complete';
+          index = 0;
+        }
+        runTimer = schedule(advance, resolveCoordinationStepDuration(state.mode));
       };
       advance();
     };
@@ -997,7 +996,11 @@ export function initPortfolioShowcase(root, { reduced = false, windowObject = gl
       cleanups.push(() => replay.removeEventListener('click', handler));
     }
     syncStatic(demo.dataset.mode);
-    if (!reduced) runners.set(demo, () => run(demo.dataset.mode));
+    if (!reduced) {
+      runners.set(demo, () => {
+        if (runTimer == null) run(demo.dataset.mode);
+      });
+    }
     cleanups.push(() => {
       stopped = true;
       cancel(runTimer);
@@ -1159,8 +1162,11 @@ export function initSite({ documentRoot, documentBody, storage, mediaQuery, Inte
   let cases = initKnowledgeCase(documentBody, { reduced: value === 'reduced' });
   let portfolioHero = initPortfolioHero(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
   let portfolio = initPortfolioShowcase(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
-  let field = initSignalField({ canvas: documentBody.querySelector('[data-signal-field]'), reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
   let motion = initMotionCore({ documentRoot, windowObject, reduced: value === 'reduced' });
+  let scenes = initScenes({ documentBody, windowObject, reduced: value === 'reduced' });
+  let journey = initJourney({ documentRoot, documentBody, windowObject, reduced: value === 'reduced', entrance: true });
+  const startGuide = () => initLightGuide({ canvas: documentBody.querySelector('[data-light-guide]'), reduced: value === 'reduced', windowObject });
+  let guide = startGuide();
 
   button?.addEventListener('click', () => {
     value = toggleMotionPreference(value);
@@ -1181,12 +1187,16 @@ export function initSite({ documentRoot, documentBody, storage, mediaQuery, Inte
     portfolioHero = initPortfolioHero(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
     portfolio.disconnect();
     portfolio = initPortfolioShowcase(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
+    journey.disconnect();
     motion.disconnect();
     motion = initMotionCore({ documentRoot, windowObject, reduced: value === 'reduced' });
-    field.disconnect();
-    field = initSignalField({ canvas: documentBody.querySelector('[data-signal-field]'), reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
+    scenes.disconnect();
+    scenes = initScenes({ documentBody, windowObject, reduced: value === 'reduced' });
+    journey = initJourney({ documentRoot, documentBody, windowObject, reduced: value === 'reduced' });
+    guide.disconnect();
+    guide = startGuide();
   });
-  return { disconnect: () => { reveal.disconnect(); flows.disconnect(); previews.disconnect(); story.disconnect(); cases.disconnect(); portfolioHero.disconnect(); portfolio.disconnect(); field.disconnect(); motion.disconnect(); toTop.disconnect(); header.disconnect(); } };
+  return { disconnect: () => { reveal.disconnect(); flows.disconnect(); previews.disconnect(); story.disconnect(); cases.disconnect(); portfolioHero.disconnect(); portfolio.disconnect(); guide.disconnect(); journey.disconnect(); scenes.disconnect(); motion.disconnect(); toTop.disconnect(); header.disconnect(); } };
 }
 
 if (typeof document !== 'undefined') {

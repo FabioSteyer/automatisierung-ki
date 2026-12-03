@@ -1,4 +1,36 @@
-:root{--signal-bg:#101a3c;--signal-panel:#1a2752;--signal-path:#6d8dff;--signal-question:#ee5a95;--signal-result:#f4f6fb;--surface:var(--signal-result);--text:var(--signal-bg);--accent:var(--signal-path);--accent-soft:var(--signal-panel);--border:var(--signal-question);--space-1:.5rem;--space-2:.875rem;--space-3:1.25rem;--space-4:2rem;--space-5:3.5rem;--measure:76rem;color-scheme:light;font-family:"Aptos Display","Segoe UI",Arial,sans-serif}
+@font-face {
+  font-family: Barlow;
+  src: url("fonts/barlow/Barlow-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  src: url("fonts/barlow/Barlow-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  src: url("fonts/barlow/Barlow-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Barlow;
+  src: url("fonts/barlow/Barlow-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root{--signal-bg:#101a3c;--signal-panel:#1a2752;--signal-path:#6d8dff;--signal-question:#ee5a95;--signal-result:#f4f6fb;--surface:var(--signal-result);--text:var(--signal-bg);--accent:var(--signal-path);--accent-soft:var(--signal-panel);--border:var(--signal-question);--space-1:.5rem;--space-2:.875rem;--space-3:1.25rem;--space-4:2rem;--space-5:3.5rem;--measure:76rem;color-scheme:light;--font-sans:Barlow,"Segoe UI",Arial,sans-serif;--font-display:var(--font-sans);font-family:var(--font-sans)}
 
 *,*::before,*::after{box-sizing:border-box}
 
@@ -54,7 +86,16 @@ h3{font-size:1.25rem}p,li{max-width:72ch}.lead{font-size:clamp(1.15rem,3vw,1.45r
 
 .card-grid article,.project-card,.boundary-note{padding:clamp(1.1rem,4vw,2rem);border:1px solid var(--border)}
 
-.offer-card{position:relative;min-block-size:11rem;border-block-start:5px solid var(--text)!important}
+.offer-card {
+  position: relative;
+  min-block-size: 11rem;
+}
+.card-grid .offer-card {
+  border: 1px solid color-mix(in srgb, var(--signal-path) 30%, transparent);
+  border-block-start: 2px solid color-mix(in srgb, var(--signal-bg) 62%, transparent);
+  border-radius: .55rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--signal-result) 28%, transparent), transparent 80%);
+}
 
 
 .project-card{position:relative;display:flex;min-width:0;flex-direction:column;border-block-start:5px solid var(--accent)}
@@ -826,8 +867,8 @@ html[data-motion="reduced"]::view-transition-old(*),html[data-motion="reduced"]:
 .detail-product .process-caption {
   margin: 0 0 1rem;
   color: var(--signal-result);
-  font-size: .76rem;
-  font-weight: 850;
+  font-size: var(--label-size);
+  font-weight: 600;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
@@ -1330,3 +1371,37 @@ body:has(> .site-header[data-header="compact"]) { padding-block-start: var(--hea
 
 /* Farbkonzept F1: Schaltfläche in Saphir mit weißer Schrift */
 .button, .scene .button { border-color: #2748d0; background: #2748d0; color: #ffffff; }
+
+:root {
+  --measure: clamp(76rem, 85vw, 110rem);
+  --reading-size: clamp(1.0625rem, .97rem + .42vw, 1.48rem);
+  --lead-size: clamp(1.17rem, 1.03rem + .55vw, 1.65rem);
+  --control-size: clamp(.95rem, .89rem + .24vw, 1.16rem);
+  --label-size: clamp(.9rem, .86rem + .18vw, 1.05rem);
+}
+body { font-size: var(--reading-size); line-height: 1.55; }
+p { text-wrap: pretty; }
+main p + p { margin-block-start: .9em; }
+.site-header {
+  width: 100%;
+  margin-block-start: 0;
+  padding-inline: max(1rem, calc((100% - var(--measure)) / 2));
+  border: 0;
+  border-block-end: 1px solid var(--signal-panel);
+  background: linear-gradient(90deg, transparent, var(--signal-bg) 16% 84%, transparent), color-mix(in srgb, var(--signal-bg) 91%, transparent);
+}
+.site-nav, .footer-nav, .back-link, [data-motion-toggle],
+.flow-replay, .preview-replay, .case-controls button {
+  font-family: var(--font-sans);
+  font-size: var(--control-size);
+  font-weight: 600;
+}
+.eyebrow, .status { font-size: var(--label-size); font-weight: 600; }
+.lead, .hero-copy > p:not(.eyebrow) {
+  max-inline-size: 58ch;
+  font-size: var(--lead-size);
+  line-height: 1.55;
+}
+@media (min-width: 48rem) and (max-width: 65rem) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

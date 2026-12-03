@@ -1,0 +1,69 @@
+@font-face {
+  font-family: Geist;
+  src: url("Geist.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: Geist, "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  font-family: var(--font-sans);
+}
+
+/* Nur der äußere Rahmen der gemeinsamen Fläche lässt den Lichtleiter durch. */
+.project-chapter { --panel-fill: var(--chapter-surface); }
+.site-header, body[data-home-page] #kontakt,
+main .boundary-note, main [data-detail-product] { --panel-fill: var(--signal-bg); }
+.card-grid .offer-card, body[data-theme="light"][data-home-page] .scene-principle .process-flow li {
+  --panel-fill: var(--signal-result);
+}
+
+.project-chapter, .site-header, body[data-home-page] #kontakt,
+main .boundary-note, main [data-detail-product], .card-grid .offer-card,
+body[data-theme="light"][data-home-page] .scene-principle .process-flow li {
+  --rim: clamp(6px, .75vw, 12px);
+  --middle: calc(100% - var(--rim) - var(--rim));
+  --edge-stop: var(--panel-fill), transparent var(--rim);
+  /* Die Streifen teilen sich einen deckenden Kern. Die vier Eckfelder verbinden ihre Enden. */
+  background:
+    linear-gradient(to right, transparent, var(--panel-fill) var(--rim), var(--panel-fill) calc(100% - var(--rim)), transparent) center / 100% var(--middle) no-repeat,
+    linear-gradient(to bottom, transparent, var(--panel-fill) var(--rim), var(--panel-fill) calc(100% - var(--rim)), transparent) center / var(--middle) 100% no-repeat,
+    radial-gradient(circle at bottom right, var(--edge-stop)) top left / var(--rim) var(--rim) no-repeat,
+    radial-gradient(circle at bottom left, var(--edge-stop)) top right / var(--rim) var(--rim) no-repeat,
+    radial-gradient(circle at top right, var(--edge-stop)) bottom left / var(--rim) var(--rim) no-repeat,
+    radial-gradient(circle at top left, var(--edge-stop)) bottom right / var(--rim) var(--rim) no-repeat,
+    color-mix(in srgb, var(--panel-fill) 90%, transparent);
+  background-origin: padding-box;
+  background-clip: padding-box;
+}
+
+.project-chapter::before { content: none; }
+.project-process,
+.project-chapter-web[data-selected-design="editorial-evidence-stage"] .project-process-web {
+  background: color-mix(in srgb, var(--chapter-surface) 97%, var(--chapter-accent));
+  box-shadow: none;
+}
+.project-chapter-web[data-selected-design="editorial-evidence-stage"] .portfolio-showcase-editorial .portfolio-example-coordination {
+  background: var(--chapter-surface);
+}
+
+/* ScrollTrigger setzt Inline-Stile. Die Projekteinleitung bleibt schon beim Eintritt lesbar. */
+#projekte > :is(h2, p) {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Derselbe Zeilenfortschritt steuert Preis und Platzhalter, auch beim Zurückscrollen. */
+.tender-row > .art-slot {
+  opacity: calc(1 - clamp(0, (var(--p) - .62) / .38, 1));
+}
+
+/* Im niedrigen zweispaltigen Fenster nutzt der längste Begleittext den freien Teil der Spaltenlücke. */
+@media (min-width: 1025px) and (max-width: 1152px) and (max-height: 600px) {
+  #projekt-ausschreibungen .project-chapter-copy[data-copy-fit="compact"] {
+    margin-inline-end: -4.4rem;
+  }
+}

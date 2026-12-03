@@ -7,7 +7,7 @@ export function initMotionCore({ documentRoot, windowObject, reduced }) {
     return OFF;
   }
   gsap.registerPlugin(ScrollTrigger);
-  const lenis = new Lenis({ autoRaf: false, lerp: 0.1, anchors: { duration: 0.9 } });
+  const lenis = new Lenis({ autoRaf: false, smoothWheel: false, anchors: { duration: 0.9 } });
   lenis.on('scroll', ScrollTrigger.update);
   const tick = (seconds) => lenis.raf(seconds * 1000);
   gsap.ticker.add(tick);

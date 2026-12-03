@@ -1,0 +1,27 @@
+/* Lichtleiter, helle Fassung: eine feste Bühne hinter der Startseite. Farben nur aus den Variablen von F1. */
+.light-guide { position: fixed; inset: 0; inline-size: 100%; block-size: 100vh; block-size: 100lvh; z-index: -1; pointer-events: none; display: block; }
+.light-guide[data-guide-state="fallback"] { display: none; }
+
+/* Helle Abschnitte werden durchlässig, damit die Bühne die Seite trägt. Projektkapitel und Kontakt bleiben wie bisher. */
+body[data-theme="light"][data-home-page] main :is(.hero, #angebot, .scene-principle, .project-run-intro, #rolle) { background: transparent; }
+/* Die senkrechte Leitlinie der Abschnitte entfällt auf der Startseite. */
+body[data-theme="light"][data-home-page] .scene::before { content: none; }
+body[data-theme="light"][data-home-page] main .hero h1 { letter-spacing: -.02em; }
+
+/* Der Lichtleiter bleibt unter der hellen Lesefläche der Schrittkarten sichtbar. */
+body[data-theme="light"][data-home-page] .scene-principle .process-flow li { background: var(--signal-result); background: color-mix(in srgb, var(--signal-result) 38%, transparent); color: var(--signal-bg); border: 1px solid color-mix(in srgb, var(--signal-path) 45%, transparent); box-shadow: none; }
+body[data-theme="light"][data-home-page] .scene-principle .process-flow li :is(span, strong) { color: var(--signal-bg); }
+body[data-theme="light"][data-home-page] .scene-principle .process-flow li::before { color: var(--signal-bg); border-color: var(--signal-bg); }
+
+/* Überschrift: Wörter für einen einzigen Auftritt beim Laden; danach steht wieder der einfache Text. */
+main .hero h1 .word { display: inline-block; overflow: clip; overflow-clip-margin: .12em; vertical-align: top; }
+main .hero h1 .word-inner { display: inline-block; }
+
+/* Vier Schritte untereinander im natürlichen Lesefluss. */
+.scene-principle .process-flow { grid-template-columns: minmax(0, 1fr); }
+
+/* Druck: keine Bühne (sie würde als dunkle Fläche gedruckt) und alle Inhalte der Reise voll sichtbar. */
+@media print {
+  .light-guide { display: none; }
+  #projekte > *, #rolle > *, .project-chapter-copy, .scene-principle .process-flow, .scene-principle .process-flow li { opacity: 1 !important; filter: none !important; transform: none !important; }
+}
