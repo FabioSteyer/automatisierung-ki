@@ -1,29 +1,62 @@
 <!doctype html>
-<html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<html lang="de" data-coach-detail>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
   <title>KI-Sprachcoach für PC und Smartphone – Fabio Steyer</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css"></head>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <script type="module" src="../desktop.mjs" blocking="render"></script>
+</head>
 <body>
   <canvas class="light-guide" data-light-guide aria-hidden="true"></canvas>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
-    <p class="eyebrow">Persönlicher Prototyp, Sprache und Text</p>
-    <h1 class="transition-title-project-6">KI-Sprachcoach für PC und Smartphone – mit persönlichem Lernstand</h1>
-    <p class="lead">Mit dem Sprachcoach üben Sie mündlich oder schriftlich. Er merkt sich neue Wörter und häufige Fehler für die nächste Übung. Ihr Lernstand wird lokal gespeichert und zwischen Ihren Geräten synchronisiert. Ihre Lernkarten bleiben privat.</p>
-    <div class="flow-visual detail-product detail-product-language" data-detail-product="language" data-project-visual="language" data-preview-sequence="language-detail" data-preview-duration="5800" aria-label="Synthetische Sprachübung führt über Prüfung und lokal verwalteten Lernstand zu persönlichen Lernkarten.">
-      <p class="process-caption">Fiktive Übung, persönlich verwalteter Lernstand</p>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Lernziel</li><li data-sequence-step><b>02</b>Sprache / Text</li><li data-sequence-step><b>03</b>Prüfung</li><li data-sequence-step><b>04</b>Lernstand</li><li data-sequence-step><b>05</b>Lernkarten</li></ol>
-      <p class="stop-branch">Ungültiges Ergebnis → <strong>Lernstand und Karten bleiben unverändert</strong></p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+    <a class="case-return" href="../index.html#projekt-sprachtrainer">← Zurück zum Projekt</a>
+    <div class="coach-intro">
+      <header>
+        <p class="eyebrow">Persönlicher Prototyp · Sprache und Text</p>
+        <h1>KI-Sprachcoach für PC und Smartphone – mit persönlichem Lernstand</h1>
+        <p class="case-lead">Mit dem Sprachcoach üben Sie mündlich oder schriftlich. Er merkt sich neue Wörter und häufige Fehler für die nächste Übung. Ihr Lernstand wird lokal gespeichert und zwischen Ihren Geräten synchronisiert. Ihre Lernkarten bleiben privat.</p>
+      </header>
+      <div class="coach-deck">
+        <div class="coach-card" role="group" aria-label="Beispiel einer englischen Lernkarte">
+          <div class="coach-label">
+            <span>Englisch · <span lang="en">Simple Past</span></span>
+            <svg viewBox="0 0 144 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+              <path d="M7 19v10M17 11v26M27 15v18M37 5v38M47 13v22M57 8v32M67 17v14M77 4v40M87 12v24M97 15v18M107 6v36M117 13v22M127 9v30M137 18v12"/>
+            </svg>
+          </div>
+          <p class="coach-question">Wie lautet die Vergangenheitsform von „<b lang="en">go</b>“?</p>
+          <p class="coach-line" lang="en">Yesterday I <span class="coach-gap"><span class="case-sr">blank</span></span><strong>went</strong> home.</p>
+          <div class="coach-action">
+            <details class="coach-answer">
+              <summary><span>Lösung zeigen</span><span>Noch einmal üben</span></summary>
+              <p>Das Verb „<b lang="en">go</b>“ ist unregelmäßig. Im <span lang="en">Simple Past</span> heißt es „<b lang="en">went</b>“.</p>
+            </details>
+            <p class="coach-hint">Sprechen Sie den Satz laut und ergänzen Sie das fehlende Wort.</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <section><h2>Der Engpass</h2><p>Sprachübungen sollen zum eigenen Ziel passen. Neue Wörter und häufige Fehler sollen bei der nächsten Sitzung wieder aufgegriffen werden, statt verloren zu gehen.</p></section>
-    <section><h2>Die Lösung</h2><p>Der KI-Sprachcoach lässt Übungen per Sprache oder Text zu – am PC ebenso wie auf einem Android-Smartphone. Ziele und bestätigte Ergebnisse fließen in einen lokal verwalteten Lernstand ein. Für die Übungen werden vorhandene KI-Dienste genutzt; Lernkarten werden im persönlichen Profil verwaltet.</p></section>
-    <section><h2>Der Ablauf</h2><ol class="process-flow"><li><strong>Festlegen</strong><span>Ziel, Niveau und Tutorregeln bestimmen.</span></li><li><strong>Üben</strong><span>Voice oder Text in einer vorhandenen Oberfläche nutzen.</span></li><li><strong>Prüfen</strong><span>Sitzungsergebnis lokal validieren.</span></li><li><strong>Fortschreiben</strong><span>Lernstand nur bei gültigem Ergebnis aktualisieren.</span></li><li><strong>Wiederholen</strong><span>Bestätigte Inhalte an Anki übergeben.</span></li></ol></section>
-    <section><h2>Mein Beitrag</h2><p>Ich habe Lernkonzept und Regeln entwickelt, die Nutzung am PC und Smartphone eingerichtet und Übungen per Sprache und Text auf realen Geräten geprüft. Code, Tests und Dokumentation entstanden stark KI-gestützt.</p></section>
-    <section><h2>Ergebnis und Nutzen</h2><p>Ich habe Sprach- und Textübungen, Wiederholungen, Fehlerfälle und die Synchronisation zwischen Geräten geprüft. Auch die erneute Übertragung an Anki wurde getestet. Eine gesprochene Übung floss in den Lernstand ein. Das belegt den technischen Kreislauf, nicht eine messbare Verbesserung des Sprachniveaus.</p></section>
-    <section class="boundary-note"><h2>Einordnung</h2><p>Funktionsfähiger persönlicher Prototyp mit punktueller realer Nutzung. Weitere Sprachen und alle Niveaus sind eine Ausbauperspektive. Sprach- und Textübungen nutzen vorhandene KI-Dienste; Lernkarten und Synchronisation nutzen vorhandene Software. Der Ablauf ist deshalb nicht vollständig lokal.</p></section>
-    <a class="back-link" href="../index.html#projekt-sprachtrainer">← Zurück zum Projekt</a><p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
+    <div class="flow-visual detail-product detail-product-language" data-detail-product="language" data-project-visual="language" data-preview-sequence="language-detail" data-preview-duration="5800" aria-label="Synthetische Sprachübung führt über Prüfung und lokal verwalteten Lernstand zu persönlichen Lernkarten.">
+      <p class="process-caption">Von der Sprachübung zur Lernkarte</p>
+      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Lernziel</li><li data-sequence-step><b>02</b>Sprache / Text</li><li data-sequence-step><b>03</b>Prüfung</li><li data-sequence-step><b>04</b>Lernstand</li><li data-sequence-step><b>05</b>Lernkarten</li></ol>
+      <p class="stop-branch">Bei einem ungültigen Ergebnis bleiben Lernstand und Karten unverändert.</p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+    </div>
+    <section class="case-reading"><h2>Der Engpass</h2><p>Sprachübungen sollen zum eigenen Ziel passen. Neue Wörter und häufige Fehler sollen bei der nächsten Sitzung wieder aufgegriffen werden, statt verloren zu gehen.</p></section>
+    <section class="case-reading"><h2>Die Lösung</h2><p>Der KI-Sprachcoach lässt Übungen per Sprache oder Text zu – am PC ebenso wie auf einem Android-Smartphone. Ziele und bestätigte Ergebnisse fließen in einen lokal verwalteten Lernstand ein. Für die Übungen werden vorhandene KI-Dienste genutzt; Lernkarten werden im persönlichen Profil verwaltet.</p></section>
+    <section class="case-reading"><h2>Der Ablauf</h2><ol class="case-steps"><li><strong>Festlegen</strong><p>Ziel, Niveau und Tutorregeln bestimmen.</p></li><li><strong>Üben</strong><p>Voice oder Text in einer vorhandenen Oberfläche nutzen.</p></li><li><strong>Prüfen</strong><p>Sitzungsergebnis lokal validieren.</p></li><li><strong>Fortschreiben</strong><p>Lernstand nur bei gültigem Ergebnis aktualisieren.</p></li><li><strong>Wiederholen</strong><p>Bestätigte Inhalte an Anki übergeben.</p></li></ol></section>
+    <section class="case-reading"><h2>Mein Beitrag</h2><p>Ich habe Lernkonzept und Regeln entwickelt, die Nutzung am PC und Smartphone eingerichtet und Übungen per Sprache und Text auf realen Geräten geprüft. Code, Tests und Dokumentation entstanden stark KI-gestützt.</p></section>
+    <section class="case-reading"><h2>Ergebnis und Nutzen</h2><p>Ich habe Sprach- und Textübungen, Wiederholungen, Fehlerfälle und die Synchronisation zwischen Geräten geprüft. Auch die erneute Übertragung an Anki wurde getestet. Eine gesprochene Übung floss in den Lernstand ein. Eine Verbesserung des Sprachniveaus wurde dabei nicht gemessen.</p></section>
+    <section class="case-reading"><h2>Einordnung</h2><p>Funktionsfähiger persönlicher Prototyp mit punktueller realer Nutzung. Weitere Sprachen und alle Niveaus sind eine Ausbauperspektive. Sprach- und Textübungen nutzen vorhandene KI-Dienste; Lernkarten und Synchronisation nutzen vorhandene Software. Der Ablauf ist deshalb nicht vollständig lokal.</p></section>
+    <a class="back-link coach-back" href="../index.html#projekt-sprachtrainer">
+      <span class="coach-mini" aria-hidden="true" lang="en">go → went</span>
+      ← Zurück zum Projekt
+    </a>
+    <p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>
 </body>

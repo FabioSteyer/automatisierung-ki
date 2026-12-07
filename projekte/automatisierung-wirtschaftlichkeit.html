@@ -1,28 +1,57 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
   <title>Tausende alte Rechnungen für eine Preisprüfung nutzbar machen – Fabio Steyer</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css"></head>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <script type="module" src="../desktop.mjs" blocking="render"></script>
+</head>
 <body>
   <canvas class="light-guide" data-light-guide aria-hidden="true"></canvas>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
-    <p class="eyebrow">Dokumentenverarbeitung, früherer betrieblicher Kontext</p>
-    <h1 class="transition-title-project-4">Tausende alte Rechnungen für eine Preisprüfung nutzbar machen</h1>
-    <p class="lead">Stimmen die Preise auf alten Rechnungen mit den damaligen Angeboten überein? Um diese Frage zu prüfen, mussten mehrere tausend Dokumente aus der Vergangenheit aufgearbeitet werden. Dafür habe ich eigene Python-Skripte zum Auslesen und Strukturieren der Unterlagen entwickelt.</p>
-    <div class="flow-visual detail-product detail-product-decision" data-detail-product="decision" data-project-visual="decision" data-preview-sequence="decision-detail" data-preview-duration="5800" aria-label="Synthetische Darstellung: alte Rechnungen und Angebote werden ausgelesen, gescannte Seiten per Texterkennung erfasst und Preisangaben für einen Vergleich aufbereitet.">
-      <p class="process-caption">Synthetische Dokumente, keine realen Rechnungen oder Preise</p>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Dokumente</li><li data-sequence-step><b>02</b>Auslesen</li><li data-sequence-step><b>03</b>Texterkennung</li><li data-sequence-step><b>04</b>Preisprüfung</li></ol>
-      <p class="reuse-branch"><strong>Ziel:</strong> Preisangaben aus vielen Dokumenten vergleichbar machen</p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+    <a class="case-return" href="../index.html#projekt-wirtschaftlichkeit">← Zurück zum Projekt</a>
+    <div class="price-intro">
+      <header>
+        <p class="eyebrow">Dokumentenverarbeitung · Python und OCR</p>
+        <h1>Tausende alte Rechnungen für eine Preisprüfung nutzbar machen</h1>
+        <p class="case-lead">Stimmen die Preise auf alten Rechnungen mit den damaligen Angeboten überein? Dafür habe ich eigene Python-Skripte entwickelt, die mehrere tausend Dokumente auslesen und die Preisangaben für den Vergleich ordnen.</p>
+      </header>
+      <figure class="price-sheet">
+        <figcaption>
+          <span>Fiktives Beispiel · Beträge in Euro</span>
+          <strong>Preisvergleich</strong>
+        </figcaption>
+        <table aria-label="Beispielpreise in Euro je Position">
+          <thead><tr><th scope="col">Position</th><th scope="col">01</th><th scope="col">02</th><th scope="col">03</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Angebot</th><td><span>100</span></td><td><span>200</span></td><td><span>50</span></td></tr>
+            <tr><th scope="row">Rechnung</th><td><span>100</span></td><td><span>250</span></td><td><span>50</span></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Position 02 prüfen</strong>250 € statt 200 €. Wie kommt die Differenz von 50 € zustande?</p>
+      </figure>
     </div>
-    <section><h2>Der Engpass</h2><p>Rechnungen und Angebote aus der Vergangenheit lagen in großer Zahl und in unterschiedlichen Formaten vor. Ein Teil war nur als Scan vorhanden. Die berechneten Preise sollten mit den damaligen Angeboten vergleichbar werden; eine einzelne Sichtung jeder Seite wäre sehr aufwendig gewesen.</p></section>
-    <section><h2>Die Lösung</h2><p>Eigene Python-Skripte lesen Dokumente aus, erfassen Text aus gescannten Seiten und bereiten die Preisangaben strukturiert für einen systematischen Vergleich auf. KI-Werkzeuge allein konnten diese Menge wegen ihrer Nutzungslimits nicht bewältigen.</p></section>
-    <section><h2>Der Ablauf</h2><ol class="process-flow"><li><strong>Sammeln</strong><span>Historische Rechnungen und Angebote zusammenführen.</span></li><li><strong>Auslesen</strong><span>Text aus vorhandenen Dateien übernehmen.</span></li><li><strong>Erkennen</strong><span>Gescannte Seiten per Texterkennung erfassen.</span></li><li><strong>Ordnen</strong><span>Preisangaben strukturiert aufbereiten.</span></li><li><strong>Vergleichen</strong><span>Zuordnungen für die Prüfung vorbereiten.</span></li></ol></section>
-    <section><h2>Mein Beitrag</h2><p>Ich habe die Unterlagen zusammengeführt und die Python-Skripte für Dokumentauswertung, Texterkennung und Aufbereitung der Preisangaben entwickelt.</p></section>
-    <section><h2>Ergebnis und Nutzen</h2><p>Die technische Aufbereitung macht große Mengen historischer Dokumente für eine systematische Preisprüfung nutzbar. Ein vollständiger automatischer Abgleich aller Dokumente oder eine nachgewiesene Rückerstattung wird hier nicht behauptet.</p></section>
-    <section class="boundary-note"><h2>Einordnung</h2><p>Frühere betriebliche Untersuchung. Die Darstellung zeigt fiktive Unterlagen und behauptet weder eine tatsächliche Falschabrechnung noch ein abschließend geprüftes Gesamtergebnis.</p></section>
+    <section class="case-reading">
+      <h2>Der Engpass</h2>
+      <p>Die Rechnungen und Angebote lagen in unterschiedlichen Formaten vor. Manche Dateien enthielten lesbaren Text, andere nur das Bild einer Seite. Jede Seite einzeln zu prüfen hätte viel Zeit gekostet. Bei dieser Menge stießen die verfügbaren KI-Werkzeuge an ihre Nutzungslimits.</p>
+    </section>
+    <section class="case-reading">
+      <h2>Wie meine Skripte die Preise aufbereiten</h2>
+      <ol class="case-steps">
+        <li><strong>Text direkt auslesen</strong><p>Ich habe die historischen Unterlagen zusammengeführt. Bei Dateien mit eingebettetem Text lesen meine Python-Skripte den Inhalt direkt aus.</p></li>
+        <li><strong>Scans lesbar machen</strong><p>Bei gescannten Seiten verwandelt die optische Zeichenerkennung (OCR) das Bild in Text, den das Skript weiterverarbeiten kann.</p></li>
+        <li><strong>Preise für die Prüfung ordnen</strong><p>Die Skripte extrahieren die Preisangaben aus beiden Quellen und bringen sie in eine gemeinsame Struktur. So lassen sich die Rechnungspositionen mit den jeweiligen Angeboten vergleichen.</p></li>
+      </ol>
+    </section>
+    <section class="case-reading">
+      <h2>Was sich daraus ablesen lässt</h2>
+      <p>In der damaligen betrieblichen Untersuchung habe ich die Unterlagen für eine systematische Preisprüfung aufbereitet. Ein vollständiger automatischer Abgleich aller Dokumente, eine Falschabrechnung oder eine Rückerstattung sind damit nicht belegt. Die Beträge oben sind frei erfunden.</p>
+    </section>
     <a class="back-link" href="../index.html#projekt-wirtschaftlichkeit">← Zurück zum Projekt</a><p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>

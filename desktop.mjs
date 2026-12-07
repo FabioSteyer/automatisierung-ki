@@ -114,7 +114,10 @@ document.querySelectorAll('[data-chapter-scene]').forEach(addSceneKey);
 
 const cases = [
   { path: '/projekte/ausschreibungsautomation.html', hash: '#projekt-ausschreibungen', attribute: 'data-tender-trip' },
-  { path: '/projekte/bewerbungs-workflow.html', hash: '#projekt-jobklar', attribute: 'data-radar-trip' }
+  { path: '/projekte/bewerbungs-workflow.html', hash: '#projekt-jobklar', attribute: 'data-radar-trip' },
+  { path: '/projekte/automatisierung-wirtschaftlichkeit.html', hash: '#projekt-wirtschaftlichkeit', attribute: 'data-price-trip' },
+  { path: '/projekte/wissensarbeit-ki.html', hash: '#projekt-wissensbetrieb', attribute: 'data-memory-trip' },
+  { path: '/projekte/sprachlernwerkzeug.html', hash: '#projekt-sprachtrainer', attribute: 'data-coach-trip' }
 ];
 
 // Pass the measured position through the outgoing snapshot itself. On return,
@@ -162,6 +165,131 @@ function aimAtRadar(transition, phase, entering) {
   }, () => {});
 }
 
+// SVG groups have no CSS layout box for a cross-document view transition.
+// Anchor each snapshot to the SVG grid so it follows scroll restoration and scaling.
+function capturePrices() {
+  const home = document.querySelector('#projekt-wirtschaftlichkeit');
+  const scene = home?.querySelector('.docs-scene');
+  const cells = document.querySelectorAll(home ? '.docs-cell' : '.price-sheet td span');
+  const snapshots = [];
+  const grid = scene?.getBoundingClientRect();
+  for (const [i, cell] of cells.entries()) {
+    let target = cell;
+    if (home) {
+      // Account for letterboxing when short windows limit the SVG height.
+      const rect = cell.querySelector('rect').getBoundingClientRect();
+      target = document.createElement('span');
+      target.className = 'price-token';
+      target.textContent = cell.textContent;
+      target.setAttribute('aria-hidden', 'true');
+      Object.assign(target.style, {
+        left: 100 * (rect.left - grid.left) / grid.width + '%',
+        top: 100 * (rect.top - grid.top) / grid.height + '%',
+        width: 100 * rect.width / grid.width + '%',
+        height: 100 * rect.height / grid.height + '%',
+        fontSize: Math.min(16, scene.clientWidth / 40) + 'px'
+      });
+      scene.append(target);
+      cell.style.visibility = 'hidden';
+    }
+    target.style.viewTransitionName = 'price-' + i;
+    target.style.viewTransitionClass = 'price ' + ['first', 'middle', 'last'][i % 3];
+    snapshots.push([cell, target]);
+  }
+  return () => {
+    for (const [cell, target] of snapshots) {
+      if (home) {
+        cell.style.removeProperty('visibility');
+        target.remove();
+      } else {
+        target.style.removeProperty('view-transition-name');
+        target.style.removeProperty('view-transition-class');
+      }
+    }
+  };
+}
+
+// The browser needs HTML boxes for the three independently moving parts of
+// the drawing. Keep their positions relative to the scene during scroll restoration.
+function captureMemory() {
+  const scene = document.querySelector('.lanes-scene');
+  if (!scene) {
+    // At the bottom return link, the full example is several screens away.
+    const source = [...document.querySelectorAll('.memory-page, .memory-mini')].find(el => {
+      const box = el.getBoundingClientRect();
+      return box.bottom > 0 && box.top < innerHeight;
+    });
+    if (!source) return;
+    source.setAttribute('data-memory-source', '');
+    return () => source.removeAttribute('data-memory-source');
+  }
+  const grid = scene.getBoundingClientRect();
+  if (!grid.width || !grid.height) return;
+  const parts = [
+    ['.lanes-page', 'memory-window'],
+    ['.lanes-write-a', 'memory-a'],
+    ['.lanes-write-b', 'memory-b']
+  ];
+  const boxes = parts.map(([selector]) => scene.querySelector(selector).getBoundingClientRect());
+  const layers = parts.map(([, name], i) => {
+    const box = boxes[i];
+    const layer = document.createElement('span');
+    layer.className = 'memory-snapshot ' + name;
+    layer.setAttribute('aria-hidden', 'true');
+    Object.assign(layer.style, {
+      left: (box.left - grid.left) / grid.width * 100 + '%',
+      top: (box.top - grid.top) / grid.height * 100 + '%',
+      width: box.width / grid.width * 100 + '%',
+      height: box.height / grid.height * 100 + '%'
+    });
+    scene.append(layer);
+    return layer;
+  });
+  return () => layers.forEach(layer => layer.remove());
+}
+
+// Lift a copy of the SVG card into its own box for the cross-document flip.
+// The SVG keeps its original gradients and type. Relative positioning lets the
+// card follow the drawing while the browser restores the scroll position.
+function captureCoachCard() {
+  const scene = document.querySelector('.voice-scene');
+  if (!scene) {
+    const source = [...document.querySelectorAll('.coach-card, .coach-mini')].find(el => {
+      const box = el.getBoundingClientRect();
+      return box.bottom > 0 && box.top < innerHeight;
+    });
+    if (!source) return;
+    source.setAttribute('data-coach-source', '');
+    return () => source.removeAttribute('data-coach-source');
+  }
+  const card = scene.querySelector('.voice-card');
+  const grid = scene.getBoundingClientRect();
+  if (!card || !grid.width || !grid.height) return;
+  const frame = card.querySelector('rect');
+  const box = frame.getBoundingClientRect();
+  const art = frame.getBBox();
+  const layer = document.createElement('span');
+  layer.className = 'coach-snapshot';
+  layer.setAttribute('aria-hidden', 'true');
+  Object.assign(layer.style, {
+    left: (box.left - grid.left) / grid.width * 100 + '%',
+    top: (box.top - grid.top) / grid.height * 100 + '%',
+    width: box.width / grid.width * 100 + '%',
+    height: box.height / grid.height * 100 + '%'
+  });
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', [art.x, art.y, art.width, art.height].join(' '));
+  svg.setAttribute('class', 'scene-art');
+  for (const child of card.children) svg.append(child.cloneNode(true));
+  layer.append(svg);
+  scene.append(layer);
+  card.style.visibility = 'hidden';
+  return () => {
+    card.style.removeProperty('visibility');
+    layer.remove();
+  };
+}
+
 function prepareTrip(event, activation) {
   const transition = event.viewTransition;
   if (!transition || !activation?.from?.url || !activation?.entry?.url) return;
@@ -172,8 +300,12 @@ function prepareTrip(event, activation) {
   if (!entering && !isHome(to)) return;
   const project = cases.find(item => (entering ? to : from).endsWith(item.path));
   if (!project) return;
+  if (['data-price-trip', 'data-memory-trip', 'data-coach-trip'].includes(project.attribute) && !entering
+      && activation.navigationType !== 'traverse' && new URL(activation.entry.url).hash !== project.hash) return;
   const root = document.documentElement;
+  let releaseSnapshots;
   const reset = () => {
+    releaseSnapshots?.();
     root.removeAttribute(project.attribute);
     root.style.removeProperty('--radar-x');
     root.style.removeProperty('--radar-y');
@@ -185,6 +317,15 @@ function prepareTrip(event, activation) {
     return;
   }
   root.setAttribute(project.attribute, entering ? 'in' : 'out');
+  if (project.attribute === 'data-price-trip') {
+    releaseSnapshots = capturePrices();
+  }
+  if (project.attribute === 'data-memory-trip') {
+    releaseSnapshots = captureMemory();
+  }
+  if (project.attribute === 'data-coach-trip') {
+    releaseSnapshots = captureCoachCard();
+  }
   if (project.attribute === 'data-radar-trip') {
     aimAtRadar(transition, event.type, entering);
   }
@@ -210,7 +351,21 @@ if (desktop.matches && returnCase) {
       const chapter = document.querySelector(returnCase.hash);
       if (document.activeElement !== document.body && document.activeElement !== chapter) return;
       centerDrawing(chapter);
-      chapter?.querySelector('.project-deep-link')?.focus({preventScroll:true});
+      const link = chapter?.querySelector('.project-deep-link');
+      link?.focus({preventScroll:true});
+      // The native fragment jump may run after pageshow when motion is reduced.
+      // Only correct it if the focused return link ended up outside the viewport.
+      if (link && ['data-price-trip', 'data-memory-trip', 'data-coach-trip'].includes(returnCase.attribute)) {
+        setTimeout(() => {
+          if (document.activeElement !== link) return;
+          const bounds = link.getBoundingClientRect();
+          if (bounds.top < 0 || bounds.bottom > innerHeight) {
+            centerDrawing(chapter);
+            const bottom = link.getBoundingClientRect().bottom;
+            if (bottom > innerHeight - 20) scrollBy({top: bottom - innerHeight + 36, behavior:'instant'});
+          }
+        }, 220);
+      }
     });
   }, {once:true});
 }

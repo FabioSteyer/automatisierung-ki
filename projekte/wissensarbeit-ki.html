@@ -1,29 +1,59 @@
 <!doctype html>
-<html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<html lang="de" data-memory-detail>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
   <title>Damit KI nicht bei jedem Gespräch wieder bei null anfängt – Fabio Steyer</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css"></head>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <script type="module" src="../desktop.mjs" blocking="render"></script>
+</head>
 <body>
   <canvas class="light-guide" data-light-guide aria-hidden="true"></canvas>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
-    <p class="eyebrow">Eigenanwendung, KI- und Wissensbetrieb</p>
-    <h1 class="transition-title-project-5">Damit KI nicht bei jedem Gespräch wieder bei null anfängt</h1>
-    <p class="lead">Wichtige Entscheidungen bleiben oft in einzelnen KI-Chats zurück. Für meine Arbeit habe ich deshalb ein externes Memory-System aufgebaut: eine dauerhafte Wissenssammlung außerhalb der Chats, die geprüfte Informationen für spätere Aufgaben bereithält.</p>
-    <div class="flow-visual detail-product detail-product-knowledge" data-detail-product="knowledge" data-project-visual="knowledge" data-preview-sequence="knowledge-detail" data-preview-duration="6200" aria-label="Zwei synthetische Projekte arbeiten getrennt und führen bestätigtes Wissen kontrolliert fort.">
-      <p class="process-caption">Erfundene Projektstruktur, keine realen Pfade oder Kennungen</p><div class="parallel-lanes"><span>Projekt A</span><span>Projekt B</span></div>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Bereiche</li><li data-sequence-step><b>02</b>Stand prüfen</li><li data-sequence-step><b>03</b>Sicher schreiben</li><li data-sequence-step><b>04</b>Aktuell starten</li></ol>
-      <p class="stop-branch">Kollision oder veralteter Stand → <strong>Menschliche Entscheidung nötig</strong></p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+    <a class="case-return" href="../index.html#projekt-wissensbetrieb">← Zurück zum Projekt</a>
+    <div class="memory-intro">
+      <header>
+        <p class="eyebrow">KI und Wissensarbeit · Eigenanwendung</p>
+        <h1>Damit KI nicht bei jedem Gespräch wieder bei null anfängt</h1>
+        <p class="case-lead">Wichtige Entscheidungen bleiben oft in einzelnen KI-Chats zurück. Für meine Arbeit habe ich deshalb ein externes Memory-System aufgebaut. Es hält geprüfte Informationen außerhalb der Chats fest und stellt sie bei späteren Aufgaben wieder bereit.</p>
+      </header>
+      <figure class="memory-page">
+        <figcaption>
+          <span>Fiktives Beispiel · Workshop</span>
+          <strong>Gemeinsames Wissen</strong>
+        </figcaption>
+        <div class="memory-entry memory-a">
+          <b>KI A</b><p>Hält die neue Uhrzeit fest.<strong>Beginn um 10 Uhr</strong></p>
+        </div>
+        <div class="memory-entry memory-b">
+          <b>KI B</b><p>Liest den neuen Stand und ergänzt den Ort.<strong>Raum 3</strong></p>
+        </div>
+        <div class="memory-answer">
+          <span>Im nächsten Chat</span>
+          <p>„Der Workshop beginnt um 10 Uhr in Raum 3.“</p>
+        </div>
+      </figure>
     </div>
-    <section><h2>Der Engpass</h2><p>Wer KI für mehrere Aufgaben nutzt, muss wichtige Informationen oft erneut erklären. Was nur in einem Chat steht, fehlt bei der nächsten Aufgabe. Arbeiten mehrere Assistenten gleichzeitig, kann einer die Änderungen eines anderen überschreiben.</p></section>
-    <section><h2>Die Lösung</h2><p>Das externe Memory-System hält bestätigte Ergebnisse dauerhaft fest und stellt sie bei späteren Aufgaben wieder bereit. Für gleichzeitige Arbeit gibt es Regeln, die widersprüchliche Änderungen erkennen und anhalten.</p></section>
-    <section><h2>Der Ablauf</h2><ol class="process-flow"><li><strong>Trennen</strong><span>Projekte erhalten fest abgegrenzte Bereiche.</span></li><li><strong>Prüfen</strong><span>Ziel und aktueller Stand werden verglichen.</span></li><li><strong>Übernehmen</strong><span>Nur getrennte, bestätigte Änderungen werden geschrieben.</span></li><li><strong>Fortschreiben</strong><span>Neue Information landet in der zuständigen Quelle.</span></li><li><strong>Neu starten</strong><span>Die nächste Sitzung lädt den aktuellen Stand.</span></li></ol></section>
-    <section><h2>Mein Beitrag</h2><p>Ich habe das System und seine Regeln entworfen, Fehlerfälle im eigenen Betrieb geprüft und den Ablauf im täglichen Einsatz verbessert. Implementierung, Tests und Dokumentation entstanden KI-gestützt.</p></section>
-    <section><h2>Ergebnis und Nutzen</h2><p>Paralleles Arbeiten bleibt möglich, solange Ziele getrennt sind. Unsichere Situationen werden sichtbar angehalten. Bestätigte Neuerungen landen zuverlässig im Wissensbestand statt in einzelnen Chats zu verschwinden.</p></section>
-    <section class="boundary-note"><h2>Einordnung</h2><p>Produktiv genutzte Eigenanwendung für Fabios lokalen Arbeitsbestand und kooperierende Werkzeuge. Keine allgemeine Plattform und kein Schutz gegen beliebige nicht kooperierende Programme.</p></section>
-    <a class="back-link" href="../index.html#projekt-wissensbetrieb">← Zurück zum Projekt</a><p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
+    <div class="flow-visual detail-product detail-product-knowledge" data-detail-product="knowledge" data-project-visual="knowledge" data-preview-sequence="knowledge-detail" data-preview-duration="6200" aria-label="Zwei synthetische Projekte arbeiten getrennt und führen bestätigtes Wissen kontrolliert fort.">
+      <p class="process-caption">So arbeiten zwei Projekte parallel</p><div class="parallel-lanes"><span>Projekt A</span><span>Projekt B</span></div>
+      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Bereiche</li><li data-sequence-step><b>02</b>Stand prüfen</li><li data-sequence-step><b>03</b>Sicher schreiben</li><li data-sequence-step><b>04</b>Aktuell starten</li></ol>
+      <p class="stop-branch">Bei widersprüchlichen Änderungen entscheide ich, welcher Stand gilt.</p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+    </div>
+    <section class="case-reading"><h2>Der Engpass</h2><p>Wer KI für mehrere Aufgaben nutzt, muss wichtige Informationen oft erneut erklären. Was nur in einem Chat steht, fehlt bei der nächsten Aufgabe. Arbeiten mehrere Assistenten gleichzeitig, kann einer die Änderungen eines anderen überschreiben.</p></section>
+    <section class="case-reading"><h2>Die Lösung</h2><p>Das externe Memory-System hält bestätigte Ergebnisse dauerhaft fest und stellt sie bei späteren Aufgaben wieder bereit. Für gleichzeitige Arbeit gibt es Regeln, die widersprüchliche Änderungen erkennen und anhalten.</p></section>
+    <section class="case-reading"><h2>Der Ablauf</h2><ol class="case-steps"><li><strong>Trennen</strong><p>Projekte erhalten fest abgegrenzte Bereiche.</p></li><li><strong>Prüfen</strong><p>Ziel und aktueller Stand werden verglichen.</p></li><li><strong>Übernehmen</strong><p>Nur getrennte, bestätigte Änderungen werden geschrieben.</p></li><li><strong>Fortschreiben</strong><p>Neue Information landet in der zuständigen Quelle.</p></li><li><strong>Neu starten</strong><p>Die nächste Sitzung lädt den aktuellen Stand.</p></li></ol></section>
+    <section class="case-reading"><h2>Mein Beitrag</h2><p>Ich habe das System und seine Regeln entworfen, Fehlerfälle im eigenen Betrieb geprüft und den Ablauf im täglichen Einsatz verbessert. Implementierung, Tests und Dokumentation entstanden KI-gestützt.</p></section>
+    <section class="case-reading"><h2>Ergebnis und Nutzen</h2><p>Paralleles Arbeiten bleibt möglich, solange Ziele getrennt sind. Unsichere Situationen werden sichtbar angehalten. Bestätigte Neuerungen landen zuverlässig im Wissensbestand statt in einzelnen Chats zu verschwinden.</p></section>
+    <section class="case-reading"><h2>Einordnung</h2><p>Ich nutze das System für meine eigenen lokalen Projekte. Der Schutz vor dem Überschreiben greift bei Werkzeugen, die sich an die gemeinsamen Regeln halten.</p></section>
+    <a class="back-link memory-back" href="../index.html#projekt-wissensbetrieb">
+      <span class="memory-mini" aria-hidden="true"><i class="memory-a"></i><i class="memory-b"></i></span>
+      ← Zurück zum Projekt
+    </a>
+    <p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>
 </body>
