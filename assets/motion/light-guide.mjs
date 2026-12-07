@@ -1,17 +1,33 @@
 import { createPerfGuard } from './perf-guard.mjs';
 
-// The light guide is one fixed full-screen stage behind the whole homepage. Loose strands gather into
-// a loose band across the process and introduction, rise through the six project chapters,
-// then fan out and approach the contact area with space between their paths.
+// Desktop preview based on the Geist release. Keep the original hero and mobile paths.
+// On desktop each wave settles at its own pace. The waves leave the viewport at different heights.
 export const GUIDE_SECTION_SELECTOR = 'main .hero, #angebot, .scene-principle, #projekte, .project-chapter, #rolle, #kontakt';
 export const GUIDE_LINE_COUNT = 18;
 // Detail pages have no homepage sections. There the whole journey of the strands is spread over the
-// length of the page: loose at the top, gathered while reading, fanned out and meeting at the end.
+// length of the page: loose at the top, gathered while reading, fanned out towards the end.
 export const GUIDE_DETAIL_SPAN = 11.3;
 export function computeGuideProgress(scrollY, scrollHeight, viewportHeight) {
   const range = Number(scrollHeight) - Number(viewportHeight);
   if (!(range > 0)) return 0;
   return Math.min(1, Math.max(0, (Number(scrollY) || 0) / range));
+}
+
+// The project run moves at a constant low rate. The two cubic ramps meet it
+// with the same slope, so scrolling across a boundary never stops the waves.
+export function guideTravel(y, first, last, bottom) {
+  if (!(bottom > 0) || y <= 0) return 0;
+  if (y >= bottom) return 1;
+  if (!(first > 0 && last > first && bottom > last)) return y / bottom;
+  const entry = .46, exit = .66;
+  const slow = (exit - entry) / (last - first);
+  if (y < first) {
+    const t = y / first;
+    return entry * t + (entry - first * slow) * t * t * (1 - t);
+  }
+  if (y <= last) return entry + slow * (y - first);
+  const t = (y - last) / (bottom - last);
+  return exit + (1 - exit) * t * t * (3 - 2 * t) + slow * (bottom - last) * t * (1 - t) ** 2;
 }
 
 // Section position: the whole part is the index of the last section whose top edge has passed the
@@ -51,7 +67,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 u_res; uniform float u_time; uniform float u_sec; uniform float u_vel; uniform float u_track; uniform float u_lines; uniform float u_detail; uniform float u_wash;
+uniform float u_travel; uniform vec2 u_finish; uniform vec2 u_res; uniform float u_time; uniform float u_sec; uniform float u_vel; uniform float u_track; uniform float u_lines; uniform float u_detail; uniform float u_wash;
 uniform vec2 u_ptr; uniform vec3 u_bg; uniform vec3 u_paper; uniform vec3 u_path; uniform vec3 u_mark; uniform vec3 u_deep;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
@@ -60,7 +76,7 @@ float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.0
 float sec(float a, float b){ return clamp((u_sec-a)/max(b-a,1e-3),0.,1.); }
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res; float asp = u_res.x/u_res.y; vec2 p = vec2((uv.x-.5)*asp, uv.y-.5);
-  if (u_wash > .5) {
+  if (u_wash > .5 && u_finish.x < 0.) {
     vec2 offset = vec2((uv.x - .91) * asp, uv.y - .48 - .1 * sin(u_sec * .45));
     float glow = exp(-dot(offset, offset) * 9.);
     gl_FragColor = vec4(mix(u_paper, u_path, .14 * glow), 1.);
@@ -79,6 +95,16 @@ void main(){
   float strandY = -.29*down*(1. - chIn) + chW*mix(-.3, .26, cs);
   float fan = sec(9.4, 10.6); fan = fan*fan*(3. - 2.*fan);
   float conv = sec(10.4, 11.3); conv = conv*conv*(3. - 2.*conv);
+  // Travel follows the measured project boundaries. Round just the start of
+  // the exit, since the scroll curve already eases towards the bottom.
+  bool desktop = u_finish.x >= 0.;
+  float alignWaves = smoothstep(.65, 1.6, u_sec);
+  float spread = smoothstep(3.25, 9.35, u_sec);
+  bool home = desktop && u_detail < .5;
+  float travel = u_travel;
+  float exitT = clamp((travel - .66)/.34, 0., 1.);
+  float closing = exitT < .1 ? exitT*exitT*(20. - 100.*exitT) : exitT;
+  float band = u_finish.y;
   float glow = 0., core = 0., pulseGlow = 0., markGlow = 0.;
   for (int i = 0; i < ${GUIDE_LINE_COUNT}; i++) {
     float fi = float(i);
@@ -94,6 +120,43 @@ void main(){
     float yfan = (fi/(u_lines - 1.) - .5)*.72 * mix(1., clamp(1. - (uv.x - .15)*.85, .30, 1.), conv);
     y = mix(y, yfan, fan);
     vec2 d2 = vec2(p.x - (u_ptr.x-.5)*asp, p.y - (u_ptr.y-.5)); y += .03*exp(-dot(d2,d2)*18.)*(1. - order*.5);
+    if (desktop && u_detail > .5 && u_sec > .65) {
+      // Preserve the phase of each original wave as its excursion gradually decreases.
+      float settle = smoothstep(.65, 2.8 + 1.25*r, u_sec);
+      float phase = fi*1.7 + u_time*(.15+r*.2);
+      float wave = sin(p.x*(1.6+r*2.) + phase + spread*(fi*.27 + u_sec*.38));
+      float ripple = sin(p.x*4.1 - fi + u_time*.3 + spread*u_sec*.52);
+      float offset = mix(-.12, .08, spread) + lane*mix(.38, .66, spread);
+      float path = offset + (.042 + .04*r)*wave + .024*ripple;
+      float loose = mix(wild, path, settle);
+      float pointer = .03*exp(-dot(d2,d2)*18.)*(1. - order*.5);
+      y = mix(y, loose + pointer, alignWaves);
+    }
+    if (home) {
+      // Keep the opening motion. The waves retain their own phase while the
+      // distance between them narrows, including throughout the project run.
+      float phase = fi*1.7 + u_time*(.15+r*.2);
+      float turn = travel*(1.3 + 1.2*r);
+      float wave = sin(p.x*(1.6+r*2.) + phase + turn);
+      float ripple = sin(p.x*4.1 - fi + u_time*.3 + travel*2.3);
+      float pointer = .03*exp(-dot(d2,d2)*18.);
+      float gather = travel*(1.6 - .9*travel);
+      float width = .9 - .65*gather;
+      float path = (r-.5)*width + (.2-.15*gather)*wave + (.1-.075*gather)*ripple;
+      float loose = mix(y, path + pointer*(1. - .55*travel), smoothstep(0., .12, travel));
+      y = loose;
+      if (closing > 0.) {
+        // The exit stays open, curved and moving right through the viewport edge.
+        float drift = sin(uv.x*12. + u_time*.26 + lane*2.6);
+        float bend = sin(uv.x*16. + phase + u_sec*.25);
+        float ribbon = -.5 + band*(1. + lane*.66 + .155*drift + .085*bend);
+        float approach = smoothstep(.06, 1.03, uv.x);
+        float tail = sin(p.x*(1.6+r*2.) + phase + fi*.27 + u_sec*.38);
+        float tailRipple = sin(p.x*4.1 - fi + u_time*.3 + u_sec*.52);
+        float outgoing = mix(.55*lane + .085*tail + .038*tailRipple, ribbon, approach);
+        y = mix(loose, outgoing, closing);
+      }
+    }
     float d = abs(p.y - y);
     float w = (.0011 + .0008*r)*(1. + 3.5*far) + .0005*u_vel;
     float line = w/(d + w*1.5) / (1. + 1.6*far);
@@ -110,13 +173,20 @@ void main(){
   // Light paper ground; the strands draw as fine ink lines instead of glowing.
   float quiet = calm*mix(.45, 1., textSide) * (${GUIDE_LINE_COUNT}./u_lines);
   quiet *= mix(1., 1.35 + .85*chW, (1. - u_detail)*smoothstep(.15, .8, textSide));
+  if (desktop) {
+    // Carry the waves across both margins and the gap between the project columns.
+    quiet = mix(quiet, (1.25 + .55*textSide)*(${GUIDE_LINE_COUNT}./u_lines), chW*(1. - closing));
+    if (u_detail > .5) quiet = (.45 + .45*textSide)*(${GUIDE_LINE_COUNT}./u_lines);
+  }
   vec3 col = mix(u_paper*.99, u_paper*1.012, uv.y*.7 + .08*fbm(p*1.5 + u_time*.02));
   col = mix(col, mix(u_path, u_deep, .5), clamp(glow*.02*quiet, 0., .18));
   col = mix(col, u_deep, (1. - exp(-core*.8))*.6*quiet);
   col = mix(col, mix(u_deep, u_bg, .5), clamp(pulseGlow*.6*quiet, 0., .7));
   col = mix(col, u_mark, clamp(markGlow*.9*quiet, 0., .8));
-  vec2 meet = vec2((uv.x-.98)*asp, uv.y-.5);
-  col = mix(col, u_path, conv * .22 * exp(-dot(meet, meet)*30.));
+  if (!desktop) {
+    vec2 meet = vec2((uv.x-.98)*asp, uv.y-.5);
+    col = mix(col, u_path, conv * .22 * exp(-dot(meet, meet)*30.));
+  }
   col += (hash(mod(gl_FragCoord.xy, 512.)) - .5)/255.;
   gl_FragColor = vec4(min(col, 1.), 1.);
 }`;
@@ -174,7 +244,7 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   const uniform = (name) => gl.getUniformLocation(program, name);
   const styles = windowObject.getComputedStyle?.(documentObject.documentElement);
   for (const [name, token, fallback] of COLORS) gl.uniform3fv(uniform(name), readColor(styles, token, fallback));
-  const locations = { res: uniform('u_res'), time: uniform('u_time'), sec: uniform('u_sec'), vel: uniform('u_vel'), track: uniform('u_track'), lines: uniform('u_lines'), ptr: uniform('u_ptr') };
+  const locations = { travel: uniform('u_travel'), finish: uniform('u_finish'), res: uniform('u_res'), time: uniform('u_time'), sec: uniform('u_sec'), vel: uniform('u_vel'), track: uniform('u_track'), lines: uniform('u_lines'), ptr: uniform('u_ptr') };
   const sections = [...documentObject.querySelectorAll(GUIDE_SECTION_SELECTOR)];
   const detail = !documentObject.querySelector('body[data-home-page]');
   gl.uniform1f(uniform('u_detail'), detail ? 1 : 0);
@@ -199,9 +269,24 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   const pointer = [0.5, 0.5];
   const pointerTarget = [0.5, 0.5];
 
-  const measureSection = () => (detail
-    ? computeGuideProgress(windowObject.scrollY, documentObject.documentElement.scrollHeight, windowObject.innerHeight) * GUIDE_DETAIL_SPAN
-    : computeGuideSection(sections.map((element) => element.getBoundingClientRect()), windowObject.innerHeight * 0.5));
+  const firstProject = sections.findIndex(el => el.matches('.project-chapter'));
+  const lastProject = sections.findLastIndex(el => el.matches('.project-chapter'));
+  let travel = 0;
+  function measureSection() {
+    const height = windowObject.innerHeight;
+    const y = windowObject.scrollY || 0;
+    const bottom = documentObject.documentElement.scrollHeight - height;
+    if (detail) return computeGuideProgress(y, bottom + height, height) * GUIDE_DETAIL_SPAN;
+    const rects = sections.map(el => el.getBoundingClientRect());
+    const mid = height * .5;
+    if (firstProject >= 0) {
+      const first = rects[firstProject].top + y - mid;
+      // On very tall displays the last chapter may never leave the centre.
+      const last = Math.min(rects[lastProject].bottom + y - mid, bottom - Math.min(320, height * .4));
+      travel = guideTravel(y, first, last, bottom);
+    }
+    return computeGuideSection(rects, mid);
+  }
 
   function resize() {
     // Zoom or another monitor changes the device pixel ratio.
@@ -215,6 +300,9 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   }
 
   function draw() {
+    // Negative flag preserves the mobile shader. The band uses CSS pixels.
+    gl.uniform1f(locations.travel, travel);
+    gl.uniform2f(locations.finish, windowObject.innerWidth < 1025 ? -1 : 1, 112 / Math.max(1, windowObject.innerHeight));
     gl.uniform2f(locations.res, canvas.width, canvas.height);
     gl.uniform1f(locations.time, seconds);
     gl.uniform1f(locations.sec, section);
@@ -238,7 +326,7 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   function drawStill(force = false) {
     const next = measureSection();
     // The sideways track moves while the pinned section stands still, so it is part of the picture.
-    const key = `${next.toFixed(2)}|${resolveGuideTrack(getTrack ? getTrack() : -1, next).toFixed(2)}`;
+    const key = `${travel.toFixed(7)}|${next.toFixed(2)}|${resolveGuideTrack(getTrack ? getTrack() : -1, next).toFixed(2)}`;
     if (!force && key === stillKey) return;
     stillKey = key;
     section = next;

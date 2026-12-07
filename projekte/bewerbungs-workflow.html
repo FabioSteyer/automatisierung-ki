@@ -1,32 +1,89 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-job-detail>
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Vollautomatische Jobsuche – Fabio Steyer</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
+  <title>JobKlar – Vom Stellenfund zur Bewerbung – Fabio Steyer</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css">
-<link rel="stylesheet" href="../Verlaufsstudie.css"></head>
+  <link rel="stylesheet" href="../Verlaufsstudie.css">
+  <link rel="stylesheet" href="../desktop.css">
+  <script type="module" src="../desktop.mjs" blocking="render"></script>
+</head>
 <body>
   <canvas class="light-guide" data-light-guide aria-hidden="true"></canvas>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
-    <p class="eyebrow">Eigenanwendung, Bewerbungsassistent</p>
-    <h1 class="transition-title-project-2">Vollautomatische Jobsuche. Bewerbungen passend zu Stelle und eigenem Profil.</h1>
-    <p class="lead">Der Assistent sucht passende Stellen und bereitet für jede Stelle eine individuelle Bewerbung vor. Interviewvorbereitung und Interviewsimulation helfen beim nächsten Schritt.</p>
-    <div class="flow-visual detail-product detail-product-application" data-detail-product="application" data-project-visual="application" data-preview-sequence="application-detail" data-preview-duration="6200" aria-label="Fiktive Stellenanzeige wird geprüft, in ein Bewerbungspaket überführt und persönlich freigegeben.">
-      <p class="process-caption">Fiktive Stelle und synthetisches Profil</p>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Jobsuche</li><li data-sequence-step><b>02</b>Stelle &amp; Profil</li><li data-sequence-step><b>03</b>Bewerbung</li><li data-sequence-step><b>04</b>Interview</li><li data-sequence-step><b>05</b>Entscheidung</li></ol>
-      <button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+    <a class="case-return" href="../index.html#projekt-jobklar">← Zurück zum Projekt</a>
+    <div class="job-intro">
+      <header>
+        <p class="eyebrow">JobKlar · Eigenanwendung</p>
+        <h1>Vom Stellenfund zur Bewerbung</h1>
+        <p class="case-lead">Mein Assistent sucht nach passenden Stellen und gleicht die Anforderungen mit meinem Profil ab. Aus den belegten Erfahrungen entstehen ein Lebenslauf, ein Anschreiben und Fragen fürs Gespräch.</p>
+        <p class="job-decision">Was ich abschicke, entscheide ich selbst.</p>
+      </header>
+      <div class="job-file">
+        <div class="job-file-head">
+          <span>Fiktive Stelle und fiktives Profil</span>
+          <strong>Projektkoordination im Einkauf</strong>
+          <div class="job-radar" aria-hidden="true"><i></i></div>
+        </div>
+        <fieldset class="job-pages">
+          <legend class="case-sr">Ein Beispiel aus der Bewerbungsmappe auswählen</legend>
+          <input class="case-sr" type="radio" id="match" name="example" checked>
+          <label for="match">Abgleich</label>
+          <input class="case-sr" type="radio" id="letter" name="example">
+          <label for="letter">Anschreiben</label>
+          <input class="case-sr" type="radio" id="interview" name="example">
+          <label for="interview">Interview</label>
+          <div class="job-paper job-match">
+            <p><b>Gefordert</b>Liefertermine mit mehreren Zulieferern abstimmen.</p>
+            <p><b>Im Profil belegt</b>Termine für drei Lieferanten in einer Liste erfasst und mit dem Einkauf priorisiert.</p>
+            <p><b>Offen</b>SAP ist erwünscht. Im Profil fehlt dafür ein Nachweis.</p>
+          </div>
+          <div class="job-paper job-letter">
+            <p><b>Auszug aus dem Anschreiben</b>„Für drei Lieferanten habe ich die zugesagten Termine in einer Liste zusammengeführt. Bei Verzögerungen habe ich mit dem Einkauf geklärt, welche Lieferung zuerst gebraucht wurde.“</p>
+            <p><b>Prüfvermerk</b>Die Terminplanung ist belegt. Die Frage nach SAP-Kenntnissen bleibt offen.</p>
+          </div>
+          <div class="job-paper job-interview">
+            <p><b>Frage im Probeinterview</b>„Zwei Lieferanten melden gleichzeitig eine Verzögerung. Wie haben Sie entschieden, welche Lieferung Vorrang hat?“</p>
+            <p><b>Nachfrage</b>„Welche Informationen aus Ihrer Terminliste haben dem Einkauf bei der Entscheidung geholfen?“</p>
+          </div>
+        </fieldset>
+      </div>
     </div>
-    <section><h2>Der Engpass</h2><p>Wer sich bewirbt, muss immer wieder Stellen suchen, Anforderungen vergleichen und Unterlagen anpassen. Das kostet Zeit. Auch die Vorbereitung auf Gespräche findet oft getrennt davon statt.</p></section>
-    <section><h2>Die Lösung</h2><p>Der Assistent verbindet eine automatisierte Jobsuche mit Bewerbungen, die zur jeweiligen Stelle und zum eigenen Profil passen. Interviewvorbereitung und Interviewsimulation ergänzen den Ablauf.</p></section>
-    <section><h2>Der Ablauf</h2><ol class="process-flow"><li><strong>Finden</strong><span>Passende Stellen suchen.</span></li><li><strong>Abgleichen</strong><span>Stelle und eigenes Profil zusammenbringen.</span></li><li><strong>Vorbereiten</strong><span>Individuelle Bewerbung erstellen.</span></li><li><strong>Üben</strong><span>Interview vorbereiten und simulieren.</span></li><li><strong>Entscheiden</strong><span>Einreichung persönlich freigeben.</span></li></ol></section>
-    <section><h2>Mein Beitrag</h2><p>Ich habe den Assistenten aus meiner eigenen Jobsuche heraus konzipiert und entwickle ihn im praktischen Einsatz weiter.</p></section>
-    <section><h2>Ergebnis und Nutzen</h2><p>Die Jobsuche kann automatisiert laufen; für passende Stellen werden individuelle Bewerbungen vorbereitet. Die Entscheidung über eine Einreichung bleibt persönlich.</p></section>
-    <section class="boundary-note"><h2>Einordnung</h2><p>Eigene Anwendung in Entwicklung. Eine Wirkung bei fremden Nutzern oder eine Garantie für Bewerbungserfolg wird nicht behauptet.</p></section>
-    <a class="back-link" href="../index.html#projekt-jobklar">← Zurück zum Projekt</a>
+
+    <section class="case-reading">
+      <h2>Warum ich die Suche automatisiert habe</h2>
+      <div>
+        <p>Bei meiner Jobsuche tauchten dieselben Anzeigen auf mehreren Portalen auf. Für jeden interessanten Treffer musste ich die Anforderungen erneut mit meinen Nachweisen vergleichen und die passende Lebenslaufversion finden.</p>
+        <p>Heute durchsucht der Assistent regelmäßig die von mir ausgewählten Quellen. Er fasst doppelte Treffer zusammen und prüft den vollständigen Anzeigentext gegen meine Zielrollen und Ausschlusskriterien.</p>
+      </div>
+    </section>
+
+    <section class="case-reading">
+      <h2>Was aus einem Treffer wird</h2>
+      <ol class="case-steps job-steps">
+        <li><strong>Anforderungen abgleichen</strong><p>Der Assistent trennt Pflichtkriterien von Wünschen. Für jede Anforderung zeigt er die passende Erfahrung aus meinem Profil oder kennzeichnet eine offene Frage.</p></li>
+        <li><strong>Unterlagen zuschneiden</strong><p>Im Lebenslauf rücken passende Aufgaben nach vorn. Das Anschreiben greift eine davon auf und beschreibt, wie ich sie gelöst habe.</p></li>
+        <li><strong>Die fertige Bewerbung prüfen</strong><p>Vor dem Versand kontrolliere ich Aussagen und Schlüsselbegriffe. Zusätzlich prüft der Ablauf, ob der PDF-Text lesbar ist, die Metadaten stimmen und das Layout passt.</p></li>
+        <li><strong>Das Gespräch üben</strong><p>Eine Interviewsimulation fragt zu konkreten Aussagen aus der Bewerbung nach. So kann ich meine Beispiele durchgehen und mich auf Rückfragen zu offenen Punkten vorbereiten.</p></li>
+      </ol>
+    </section>
+
+    <section class="case-reading">
+      <h2>Mein Beitrag</h2>
+      <div><p>Ich habe die Suchregeln, die Bewertung der Stellen und die Qualitätsprüfungen aus meiner eigenen Bewerbungspraxis entwickelt. Ich lege fest, welcher Nachweis eine Aussage trägt, und prüfe die Ergebnisse selbst.</p>
+      <p>Mit KI-Unterstützung habe ich die Anweisungen, Dokumentvorlagen und technischen Abläufe ausgearbeitet. Aus dieser Eigenanwendung entwickle ich JobKlar als geführtes Werkzeug weiter.</p></div>
+    </section>
+    <aside class="job-note">
+      <h2>Stand der Entwicklung</h2>
+      <p>Ich nutze den Assistenten für meine eigene Jobsuche. Wie sich JobKlar bei anderen Bewerbenden bewährt, ist noch offen. Alle Angaben in der Beispielmappe sind erfunden.</p>
+      <a class="back-link" href="../index.html#projekt-jobklar">← Zurück zum Projekt</a>
+      <div class="job-radar" aria-hidden="true"><i></i></div>
+    </aside>
     <p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>

@@ -1,0 +1,299 @@
+.scene-key { display: none; }
+.case-return { display:inline-flex; align-items:center; min-height:44px; margin-block:1rem; }
+.tender-intro { display:grid; gap:clamp(1.5rem,5vw,5rem); align-items:center; }
+.tender-intro h1 { font-size:clamp(2.4rem,4.35vw,4.6rem); line-height:1.04; letter-spacing:-.045em; max-width:18ch; margin:.25em 0; }
+.tender-intro .eyebrow { font-size:.94rem; }
+.case-lead { max-width:50ch; font-size:clamp(1.1rem,1.55vw,1.4rem); line-height:1.48; }
+.case-sheet { margin:0; color:#f4f6fb; background:linear-gradient(125deg,#222f59,#101a3c 75%); border:1px solid #536596; border-radius:14px; padding:clamp(1rem,2vw,2rem); box-shadow:0 12px 35px #101a3c26; }
+.case-sheet figcaption { display:grid; gap:.1rem; }
+.case-sheet figcaption span { font-size:.9rem; color:#c5d0ed; }
+.case-sheet figcaption strong { font-size:clamp(1.3rem,2vw,1.85rem); }
+.case-sheet table { width:100%; margin-top:.7rem; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:1rem; }
+.case-sheet th,.case-sheet td { padding:.28em .55em; border-bottom:1px solid #596689; text-align:left; }
+.case-sheet td { text-align:right; }
+.case-sheet thead th { color:#ced9f3; font-size:.9rem; }
+.case-sheet thead th:last-child { text-align:right; }
+.case-sheet .exception { background:#344575; color:white; }
+.case-sheet p { font-size:1rem; margin:.75em 0 0; color:#e1e9ff; }
+.case-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.case-steps { padding-left:1.4em; margin:0; }
+.case-steps li { padding-inline-start:.35em; }
+.case-steps p { margin:.25em 0 1.15em; }
+@media (min-width:1025px) {
+  .tender-intro { grid-template-columns: minmax(0,1.3fr) minmax(0,.85fr); }
+  .case-reading { display:grid; grid-template-columns: minmax(15rem,.8fr) minmax(0,1.25fr); gap:clamp(2rem,7vw,7rem); }
+  .case-reading > p,.case-reading > div > p:first-child { margin-top:0; }
+}
+@media (min-width:1025px) and (prefers-reduced-motion:no-preference) {
+  html[data-tender-trip] .project-process-tender,
+  html[data-tender-trip] .case-sheet { view-transition-name:tender-document; }
+  html[data-tender-trip]::view-transition-group(tender-document) { animation-duration:480ms; animation-timing-function:cubic-bezier(.22,.75,.22,1); }
+  html[data-tender-trip]::view-transition-old(root), html[data-tender-trip]::view-transition-new(root) { animation-duration:340ms; }
+  html[data-tender-trip]::view-transition-old(tender-document),html[data-tender-trip]::view-transition-new(tender-document) { height:100%; object-fit:contain; }
+}
+@media (min-width:1025px) and (max-height:620px) {
+  .case-return { margin-block:.15rem; }
+  .case-sheet { padding:.85rem 1.15rem; }
+  .case-sheet table { line-height:1.22; margin-top:.4rem; }
+  .case-sheet th,.case-sheet td { padding:.22em .55em; }
+  .case-sheet p { margin-top:.5em; }
+}
+@media screen and (min-width: 1025px) {
+  .tender-special { --checked: round(nearest, var(--release), 1); }
+  .scene-art .tender-flag { opacity: calc(var(--flag) * (1 - var(--checked))); }
+  .scene-art .tender-checked { opacity: var(--checked); }
+  .voice-scene { --corrected: round(nearest, var(--right), 1); }
+  .voice-old { opacity: calc(1 - var(--corrected)); }
+  .voice-right { opacity: var(--corrected); }
+  .voice-wrong { opacity: calc((1 - var(--corrected)) * clamp(0, (var(--scene, 1) - .42) / .12, 1)); }
+
+  .scene-key {
+    display: grid; align-content: center; gap: .12em;
+    min-block-size: 4em; box-sizing: border-box;
+    border-inline-start: .22em solid var(--chapter-accent);
+    padding: .18em .75em; margin: .45em 0;
+    font: 600 calc(16px * var(--key-zoom, 1))/1.18 var(--font-sans);
+    color: var(--chapter-ink);
+  }
+  .scene-key span { font-size: .94em; font-weight: 450; }
+  .scene-key strong { font-weight: 650; }
+  .scene-art text[data-keyed-small] { visibility: hidden; }
+  .scene-art text[data-expanded-label] { font-size: var(--label-size); }
+  .project-process:has(.scene-key) .process-before,
+  .project-process:has(.scene-key) :is(.stop-branch, .reuse-branch) { display:none; }
+}
+
+/* Bewerbungsmappe */
+.job-intro {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.job-intro h1 {
+  margin: .24em 0 .36em;
+  max-width: 13ch;
+  font-size: clamp(2.6rem, 4.65vw, 4.85rem);
+  line-height: 1.01;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.job-intro .eyebrow { font-size: 1rem; color: #384daa; }
+.job-intro .job-decision { font-weight: 650; font-size: 1.1rem; }
+.job-file {
+  --file-pad: clamp(1rem, 2vw, 1.8rem);
+  background: linear-gradient(120deg, #101a3c, #263b85);
+  color: white;
+  border-radius: 1.2rem;
+  padding: 0 .75rem .75rem;
+  box-shadow: 0 18px 44px #17295322;
+  overflow: hidden;
+}
+.job-file-head {
+  position: relative;
+  isolation: isolate;
+  padding: var(--file-pad) 25% var(--file-pad) calc(var(--file-pad) - .4rem);
+}
+.job-file-head span { color: #c9d7ff; font-size: .95rem; }
+.job-file-head strong {
+  display: block;
+  font-size: clamp(1.5rem, 2.15vw, 2rem);
+  letter-spacing: -.028em;
+  line-height: 1.14;
+  margin-top: .28em;
+  text-wrap: balance;
+}
+.job-radar {
+  position: absolute;
+  z-index: -1;
+  top: 49%;
+  right: -1.3rem;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #e5edff 2%, transparent 3%),
+    repeating-radial-gradient(circle, transparent 0 15%, #b8caff75 15.4% 16%, transparent 16.5% 17%),
+    conic-gradient(from 15deg, transparent, #8baaff88 41deg, #e3f9ff 42deg, transparent 43deg);
+}
+.job-radar i {
+  position: absolute;
+  top: 27%;
+  left: 70%;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 5px #74cfff47, 0 0 20px 5px #7bbdff;
+}
+.job-pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+  align-items: start;
+}
+.job-pages label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  background: #263970;
+  color: #dae3ff;
+  border-radius: .65rem .65rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.job-pages label:hover { background: #405699; }
+.job-pages input:checked + label { background: #fafbff; color: #1e348e; }
+.job-pages input:focus-visible + label { outline: 3px solid #72bfff; outline-offset: -4px; }
+.job-paper {
+  grid-area: 2 / 1 / 3 / -1;
+  align-self: stretch;
+  visibility: hidden;
+  background: #fafbff;
+  color: #132045;
+  padding: var(--file-pad);
+  border-radius: 0 0 .75rem .75rem;
+}
+.job-paper p { margin: 0; font-size: clamp(1rem, 1.23vw, 1.16rem); line-height: 1.38; }
+.job-paper p + p { margin-top: .8em; padding-top: .8em; border-top: 1px solid #d8def2; }
+.job-paper b { display: block; color: #344eb7; font-weight: 650; margin-bottom: .15em; }
+.job-match p:last-child b { color: #984066; }
+#match:checked ~ .job-match, #letter:checked ~ .job-letter, #interview:checked ~ .job-interview {
+  visibility: visible;
+}
+.job-steps { list-style: none; padding-left: 0; }
+.job-steps li { position: relative; border-left: 1px solid #9aa9dc; padding: 0 0 1.6rem 1.45rem; }
+.job-steps li:last-child { border-color: transparent; padding-bottom: 0; }
+.job-steps li::before {
+  content: "";
+  position: absolute;
+  top: .4em;
+  left: -.36rem;
+  width: .66rem;
+  height: .66rem;
+  border-radius: 50%;
+  background: #4a64c8;
+  box-shadow: 0 0 0 .27rem #e0e6ff;
+}
+.job-steps p { margin-bottom: 0; }
+.job-note {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 3rem) 30% clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3vw, 3rem);
+  border-radius: 1.2rem;
+  background: linear-gradient(120deg, #101a3c, #263b85);
+  color: #fafbff;
+}
+.job-note h2 { font-size: clamp(1.6rem, 2.8vw, 2.6rem); }
+.job-note p { max-width: 72ch; margin-block: 1rem; }
+.job-note .back-link { color: white; }
+@media (min-width: 1025px) {
+  .job-intro { grid-template-columns: 1.1fr 1fr; }
+  .job-file { grid-column: 1; grid-row: 1; }
+}
+@media (min-width: 1025px) and (max-height: 680px) {
+  .job-file { --file-pad: .75rem; }
+  .job-intro h1 { font-size: clamp(2.5rem, 4vw, 3.6rem); }
+  .job-file-head { padding-block: .55rem; }
+  .job-file-head strong { font-size: 1.36rem; }
+  .job-paper p { font-size: 1rem; line-height: 1.25; }
+  .job-paper p + p { margin-top: .4em; padding-top: .4em; }
+  .job-intro .case-lead { font-size: 1.1rem; }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  html[data-motion="full"] [data-scan-started] .apply-sweep {
+    animation: radar-sweep 6s linear infinite paused;
+  }
+  html[data-motion="full"] [data-scan-started][data-radar-visible] .apply-sweep {
+    animation-play-state: running;
+  }
+}
+
+/* Der Radartreffer gibt den Fluchtpunkt für das gesamte Fenster vor. */
+@keyframes radar-dive {
+  0% { transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(.48, 0, .82, .56); }
+  34% { transform: translate(var(--pan-x), var(--pan-y)) scale(3.6); opacity: 1; }
+  54%, 100% { transform: translate(var(--pan-x), var(--pan-y)) scale(23); opacity: 0; }
+}
+@keyframes radar-arrive {
+  0%, 53% { clip-path: circle(0 at center); transform: scale(.6); }
+  74% { transform: scale(1); }
+  100% { clip-path: circle(76% at center); transform: scale(1); }
+}
+@keyframes radar-pulse {
+  0%, 36% { background-size: 48vmax 48vmax; }
+  82%, 100% { background-size: 245vmax 245vmax; }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  html[data-radar-trip] {
+    --radar-x: 28vw;
+    --radar-y: 55vh;
+    --pan-x: calc(50vw - var(--radar-x));
+    --pan-y: calc(50vh - var(--radar-y));
+    --flight: 1200ms;
+  }
+  html[data-radar-trip] body * { view-transition-name: none !important; }
+  html[data-radar-trip="in"] body[data-home-page]::after {
+    content: "";
+    position: fixed;
+    left: var(--radar-x);
+    top: var(--radar-y);
+    width: 2px;
+    height: 2px;
+    pointer-events: none;
+    view-transition-name: job-radar;
+  }
+  html[data-radar-trip]::view-transition {
+    background: radial-gradient(circle, #addfff 0%, #4269d7 12%, #192b71 38%, #0c1638 76%);
+    overflow: hidden;
+  }
+  html[data-radar-trip]::view-transition-group(job-radar) { animation-duration: var(--flight); }
+  html[data-radar-trip]::view-transition-image-pair(root) {
+    background:
+      radial-gradient(circle, transparent 5%, #b4eaff 5.3%, transparent 5.6%, transparent 13%, #80b4ff 13.2%, transparent 13.5%, transparent 28%, #7199ff99 28.2%, transparent 28.5%, transparent 51%, #6b94fa88 51.2%, transparent 51.5%),
+      repeating-conic-gradient(from 10deg, #8fafff22 0deg, transparent .3deg 15deg);
+    background-position: center;
+    animation: radar-pulse var(--flight) cubic-bezier(.44, .05, .7, 1) both;
+    background-repeat: no-repeat;
+  }
+  html[data-radar-trip]::view-transition-old(root),
+  html[data-radar-trip]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    transform-origin: var(--radar-x) var(--radar-y);
+    animation: radar-dive var(--flight) cubic-bezier(.52, .1, .8, .7) both;
+  }
+  html[data-radar-trip="in"]::view-transition-new(root),
+  html[data-radar-trip="out"]::view-transition-old(root) {
+    z-index: 1;
+    transform-origin: center;
+    animation: radar-arrive var(--flight) cubic-bezier(.36, .04, .18, 1) both;
+  }
+  html[data-radar-trip="out"]::view-transition-image-pair(root),
+  html[data-radar-trip="out"]::view-transition-old(root),
+  html[data-radar-trip="out"]::view-transition-new(root) { animation-direction: reverse; }
+}
+
+/* Nur die hellen Kapitel öffnen. Die Grafik behält ihre eigene deckende Fläche. */
+@media screen and (min-width: 1025px) {
+  body[data-home-page] :is(#projekt-jobklar, #projekt-wirtschaftlichkeit, #projekt-sprachtrainer) {
+    background: transparent;
+  }
+  :is(#projekt-jobklar, #projekt-wirtschaftlichkeit, #projekt-sprachtrainer) .project-chapter-copy,
+  :is(.tender-intro, .job-intro) > header,
+  .case-reading > :is(h2, div, p, ol),
+  main > .case-return, main > .back-link {
+    background-color: var(--signal-result);
+    box-shadow: 0 0 12px 2px var(--signal-result), 0 0 28px 6px var(--signal-result);
+  }
+}
