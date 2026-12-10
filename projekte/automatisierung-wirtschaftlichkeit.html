@@ -4,9 +4,11 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
-  <title>Tausende alte Rechnungen für eine Preisprüfung nutzbar machen – Fabio Steyer</title>
+  <title>Tausende Rechnungen und Angebote für die Preisprüfung aufbereiten – Fabio Steyer</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css">
   <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="preispruefung.css">
+  <script type="module" src="preispruefung.mjs"></script>
   <script type="module" src="../desktop.mjs" blocking="render"></script>
 </head>
 <body>
@@ -15,44 +17,154 @@
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
     <a class="case-return" href="../index.html#projekt-wirtschaftlichkeit">← Zurück zum Projekt</a>
-    <div class="price-intro">
-      <header>
-        <p class="eyebrow">Dokumentenverarbeitung · Python und OCR</p>
-        <h1>Tausende alte Rechnungen für eine Preisprüfung nutzbar machen</h1>
-        <p class="case-lead">Stimmen die Preise auf alten Rechnungen mit den damaligen Angeboten überein? Dafür habe ich eigene Python-Skripte entwickelt, die mehrere tausend Dokumente auslesen und die Preisangaben für den Vergleich ordnen.</p>
+    <article class="pp-story">
+      <header class="pp-copy pp-opening" data-chapter="0">
+        <span class="pp-label">Dokumentenverarbeitung · Früherer betrieblicher Einsatz</span>
+        <h1>Tausende Rechnungen und Angebote für die <em>Preisprüfung</em> aufbereiten</h1>
+        <p>Ein Handwerksbetrieb wollte wissen, ob sein Großhändler bei manchen Bestellungen den regulären Preis berechnet hatte, obwohl für das Bauvorhaben ein günstigerer Preis vereinbart war.</p>
+        <p>Für zwei Bauvorhaben habe ich mehrere tausend Rechnungen und Angebote aus etwas mehr als zwei Jahren aufgearbeitet. Meine Python-Skripte verglichen die Preise überall dort, wo sich eine Rechnungsposition eindeutig einem Angebot zuordnen ließ.</p>
       </header>
-      <figure class="price-sheet">
-        <figcaption>
-          <span>Fiktives Beispiel · Beträge in Euro</span>
-          <strong>Preisvergleich</strong>
-        </figcaption>
-        <table aria-label="Beispielpreise in Euro je Position">
+      <aside class="pp-rail" aria-label="Interaktiver Preisvergleich">
+        <div class="pp-pin">
+        <div class="pp-desk" id="vergleich">
+          <figure class="price-sheet">
+            <figcaption>
+              <svg class="pp-stack" viewBox="0 0 170 140" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-width="1.5">
+          <g stroke="#ffbad7">
+            <path d="M9 96 76 60l85 38-67 37Z" fill="#6d2d60"/>
+            <path d="M9 81 76 45l85 38-67 37Z" fill="#a24a78"/>
+            <path d="M9 64 76 28l85 38-67 37Z" fill="#501f48"/>
+            <path d="M9 44 76 8l61 27 24 31-67 37Z" fill="#fbecf5" transform="translate(0 -3)"/>
+          </g>
+          <path d="m137 32-19 10 43 21Z" fill="#f3a5c5"/>
+          <path stroke="#a96186" stroke-width="3" d="m40 40 33-18M50 45l47-25M62 50l46-25M87 61l32-17M96 65l32-17M105 69l32-17"/>
+          <path fill="#f35999" d="m55 54 68-36 11 5-68 36Z"/>
+          <g class="pp-beam"><path d="M2 62 77 22l91 41-74 41Z" fill="#f551974d" stroke="#ff79ae"/><path d="m2 62 92 42 74-41" stroke="#fff1fa" stroke-width="2"/></g>
+        </svg>
+              <span>Fiktiver Auszug · Stückpreise in Euro</span>
+              <strong>Welcher Preis galt bei der Bestellung?</strong>
+            </figcaption>
+            <table aria-label="Beispielpreise in Euro je Position">
           <thead><tr><th scope="col">Position</th><th scope="col">01</th><th scope="col">02</th><th scope="col">03</th></tr></thead>
           <tbody>
             <tr><th scope="row">Angebot</th><td><span>100</span></td><td><span>200</span></td><td><span>50</span></td></tr>
             <tr><th scope="row">Rechnung</th><td><span>100</span></td><td><span>250</span></td><td><span>50</span></td></tr>
           </tbody>
         </table>
-        <p><strong>Position 02 prüfen</strong>250 € statt 200 €. Wie kommt die Differenz von 50 € zustande?</p>
+          </figure>
+          <div class="pp-controls" hidden>
+            <div class="pp-options" role="group" aria-label="Position auswählen">
+              <button type="button" data-select="1" aria-controls="position-1" aria-pressed="false"><b>01</b>Artikel zuordnen</button>
+              <button type="button" data-select="2" aria-controls="position-2" aria-pressed="false"><b>02</b>Preis prüfen</button>
+              <button type="button" data-select="3" aria-controls="position-3" aria-pressed="false"><b>03</b>Angebot klären</button>
+            </div>
+            <div class="pp-hint">
+              <p>Bei Position 02 stehen 250 € auf der Rechnung und 200 € im Angebot. Woher kommen die 50 € Unterschied?</p>
+              <span>Wählen Sie eine Position, um die Belege zu prüfen.</span>
+            </div>
+          </div>
+          <section class="pp-check" id="position-1" aria-labelledby="frage-1">
+            <div class="pp-question">
+              <h3 id="frage-1" tabindex="-1">Ist das derselbe Artikel?</h3>
+              <p>Im Angebot steht die Artikelnummer A-104, auf der Rechnung A-208. Beide Stückpreise betragen 100 €.</p>
+              <button hidden type="button" class="pp-show" aria-controls="fund-1">Änderung anzeigen <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="pp-finding" id="fund-1">
+              <h3 tabindex="-1">Preis stimmt überein</h3>
+              <div class="pp-proof"><b>A-104</b> → <b>A-208</b></div>
+              <p>Die Artikeldatei des Großhändlers führt A-208 als neue Nummer für A-104. Damit lassen sich beide Nummern demselben Artikel zuordnen. Für diese Bestellung ist ein einziges Angebot maßgeblich.</p>
+              <p>Angebot 100 € · Rechnung 100 € · Differenz 0 €</p>
+            </div>
+          </section>
+          <section class="pp-check" id="position-2" aria-labelledby="frage-2">
+            <div class="pp-question">
+              <h3 id="frage-2" tabindex="-1">Welcher Preis stand in der Monatsdatei?</h3>
+              <p>Für diesen Artikel ist die Bestellung eindeutig dem Angebot über 200 € zugeordnet. Auf der Rechnung stehen 250 €.</p>
+              <button hidden type="button" class="pp-show" aria-controls="fund-2">Regulären Preis einblenden <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="pp-finding" id="fund-2">
+              <h3 tabindex="-1">Abweichung zur Prüfung</h3>
+              <div class="pp-proof"><span>Angebot<b>200 €</b></span><span>Rechnung<b>250 €</b></span><span>Monatspreis<b>250 €</b></span></div>
+
+              <p>Die Rechnung liegt 50 € über dem Angebot. Der berechnete Preis entspricht dem regulären Monatspreis. Jetzt ist am Originalbeleg zu prüfen, ob Artikel und Preis richtig erfasst wurden.</p>
+            </div>
+          </section>
+          <section class="pp-check" id="position-3" aria-labelledby="frage-3">
+            <div class="pp-question">
+              <h3 id="frage-3" tabindex="-1">Zweimal 50 €. Ist damit alles geklärt?</h3>
+              <p>Das sichtbare Angebot und die Rechnung nennen denselben Stückpreis.</p>
+              <button hidden type="button" class="pp-show" aria-controls="fund-3">Weitere Angebote anzeigen <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="pp-finding" id="fund-3">
+              <h3 tabindex="-1">Zuordnung offen</h3>
+              <div class="pp-proof"><span>Angebot 1<b>50 €</b></span><b>?</b><span>Angebot 2<b>45 €</b></span></div>
+              <p>Für denselben Artikel gibt es im selben Bauvorhaben ein zweites Angebot über 45 €. Aus der Bestellung geht nicht hervor, welches Angebot gilt.</p>
+              <p>Das Skript nimmt die Position aus dem automatischen Vergleich und setzt sie auf die Liste für die manuelle Prüfung. Zuerst muss geklärt werden, zu welchem Angebot die Bestellung gehört.</p>
+            </div>
+          </section>
+          <button type="button" hidden class="pp-reset">← Zurück zur Übersicht</button>
+        </div>
+        <small>Alle Belege, Artikelnummern und Beträge im Beispiel sind erfunden.</small>
+        </div>
+      </aside>
+      <section class="pp-copy" data-chapter="1">
+        <span class="pp-label">Python und Texterkennung</span>
+        <h2>Warum ich mich für Python entschieden habe</h2>
+        <p>Schon bei der Recherche war klar, dass die damaligen KI-Werkzeuge bei dieser Dokumentenmenge an ihre Verarbeitungslimits stoßen würden. Für die Preisprüfung war mir außerdem wichtig, dass dieselben Daten bei denselben Regeln zum selben Ergebnis führen.</p>
+        <p>Ich entwarf die Zuordnung der Artikel und die Regeln für den Preisvergleich selbst. Beim Programmieren der Python-Skripte und bei der Fehlersuche ließ ich mich von KI unterstützen.</p>
+      </section>
+      <section class="pp-copy" data-chapter="2">
+        <span class="pp-label">Belege auslesen</span>
+        <h2>Welche Zahl gehört zu welchem Artikel?</h2>
+        <p>Zunächst musste ich die Unterlagen aus Postfächern und der Dateiablage zusammentragen. Dafür schrieb ich unter anderem ein Skript für Outlook.</p>
+        <p>Manche PDFs enthielten bereits lesbaren Text. Bei eingescannten Seiten nutzte ich eine Texterkennung, kurz OCR. Die Belege waren unterschiedlich aufgebaut. Selbst wenn alle Zahlen richtig erkannt waren, musste das Skript noch den Preis finden, der zur jeweiligen Artikelnummer gehörte.</p>
+        <figure class="pp-scan" aria-label="Fiktives Beispiel. Zwei Belegformate ergeben dieselbe Position A-208 mit einem Stückpreis von 100 Euro.">
+        <div class="pp-docs" aria-hidden="true">
+          <div class="pp-doc"><b>Text-PDF</b><i></i><i></i><div><span>A-208</span> <span>100 €</span></div><i></i><i></i></div>
+          <div class="pp-doc pp-ocr"><b>Scan</b><i></i><i></i><i></i><div><span>100 €</span> <span>A-208</span></div><i></i></div>
+        </div>
+        <svg viewBox="0 0 400 52" preserveAspectRatio="none" aria-hidden="true"><path d="M98 0v9q0 17 17 17h170q17 0 17-17V0M200 26v24m-6-7 6 7 6-7"/></svg>
+        <figcaption>Artikel <b>A-208</b><span>Stückpreis <b>100 €</b></span></figcaption>
       </figure>
+      </section>
+      <section class="pp-copy" data-chapter="3">
+        <span class="pp-label">Position 01 · Artikel zuordnen</span>
+        <h2>Derselbe Artikel unter einer neuen Nummer</h2>
+        <p>Im Laufe der Bauvorhaben hatte der Großhändler einige Artikel umbenannt oder ihnen neue Nummern gegeben. Wenn eine Nummer keinen eindeutigen Treffer lieferte, kam die Position zunächst auf eine separate Liste.</p>
+        <p>Die monatlichen Artikeldateien des Großhändlers dokumentierten solche Änderungen. Damit konnte ich frühere und aktuelle Nummern desselben Artikels in einer Liste zusammenführen. Erst wenn die Zuordnung feststand, kam die Position für den Preisvergleich infrage.</p>
+        <button hidden type="button" class="pp-jump" data-select="1">Position 01 im Beispiel prüfen <span aria-hidden="true">↗</span></button>
+      </section>
+      <section class="pp-copy" data-chapter="4">
+        <span class="pp-label">Position 02 · Preis prüfen</span>
+        <h2>Drei Preise für eine Prüfung</h2>
+        <p>Die monatlichen Dateien im DATANORM-Format enthielten auch die regulären Artikelpreise. So konnte ich für den Monat der Rechnung nachvollziehen, was der Großhändler damals üblicherweise berechnete.</p>
+        <p>Wenn das Angebot eindeutig feststand, verglich das Skript den vereinbarten mit dem abgerechneten Stückpreis. Bei einer Abweichung ließ sich zusätzlich erkennen, ob der berechnete Preis dem damaligen regulären Preis entsprach.</p>
+        <p>Solche Fälle gab das Skript zur manuellen Prüfung aus. Anhand der Originalbelege konnte ich kontrollieren, ob es die Zahlen richtig ausgelesen hatte.</p>
+        <button hidden type="button" class="pp-jump" data-select="2">Position 02 im Beispiel prüfen <span aria-hidden="true">↗</span></button>
+      </section>
+      <section class="pp-copy" data-chapter="5">
+        <span class="pp-label">Position 03 · Angebot klären</span>
+        <h2>Wenn zwei Angebote zum selben Artikel passen</h2>
+        <p>Anfangs gingen wir davon aus, dass Bauvorhaben und Artikelnummer ausreichen, um den vereinbarten Preis zu bestimmen. Bei der Auswertung fand ich jedoch für denselben Artikel im selben Bauvorhaben mehrere Angebote mit unterschiedlichen Preisen.</p>
+        <p>Aus den Unterlagen ging oft nicht hervor, auf welches Angebot sich die Bestellung bezog. Diese Positionen schloss mein Skript vom automatischen Vergleich aus und führte sie separat zur Klärung auf.</p>
+        <button hidden type="button" class="pp-jump" data-select="3">Position 03 im Beispiel prüfen <span aria-hidden="true">↗</span></button>
+      </section>
+    </article>
+    <div class="pp-conclusion">
+      <section class="pp-copy" data-chapter="6">
+        <span class="pp-label">Ergebnis im Betrieb</span>
+        <h2>Was die Prüfung ergeben hat</h2>
+        <p>Gerade das erste und umfangreichste Angebot eines Bauvorhabens ließ sich trotz der Suche nicht auffinden. Ob tatsächlich reguläre Preise anstelle der vereinbarten Angebotspreise abgerechnet worden waren, konnte ich deshalb nicht eindeutig bestätigen.</p>
+        <p>Ich empfahl dem Betrieb, mit dem Großhändler zu klären, wie Bestellungen den Angeboten zugeordnet werden. Außerdem schlug ich vor, Bestellung, Lieferschein und Rechnung künftig zusammen abzulegen und gegeneinander zu prüfen.</p>
+      </section>
+      <section class="pp-copy" data-chapter="7">
+        <span class="pp-label">Kontakt</span>
+        <h2>Welche Angaben müssen Sie immer wieder in Belegen suchen?</h2>
+        <p>Schildern Sie mir, welche Dokumente Sie vergleichen und woran Sie eine Abweichung erkennen. Gemeinsam schauen wir uns an, welche Prüfschritte sich automatisieren lassen.</p>
+        <a class="pp-mail" href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir <span aria-hidden="true">↗</span></a>
+      </section>
     </div>
-    <section class="case-reading">
-      <h2>Der Engpass</h2>
-      <p>Die Rechnungen und Angebote lagen in unterschiedlichen Formaten vor. Manche Dateien enthielten lesbaren Text, andere nur das Bild einer Seite. Jede Seite einzeln zu prüfen hätte viel Zeit gekostet. Bei dieser Menge stießen die verfügbaren KI-Werkzeuge an ihre Nutzungslimits.</p>
-    </section>
-    <section class="case-reading">
-      <h2>Wie meine Skripte die Preise aufbereiten</h2>
-      <ol class="case-steps">
-        <li><strong>Text direkt auslesen</strong><p>Ich habe die historischen Unterlagen zusammengeführt. Bei Dateien mit eingebettetem Text lesen meine Python-Skripte den Inhalt direkt aus.</p></li>
-        <li><strong>Scans lesbar machen</strong><p>Bei gescannten Seiten verwandelt die optische Zeichenerkennung (OCR) das Bild in Text, den das Skript weiterverarbeiten kann.</p></li>
-        <li><strong>Preise für die Prüfung ordnen</strong><p>Die Skripte extrahieren die Preisangaben aus beiden Quellen und bringen sie in eine gemeinsame Struktur. So lassen sich die Rechnungspositionen mit den jeweiligen Angeboten vergleichen.</p></li>
-      </ol>
-    </section>
-    <section class="case-reading">
-      <h2>Was sich daraus ablesen lässt</h2>
-      <p>In der damaligen betrieblichen Untersuchung habe ich die Unterlagen für eine systematische Preisprüfung aufbereitet. Ein vollständiger automatischer Abgleich aller Dokumente, eine Falschabrechnung oder eine Rückerstattung sind damit nicht belegt. Die Beträge oben sind frei erfunden.</p>
-    </section>
-    <a class="back-link" href="../index.html#projekt-wirtschaftlichkeit">← Zurück zum Projekt</a><p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
+    <a class="back-link" href="../index.html#projekt-wirtschaftlichkeit">← Zurück zum Projekt</a>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>
 </body>

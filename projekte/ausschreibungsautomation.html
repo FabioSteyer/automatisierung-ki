@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css">
 <link rel="stylesheet" href="../Verlaufsstudie.css">
   <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="ausschreibung.css">
+  <script type="module" src="ausschreibung.mjs"></script>
   <script type="module" src="../desktop.mjs" blocking="render"></script>
 </head>
 <body>
@@ -17,35 +19,117 @@
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
     <a class="case-return" href="../index.html#projekt-ausschreibungen">← Zurück zum Projekt</a>
-    <div class="tender-intro">
-      <header>
-        <p class="eyebrow">Prozessautomatisierung · Früherer betrieblicher Einsatz</p>
-        <h1 class="transition-title-project-1" tabindex="-1">Ausschreibungen in wenigen Stunden vorbereiten</h1>
-        <p class="case-lead">Das Team wartete teils Wochen auf Preisauskünfte. Mit den vorhandenen Großhändlerdaten ließ sich das Leistungsverzeichnis in diesem Projekt binnen weniger Stunden zur Prüfung vorbereiten.</p>
+    <article class="lv-story">
+      <header class="lv-copy lv-opening" data-step="0">
+        <p class="lv-label">Prozessautomatisierung · Früherer betrieblicher Einsatz</p>
+        <h1 class="transition-title-project-1" tabindex="-1">Ausschreibungen <span>in <em>wenigen Stunden</em></span> vorbereiten</h1>
+        <p class="case-lead">Bei einem Handwerksbetrieb im Baugewerbe vergingen manchmal zwei Wochen, bis der Großhändler die Materialpreise schickte. Dabei hatte der Großhändler die Preise schon in Dateien bereitgestellt. Ich habe sie für die KI-gestützte Kalkulation nutzbar gemacht. So war das Leistungsverzeichnis bei vielen Ausschreibungen nach wenigen Stunden bereit für die Endkontrolle.</p>
       </header>
-      <figure class="case-sheet">
-        <figcaption><span>Fiktiver Auszug</span><strong>Leistungsverzeichnis</strong></figcaption>
-        <table><caption class="case-sr">Vier Beispielpreise und zwei von Menschen geprüfte Sonderfälle</caption>
-          <thead><tr><th scope="col">Position</th><th scope="col">Prüfauszug</th></tr></thead>
-          <tbody><tr><th scope="row">01</th><td>4,00 €</td></tr><tr><th scope="row">02</th><td>6,00 €</td></tr>
-          <tr class="exception"><th scope="row">03</th><td>Sonderfall · geprüft</td></tr><tr><th scope="row">04</th><td>5,00 €</td></tr>
-          <tr><th scope="row">05</th><td>3,00 €</td></tr><tr class="exception"><th scope="row">06</th><td>Sonderfall · geprüft</td></tr></tbody>
-        </table>
-        <p>Die Freigabe erteilt ein Mensch.</p>
-      </figure>
+      <div class="lv-rail">
+        <div class="lv-stage">
+          <figure class="case-sheet">
+            <figcaption><span>Fiktiver Auszug</span><strong>Leistungsverzeichnis</strong></figcaption>
+            <table>
+              <caption class="case-sr">Vier Beispielpreise und zwei fachlich geprüfte Sonderfälle. Position 01 und 03 lassen sich öffnen.</caption>
+              <thead><tr><th scope="col">Pos.</th><th scope="col">Bezeichnung</th><th scope="col">Preis / Prüfung</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">01</th><td><button type="button" aria-haspopup="dialog" data-example="01" commandfor="lv-01" command="show-modal" aria-label="Position 01 · Rohrverbinder erklären">Rohrverbinder<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7v18M7 16h18"/></svg></button></td><td>4,00 €</td></tr>
+                <tr><th scope="row">02</th><td>Artikel</td><td>6,00 €</td></tr>
+                <tr class="lv-checked"><th scope="row">03</th><td><button type="button" aria-haspopup="dialog" data-example="03" commandfor="lv-03" command="show-modal" aria-label="Position 03 · Abtransport erklären">Abtransport<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7v18M7 16h18"/></svg></button></td><td><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l7 7L26 9"/></svg>Geprüft</td></tr>
+                <tr><th scope="row">04</th><td>Artikel</td><td>5,00 €</td></tr>
+                <tr><th scope="row">05</th><td>Artikel</td><td>3,00 €</td></tr>
+                <tr class="lv-checked"><th scope="row">06</th><td>Sonderfall</td><td><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l7 7L26 9"/></svg>Geprüft</td></tr>
+              </tbody>
+            </table>
+            <p>Wählen Sie <b>01</b> oder <b>03</b>, um die Kalkulation nachzuvollziehen.</p>
+          </figure>
+          <figure class="lv-map">
+            <figcaption>Der Weg der Artikelliste</figcaption>
+            <div class="lv-track old">
+              <h3>Früher · Anfrage per E-Mail</h3>
+              <ol><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h18v22H7z M11 11h2m3 0h5m-10 5h2m3 0h5m-10 5h2m3 0h5"/></svg></span>Artikelliste</li><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h26v18H3z M3 8l13 10L29 8M3 25l9-10m8 0 9 10"/></svg></span>Anfragen</li><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M28 16A12 12 0 1 1 4 16a12 12 0 1 1 24 0 M16 9v8l5 3"/></svg></span>Warten</li><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h8M6 16h6M6 23h5m4-4L26 8l3 3-11 11-5 2zM23 11l3 3"/></svg></span>Eintragen</li></ol>
+            </div>
+            <div class="lv-track now">
+              <h3>Heute · Preise aus Dateien</h3>
+              <ol><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h18v22H7z M11 11h2m3 0h5m-10 5h2m3 0h5m-10 5h2m3 0h5"/></svg></span>Artikelliste</li><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3H6v26h20V11l-8-8v8h8M10 16h12m-12 5h6"/></svg></span>Export</li><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a11 4 0 1 0 22 0a11 4 0 1 0-22 0v16a11 4 0 0 0 22 0V8M5 16a11 4 0 0 0 22 0"/></svg></span>Preisabgleich</li><li><span><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v11h22V16M16 3v17m-6-6 6 6 6-6"/></svg></span>Import</li></ol>
+            </div>
+            <div class="lv-service"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h22M8 15v-3a8 8 0 0 1 16 0v3M14 4v5m4-5v5M10 15a6 6 0 0 0 12 0M5 29c1-8 21-8 22 0"/></svg><div><strong>Besondere Leistungen</strong><span>Die Fachleute im Betrieb prüfen die Kosten.</span></div></div>
+          </figure>
+        </div>
+      </div>
+      <section class="lv-copy lv-step-1" data-step="1">
+          <span class="lv-label">01 / Ausgangslage</span>
+          <h2>Wo blieb die Zeit?</h2>
+          <p>Was kostet das Material für eine Leitung? Und was kostet es, den Aushub abzutransportieren? In einem Leistungsverzeichnis stehen die Materialien und Arbeiten, die für ein Bauvorhaben kalkuliert werden müssen. Hier waren das teils mehrere hundert Positionen.</p>
+          <p>Die Mitarbeiterin im Büro sammelte die Artikel in Excel, schickte die Liste an den Großhändler und übertrug die Preise nach seiner Rückmeldung einzeln. Für Arbeiten wie den Abtransport musste sie die Kosten gesondert klären. All das lief neben dem Tagesgeschäft.</p>
+        </section>
+      <section class="lv-copy lv-step-2" data-step="2">
+          <span class="lv-label">02 / Kalkulation</span>
+          <h2>Was kostet eine Stunde in diesem Betrieb?</h2>
+          <p>Der Geschäftsführer wollte die Kalkulation mit KI unterstützen. Ich musste mich dafür erst in die Abläufe des Betriebs einarbeiten. Dazu ging ich der Frage nach, woher das Team für jede Position den passenden Preis bekam.</p>
+          <p>Ich richtete ein KI-Plugin in Google Sheets ein. Gemeinsam mit dem Geschäftsführer hinterlegte ich Stundenlöhne, Gerätekosten und Zuschläge. An den ersten Ausschreibungen prüften wir, wie gut die Schätzungen zu den tatsächlichen Kosten passten. Wo die KI zu allgemein kalkulierte, ergänzten wir die Werte des Betriebs.</p>
+          <aside class="lv-rates"><strong>Angaben aus dem Betrieb</strong><span>Lohn</span><span>Gerät</span><span>Zuschläge</span></aside>
+        </section>
+      <section class="lv-copy lv-step-3" data-step="3">
+          <span class="lv-label">03 / Preisermittlung</span>
+          <h2>Dieselbe Liste, ein kürzerer Weg</h2>
+          <p>Das Plugin erkannte die Artikel im Leistungsverzeichnis und konnte sie als Liste für die Preisanfrage ausgeben. Genau an dieser Stelle ließ sich das Warten oft ganz vermeiden.</p>
+          <p>Der Großhändler stellte seinen Kunden Dateien mit Artikelbeschreibungen und Preisen zur Verfügung. Für eine separate Rechnungsprüfung hatte ich bereits ein Python-Skript entwickelt, das diese Daten ausliest. Es konnte die exportierte Liste ohne jede Anpassung um die passenden Preise ergänzen.</p>
+          <p>Die Mitarbeiterin las die ergänzte Liste wieder ins Plugin ein. Das Plugin rechnete die Preise auf die benötigten Mengen hoch. So kamen für jede Ausschreibung die passenden Materialpreise in die Kalkulation, ohne dass wir den gesamten Katalog in der KI pflegen mussten.</p>
+        </section>
+      <section class="lv-copy lv-step-4" data-step="4">
+          <span class="lv-label">04 / Endkontrolle</span>
+          <h2>Woher kommt dieser Preis?</h2>
+          <p>Bei der Kontrolle sah das Team, welche Preise aus der Datei stammten und wie die KI ihre Schätzungen begründete. War ein Artikel nicht eindeutig zuzuordnen, konnte die Mitarbeiterin die Zuordnung prüfen oder den Preis für eine spätere Schätzung offenlassen.</p>
+          <p>Bei besonderen Arbeiten fragte sie die Fachleute im Betrieb. Ob das Angebot eingereicht wurde, entschied der Verantwortliche im Betrieb.</p>
+          <div class="lv-options" role="group" aria-label="Fiktive Beispielpositionen">
+            <button type="button" data-example="01" commandfor="lv-01" command="show-modal" aria-haspopup="dialog">01 · Material <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h20m-8-8 8 8-8 8"/></svg></button>
+            <button type="button" data-example="03" commandfor="lv-03" command="show-modal" aria-haspopup="dialog">03 · Arbeit <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h20m-8-8 8 8-8 8"/></svg></button>
+          </div>
+        </section>
+    </article>
+    <div class="lv-close">
+      <section class="lv-copy lv-step-5" data-step="5">
+          <span class="lv-label">05 / Einarbeitung</span>
+          <h2>Schritt für Schritt im Büro</h2>
+          <p>Die Mitarbeiterin hatte schon genug zu tun und war unsicher, ob sie mit der neuen Software zurechtkommen würde. Wir knüpften an vertraute Arbeitsschritte an. Sie konnte sich Notizen machen und jeden Schritt so oft mit mir wiederholen, bis sie sich sicher fühlte. Den Rest übernahm ich in der Zwischenzeit.</p>
+          <p>So erledigte sie immer mehr selbstständig. Später übernahm ein Kollege den eingerichteten Ablauf und die weitere Pflege der Kalkulationsdaten.</p>
+        </section>
+      <section class="lv-copy lv-step-6" data-step="6">
+          <span class="lv-label">06 / Ergebnis</span>
+          <h2>Als die Zeit auf der Baustelle knapp wurde</h2>
+          <p>An manchen Tagen konnten wir mehrere Leistungsverzeichnisse zur Endkontrolle vorbereiten. Brauchten wir für einzelne Leistungen Rückmeldungen aus dem Betrieb, dauerte es mitunter einige Tage.</p>
+          <p>Anfangs fehlte dem Betrieb die Zeit, um sich auf weitere Ausschreibungen zu bewerben. Wenige Wochen bis Monate nach der Einführung waren die Kapazitäten für die Ausführung der gewonnenen Aufträge ausgeschöpft.</p>
+          <small>Die Angaben beruhen auf meiner damaligen Arbeit im Betrieb. Die Bearbeitungszeit umfasst die Vorbereitung bis zur Endkontrolle. Alle gezeigten Beispiele sind fiktiv.</small>
+        </section>
+      <div class="lv-contact">
+        <div><h2>Wo wartet Ihr Team heute auf eine Rückmeldung?</h2><p>Gemeinsam schauen wir uns an, welche Daten schon vorhanden sind und welcher Schritt sich vereinfachen lässt.</p></div>
+        <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h20m-8-8 8 8-8 8"/></svg></a>
+      </div>
     </div>
-    <section class="case-reading"><h2>Wo ging die Zeit verloren?</h2><p>Für eine Ausschreibung sammelte das Team die benötigten Artikel, fragte beim Großhändler Preise an und übertrug sie einzeln ins Leistungsverzeichnis. Während das Tagesgeschäft weiterlief, wartete die Kalkulation auf Rückmeldungen.</p></section>
-    <section class="case-reading"><h2>Vom Artikelpreis zur geprüften Position</h2>
-      <ol class="case-steps">
-        <li><strong>Preise auslesen</strong><p>Ein Python-Skript liest die bereitgestellten DATANORM-Dateien des Großhändlers. Damit sind die dort enthaltenen Artikelpreise direkt verfügbar.</p></li>
-        <li><strong>Positionen vorbereiten</strong><p>Das KI-Werkzeug unterstützt die Mitarbeiterin beim Ausfüllen des Leistungsverzeichnisses. Die Preise kann sie aus den aufbereiteten Daten abrufen.</p></li>
-        <li><strong>Sonderfälle entscheiden</strong><p>Die Positionen 03 und 06 im Beispiel stehen für Fälle, die jemand einzeln prüfen muss. Erst nach dieser Kontrolle gibt der zuständige Entscheider die Einreichung frei.</p></li>
-      </ol>
-    </section>
-    <section class="case-reading"><h2>Mein Beitrag</h2><div><p>Gemeinsam mit dem Geschäftsführer habe ich den Engpass eingegrenzt. Ich habe das Skript für die Preisdaten entwickelt, das KI-Werkzeug in den Ablauf eingebunden und die Mitarbeiterin in beide Werkzeuge eingearbeitet.</p><p>Im Betrieb verschob sich die Arbeit vom Warten und Übertragen hin zur Kontrolle. Die Zeitangabe beschreibt diesen konkreten Einsatz.</p></div></section>
-    <section class="boundary-note"><h2>Einordnung</h2><p>Realer früherer Arbeitsablauf mit belegbarer technischer Preisdaten-Pipeline. Keine externe Kundenreferenz und keine öffentlich belegte Gewinn- oder Zeitersparnis.</p></section>
-    <a class="back-link" href="../index.html#projekt-ausschreibungen">← Zurück zum Projekt</a>
-    <p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
+    <a class="back-link" href="../index.html#projekt-ausschreibungen">
+      <svg class="lv-mini" viewBox="0 0 58 66" width="58" height="66" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="56" height="64" rx="6" fill="#13294d"/>
+        <path d="M10 12h26" stroke="#fff" stroke-width="3"/>
+        <path d="M10 22h19m-19 7h19m-19 7h19m-19 7h19m-19 7h19m-19 7h19M39 22h9m-9 7h9m-9 14h9m-9 7h9" stroke="#c8daf1" stroke-width="2"/>
+        <path d="m39 35 3 3 6-6m-9 24 3 3 6-6" stroke="#80f2da" stroke-width="2"/>
+      </svg>
+      ← Zurück zum Projekt
+    </a>
+    <dialog id="lv-01" aria-labelledby="lv-material" data-lenis-prevent>
+      <span class="lv-label">Fiktive Position 01 · Material</span>
+      <h2 id="lv-material">Rohrverbinder</h2>
+      <p>Ein Rohrverbinder steht mit 4,00 € pro Stück in der Preisdatei des Großhändlers. Das Plugin übernimmt den Stückpreis und berücksichtigt die Menge.</p>
+      <div class="lv-sum">3 × 4,00 € <strong>= 12,00 €</strong></div>
+      <button type="button" data-close commandfor="lv-01" command="close">← Zurück zum Auszug</button>
+    </dialog>
+    <dialog id="lv-03" aria-labelledby="lv-work" data-lenis-prevent>
+      <span class="lv-label">Fiktive Position 03 · Arbeit</span>
+      <h2 id="lv-work">Abtransport des Aushubs</h2>
+      <p>Für die Schätzung nutzt das Plugin die hinterlegten Kosten. Ob die Annahmen zu dieser Baustelle passen, hat eine Fachkraft geprüft.</p>
+      <div class="lv-sum"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l7 7L26 9"/></svg> Fachlich geprüft</div>
+      <button type="button" data-close commandfor="lv-03" command="close">← Zurück zum Auszug</button>
+    </dialog>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>
 </body>

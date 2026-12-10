@@ -3,29 +3,11 @@ const desktop = matchMedia('(min-width: 1025px)');
 // Each step describes the visible drawing at a stable scroll position.
 const keys = {
   tender: [
-    [0, 'Preisdatei → Leistungsverzeichnis', 'Positionen warten auf Preise.'],
-    [.22, 'Preise werden zugeordnet', '01 · 4,00 €   /   02 · 6,00 €'],
-    [.60, 'Zwei Sonderfälle offen', 'Positionen 03 und 06 brauchen Prüfung.'],
-    [.885, '03 und 06 geprüft', '04 · 5,00 €   /   05 · 3,00 €'],
-    [.97, '03 und 06 geprüft · Freigegeben', 'Preise: 4,00 · 6,00 · 5,00 · 3,00 €']
-  ],
-  application: [
-    [0, 'Stellenradar', 'Offene Stellen erscheinen im Suchfeld.'],
-    [.36, 'Passende Stelle gefunden', 'Der markierte Treffer wird geprüft.'],
-    [.62, 'Anschreiben und Lebenslauf', 'Die Unterlagen passen zur ausgewählten Stelle.'],
-    [.90, 'Senden oder verwerfen', 'Die Entscheidung trifft die Person.']
-  ],
-  decision: [
-    [0, 'Alte Dokumente → Skript', 'Rechnungen und Angebote in verschiedenen Formaten.'],
-    [.16, 'Textdatei direkt lesen', 'Vorhandenen Text auslesen.'],
-    [.39, 'Scan per Texterkennung lesen', 'Beide Wege führen zum Preisvergleich.'],
-    [.88, 'Preisvergleich', '100 · 200 · 50   /   100 · 250 · 50']
-  ],
-  knowledge: [
-    [0, 'KI A und KI B', 'Beide arbeiten am gemeinsamen Wissen.'],
-    [.35, 'Stopp für KI B', 'Die zweite Änderung wartet.'],
-    [.55, 'KI B liest den neuen Stand', 'Erst danach schreibt sie weiter.'],
-    [.91, 'Nichts überschrieben', 'Beide Änderungen sind erhalten.']
+    [0, 'Was kostet das Material, was die Arbeit?', 'Der Rohrverbinder hat einen Stückpreis. Der Abtransport hängt von der Baustelle ab.'],
+    [.22, 'Rohrverbinder · 4,00 € pro Stück', 'Das Programm übernimmt den Preis aus der Datei des Großhändlers.'],
+    [.60, 'Abtransport von Aushub · Kosten schätzen', 'Die KI nutzt die Kosten des Betriebs. Eine Fachkraft prüft die Schätzung.'],
+    [.885, 'Kosten für die nächste Ausschreibung', 'Ergänzte Kosten stehen auch beim nächsten Angebot zur Verfügung.'],
+    [.97, 'Fachlich geprüft', '4,00 € je Rohrverbinder. Die geprüften Kosten für den Abtransport helfen auch beim nächsten Angebot.']
   ],
   language: [
     [0, 'Sprache → Transkript', 'Ein gesprochener Satz wird zu Text.'],
@@ -35,16 +17,88 @@ const keys = {
   ]
 };
 
+function initScrollExample(drawing) {
+  const track = drawing.parentElement;
+  const chapter = track.parentElement;
+  const copy = chapter.querySelector('.project-chapter-copy');
+  const controls = drawing.querySelector('[data-example-controls]');
+  const buttons = [...controls.querySelectorAll('button')];
+  const art = controls.parentElement;
+  const stops = [.31, .68, 1];
+  let frame = 0;
+  let previous = -1;
+  let start = 0, distance = 1;
+
+  function show(progress) {
+    art.style.setProperty('--example-position', progress.toFixed(5));
+    const active = progress < .32 ? 0 : progress < .69 ? 1 : 2;
+    if (active !== previous) {
+      art.dataset.exampleStep = buttons[active].value;
+      buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
+      previous = active;
+    }
+  }
+  function render() {
+    frame = 0;
+    if (chapter.hasAttribute('data-example-track')) show(Math.min(1, Math.max(0, (scrollY - start) / distance)));
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+  function measure() {
+    const active = desktop.matches && document.documentElement.dataset.motion === 'full'
+      && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wasActive = chapter.hasAttribute('data-example-track');
+    chapter.toggleAttribute('data-example-track', active);
+    if (!active) {
+      if (wasActive || previous < 0) show(1);
+      return;
+    }
+    chapter.style.setProperty('--example-copy-height', copy.offsetHeight + 'px');
+    // Both stops are measured from the actual sticky track, also after font or window changes.
+    start = scrollY + track.getBoundingClientRect().top - parseFloat(getComputedStyle(drawing).top);
+    distance = Math.max(1, track.offsetHeight - drawing.offsetHeight);
+    render();
+  }
+  const resize = new ResizeObserver(measure);
+  for (const element of [track, drawing, copy, document.body]) resize.observe(element);
+  new MutationObserver(measure).observe(document.documentElement, {attributes:true, attributeFilter:['data-motion']});
+  addEventListener('resize', measure);
+  addEventListener('scroll', schedule, {passive:true});
+  desktop.addEventListener('change', measure);
+  document.fonts.ready.then(measure);
+
+  // Jump directly to the measured start, keeping the copy as the keyboard focus target.
+  const indexLink = document.querySelector(`.project-index a[href="#${copy.id}"]`);
+  indexLink?.addEventListener('click', event => {
+    if (!chapter.hasAttribute('data-example-track') || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== indexLink.hash) history.pushState(history.state, '', indexLink.hash);
+    copy.focus({preventScroll:true});
+    measure();
+    scrollTo({top:start, behavior:'instant'});
+  });
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    if (chapter.hasAttribute('data-example-track')) scrollTo({top:start + distance * stops[index], behavior:'smooth'});
+    else show(stops[index]);
+  }));
+  controls.hidden = false;
+  measure();
+}
+
 function addSceneKey(drawing) {
+  const radar = drawing.dataset.chapterScene === 'application';
+  if (drawing.querySelector('[data-example-controls]')) { initScrollExample(drawing); return; }
   const steps = keys[drawing.dataset.chapterScene];
-  if (!steps) return;
-  const key = document.createElement('div');
-  key.className = 'scene-key';
+  if (!steps && !radar) return;
+  const key = radar ? drawing.querySelector('.application-example') : document.createElement('div');
   const title = document.createElement('strong');
   const description = document.createElement('span');
-  key.append(title, description);
-  drawing.querySelector('.process-caption').after(key);
-  const radar = drawing.dataset.chapterScene === 'application';
+  if (!radar) {
+    key.className = 'scene-key';
+    key.append(title, description);
+    drawing.querySelector('.process-caption').after(key);
+  }
   if (radar) {
     // Pause offscreen without losing the angle when scrolling back down to the radar.
     new IntersectionObserver(entries => {
@@ -54,12 +108,17 @@ function addSceneKey(drawing) {
   let current;
   function update() {
     if (!desktop.matches) return;
+    const scene = drawing.style.getPropertyValue('--scene');
+    const progress = Number(scene || 1);
+    if (radar) {
+      drawing.toggleAttribute('data-scan-started', Number(scene) > 0);
+      if (scene) key.dataset.step = progress < .43 ? 'match' : progress < .78 ? 'review' : 'interview';
+      else delete key.dataset.step;
+      return;
+    }
     const scale = Number.parseFloat(drawing.style.scale) || 1;
     const zoom = (1 / scale).toFixed(3);
     if (key.style.getPropertyValue('--key-zoom') !== zoom) key.style.setProperty('--key-zoom', zoom);
-    const scene = drawing.style.getPropertyValue('--scene');
-    const progress = Number(scene || 1);
-    if (radar) drawing.toggleAttribute('data-scan-started', Number(scene) > 0);
     const step = steps.findLast(([at]) => progress >= at);
     if (current !== step) {
       title.textContent = step[1];
@@ -84,7 +143,6 @@ function addSceneKey(drawing) {
       let room = 0;
       if (label.closest('.tender-value,.tender-special')) room = 66;
       else if (label.matches('.art-num')) room = 29;
-      else if (label.closest('.docs-cell')) room = 39;
       else if (label.matches('.art-label')) room = 156;
       else if (label.closest('.apply-choice')) room = 76;
       else if (label.closest('.lanes-stopmark')) room = 58;
@@ -110,6 +168,132 @@ function addSceneKey(drawing) {
   document.fonts.ready.then(refresh);
   refresh();
 }
+function exampleBottomInset() {
+  return Math.min(64, Math.max(28, innerHeight * .075));
+}
+
+function initExampleLoop(drawing) {
+  const copy = drawing.closest('article').querySelector('.project-chapter-copy');
+  const art = drawing.querySelector('.workshop-example, .lesson-example');
+  const controls = art.querySelector('[role="group"]');
+  const buttons = [...controls.querySelectorAll('button[value]')];
+  const playback = drawing.querySelector('[data-workshop-playback], [data-loop-playback]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const lesson = drawing.hasAttribute('data-lesson-scene');
+  const run = lesson ? 6500 : 7200, hold = 2200, fade = 300;
+  const stops = [.31, .68, 1];
+  let elapsed = 0, last = 0, frame = 0, step = -1;
+  let visible = false, paused = false, entering = true, aligned = false;
+  let motion;
+
+  function paint(progress, ink = 1) {
+    art.style.setProperty('--example-position', progress.toFixed(5));
+    art.style.setProperty('--loop-ink', ink.toFixed(3));
+    const active = progress < .32 ? 0 : progress < .69 ? 1 : 2;
+    if (active === step) return;
+    step = active;
+    art.dataset.exampleStep = buttons[active].value;
+    buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
+  }
+
+  function tick(now) {
+    frame = 0;
+    if (last) elapsed += now - last;
+    last = now;
+    const restart = run + hold + fade;
+    if (elapsed >= restart + fade) {
+      elapsed = 0;
+      entering = false;
+    }
+    const progress = elapsed < restart ? Math.min(1, elapsed / run) : 0;
+    const ink = Math.min(1, Math.abs(elapsed - restart) / fade);
+    paint(progress, ink);
+    frame = requestAnimationFrame(tick);
+  }
+
+  function syncPlayback() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    last = 0;
+    if (motion && visible && !document.hidden && !paused) frame = requestAnimationFrame(tick);
+  }
+
+  function alignEntry() {
+    if (!motion || !visible || document.hidden || paused) return;
+    const box = copy.getBoundingClientRect();
+    const remaining = box.bottom - (innerHeight - exampleBottomInset());
+    const fits = remaining <= 1 && box.top >= 0;
+    if (fits && !aligned) {
+      elapsed = run;
+      entering = false;
+      paint(1);
+    } else if (entering) {
+      const fraction = Math.max(0, Math.min(1, 1 - remaining / Math.max(box.height, innerHeight * .55)));
+      elapsed = Math.max(elapsed, run * fraction);
+    }
+    aligned = fits;
+  }
+
+  function updatePlayback() {
+    if (lesson) {
+      const label = paused ? 'Animation fortsetzen' : 'Animation pausieren';
+      playback.setAttribute('aria-label', label);
+      playback.title = label;
+      playback.toggleAttribute('data-paused', paused);
+    } else {
+      playback.textContent = paused ? 'Abspielen' : 'Pause';
+    }
+  }
+
+  function setMode() {
+    const next = desktop.matches && document.documentElement.dataset.motion === 'full' && !reduced.matches;
+    if (next === motion) return;
+    motion = next;
+    paused = false;
+    entering = true;
+    aligned = false;
+    elapsed = 0;
+    playback.hidden = !motion;
+    updatePlayback();
+    paint(motion ? 0 : 1);
+    alignEntry();
+    syncPlayback();
+  }
+
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    entering = false;
+    elapsed = run * stops[index];
+    paint(stops[index]);
+    syncPlayback();
+  }));
+  playback.addEventListener('click', () => {
+    paused = !paused;
+    updatePlayback();
+    syncPlayback();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= .12;
+    if (!visible && !paused && motion) {
+      entering = true;
+      aligned = false;
+      elapsed = 0;
+      paint(0);
+    }
+    alignEntry();
+    syncPlayback();
+  }, {threshold:[0,.12]}).observe(drawing);
+  addEventListener('scroll', alignEntry, {passive:true});
+  new ResizeObserver(alignEntry).observe(copy);
+  addEventListener('resize', alignEntry);
+  document.addEventListener('visibilitychange', () => { alignEntry(); syncPlayback(); });
+  new MutationObserver(setMode).observe(document.documentElement, {attributes:true, attributeFilter:['data-motion']});
+  reduced.addEventListener('change', setMode);
+  desktop.addEventListener('change', setMode);
+  controls.hidden = false;
+  setMode();
+}
+
+document.querySelectorAll('[data-workshop-scene], [data-lesson-scene]').forEach(initExampleLoop);
 document.querySelectorAll('[data-chapter-scene]').forEach(addSceneKey);
 
 const cases = [
@@ -169,9 +353,11 @@ function aimAtRadar(transition, phase, entering) {
 // Anchor each snapshot to the SVG grid so it follows scroll restoration and scaling.
 function capturePrices() {
   const home = document.querySelector('#projekt-wirtschaftlichkeit');
-  const scene = home?.querySelector('.docs-scene');
+  const scene = home?.querySelector('.price-grid-frame');
   const cells = document.querySelectorAll(home ? '.docs-cell' : '.price-sheet td span');
   const snapshots = [];
+  // Capture the six amounts at their settled grid coordinates from any scroll position.
+  if (scene) home.setAttribute('data-price-capture', '');
   const grid = scene?.getBoundingClientRect();
   for (const [i, cell] of cells.entries()) {
     let target = cell;
@@ -189,6 +375,8 @@ function capturePrices() {
         height: 100 * rect.height / grid.height + '%',
         fontSize: Math.min(16, scene.clientWidth / 40) + 'px'
       });
+      // Only position 02 is shown on the homepage. The other four values fade in on the detail page.
+      if (cell.classList.contains('price-context')) target.style.opacity = '0';
       scene.append(target);
       cell.style.visibility = 'hidden';
     }
@@ -197,6 +385,7 @@ function capturePrices() {
     snapshots.push([cell, target]);
   }
   return () => {
+    if (scene) home.removeAttribute('data-price-capture');
     for (const [cell, target] of snapshots) {
       if (home) {
         cell.style.removeProperty('visibility');
@@ -230,11 +419,14 @@ function captureMemory() {
     ['.lanes-write-a', 'memory-a'],
     ['.lanes-write-b', 'memory-b']
   ];
+  const progress = Number(getComputedStyle(scene).getPropertyValue('--workshop-progress'));
+  const labels = ['Workshop', progress >= .30 ? '10 Uhr' : '9 Uhr', progress >= .955 ? 'Raum 3' : 'Raum offen'];
   const boxes = parts.map(([selector]) => scene.querySelector(selector).getBoundingClientRect());
   const layers = parts.map(([, name], i) => {
     const box = boxes[i];
     const layer = document.createElement('span');
     layer.className = 'memory-snapshot ' + name;
+    layer.textContent = labels[i];
     layer.setAttribute('aria-hidden', 'true');
     Object.assign(layer.style, {
       left: (box.left - grid.left) / grid.width * 100 + '%',
@@ -335,8 +527,19 @@ addEventListener('pageswap', event => prepareTrip(event, event.activation));
 addEventListener('pagereveal', event => prepareTrip(event, window.navigation?.activation));
 
 function centerDrawing(chapter) {
+  if (chapter?.querySelector('[data-workshop-scene], [data-lesson-scene]')) {
+    const copy = chapter.querySelector('.project-chapter-copy');
+    scrollTo({top:scrollY + copy.getBoundingClientRect().bottom - innerHeight + exampleBottomInset(), behavior:'instant'});
+    return;
+  }
   const drawing = chapter?.querySelector('[data-chapter-scene]');
   if (!drawing) return;
+  if (chapter.hasAttribute('data-example-track')) {
+    const track = drawing.parentElement;
+    const end = scrollY + track.getBoundingClientRect().bottom - drawing.offsetHeight - parseFloat(getComputedStyle(drawing).top);
+    scrollTo({top: end, behavior:'instant'});
+    return;
+  }
   const track = drawing.parentElement.getBoundingClientRect();
   const end = scrollY + track.top + drawing.getBoundingClientRect().height / 2 - innerHeight * .15;
   scrollTo({top:end, behavior:'instant'});

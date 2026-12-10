@@ -4,9 +4,11 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
-  <title>Damit KI nicht bei jedem Gespräch wieder bei null anfängt – Fabio Steyer</title>
+  <title>Ein gemeinsames Gedächtnis für Claude und Codex – Fabio Steyer</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css">
   <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="wissen.css">
+  <script type="module" src="wissen.mjs"></script>
   <script type="module" src="../desktop.mjs" blocking="render"></script>
 </head>
 <body>
@@ -15,45 +17,175 @@
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
     <a class="case-return" href="../index.html#projekt-wissensbetrieb">← Zurück zum Projekt</a>
-    <div class="memory-intro">
-      <header>
-        <p class="eyebrow">KI und Wissensarbeit · Eigenanwendung</p>
-        <h1>Damit KI nicht bei jedem Gespräch wieder bei null anfängt</h1>
-        <p class="case-lead">Wichtige Entscheidungen bleiben oft in einzelnen KI-Chats zurück. Für meine Arbeit habe ich deshalb ein externes Memory-System aufgebaut. Es hält geprüfte Informationen außerhalb der Chats fest und stellt sie bei späteren Aufgaben wieder bereit.</p>
+    <article class="wk-story">
+      <header class="wk-copy wk-part-0" data-chapter="0">
+        <span class="wk-kicker">KI und Wissensarbeit · Eigenanwendung</span>
+        <h1>Ein gemeinsames <em>Gedächtnis</em> für Claude und Codex</h1>
+        <p>Wenn ich bei Claude das Nutzungslimit erreichte, wollte ich mit Codex weiterarbeiten. Aber woher sollte Codex wissen, was ich mit Claude schon geklärt hatte und welcher Schritt als Nächstes anstand?</p>
+        <p>Heute greifen beide Assistenten auf dieselben Projektnotizen zu. Sobald ich die Sitzung mit Claude abgeschlossen habe, kann ich mit Codex genau dort weitermachen. Auch wenn ich ein Projekt längere Zeit liegen lasse, muss ich der KI seine Vorgeschichte nicht noch einmal erklären.</p>
       </header>
-      <figure class="memory-page">
-        <figcaption>
-          <span>Fiktives Beispiel · Workshop</span>
-          <strong>Gemeinsames Wissen</strong>
-        </figcaption>
-        <div class="memory-entry memory-a">
-          <b>KI A</b><p>Hält die neue Uhrzeit fest.<strong>Beginn um 10 Uhr</strong></p>
+      <aside class="wk-rail" aria-label="Interaktives Beispiel zum gemeinsamen Wissen">
+        <div class="wk-lab" id="workshop">
+          <figure class="memory-page">
+            <figcaption>
+              <svg class="wk-orbit" viewBox="0 0 210 124" aria-hidden="true" fill="none">
+              <defs>
+                <radialGradient id="wk-core" cx="30%" cy="24%" r="80%"><stop stop-color="#f8ffff"/><stop offset=".45" stop-color="#92fff3"/><stop offset="1" stop-color="#19c8bc"/></radialGradient>
+                <radialGradient id="wk-haze"><stop stop-color="#42f8df" stop-opacity=".46"/><stop offset="1" stop-color="#46e6e5" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="106" cy="61" r="61" fill="url(#wk-haze)"/>
+              <g stroke="#82e6e1" stroke-width="1.1">
+                <ellipse cx="106" cy="61" rx="96" ry="25" transform="rotate(-16 106 61)" opacity=".8"/>
+                <ellipse cx="106" cy="61" rx="85" ry="36" transform="rotate(32 106 61)" opacity=".55"/>
+                <ellipse cx="106" cy="61" rx="58" ry="34" transform="rotate(-58 106 61)" stroke="#b2bfff"/>
+              </g>
+              <g stroke="#bcfff9" stroke-dasharray="2 4" opacity=".8"><path d="M37 99 106 61 171 30M47 22 106 61 147 106M117 9 106 61 188 63"/></g>
+              <circle cx="106" cy="61" r="18" stroke="#90fdf5" opacity=".55"/>
+              <circle cx="106" cy="61" r="11" fill="url(#wk-core)"/>
+              <g fill="#b9c9ff"><circle cx="47" cy="22" r="5"/><circle cx="147" cy="106" r="4"/><circle cx="117" cy="9" r="3"/></g>
+              <g fill="#a2ffee"><circle cx="37" cy="99" r="4"/><circle cx="171" cy="30" r="5.5"/><circle cx="188" cy="63" r="3"/></g>
+              <g transform="rotate(-16 106 61)"><circle class="wk-traveller" r="4" fill="white"/></g>
+            </svg>
+              <span>Fiktives Beispiel · Workshop</span>
+              <strong>Gemeinsames Wissen</strong>
+            </figcaption>
+            <div class="memory-entry memory-a">
+              <b>KI A</b><p>Hält die neue Uhrzeit fest.</p><strong>Beginn um 10 Uhr</strong>
+            </div>
+            <div class="memory-entry memory-b">
+              <b>KI B</b><p>Liest den neuen Stand und ergänzt den Ort.</p><strong>Raum 3</strong>
+            </div>
+            <div class="memory-answer"><span>Im nächsten Chat</span><p>„Der Workshop beginnt um 10 Uhr in Raum 3.“</p></div>
+          </figure>
+          <div class="wk-body">
+            <section class="wk-screen wk-intro" data-screen="start" aria-labelledby="wk-start">
+              <p class="wk-message"><small>Neue Nachricht</small>„Wir wechseln in Raum 5. Die Uhrzeit bleibt gleich.“</p>
+              <h3 id="wk-start" tabindex="-1">Was erfährt der nächste Assistent?</h3>
+              <p>Vergleichen Sie die beiden Abläufe.</p>
+              <div class="wk-choices">
+                <button type="button" data-go="edit3" hidden>Nur im Chat korrigiert<span aria-hidden="true">→</span></button>
+                <button type="button" data-go="edit5" hidden>Projektnotiz aktualisiert<span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+            <section class="wk-screen" data-screen="edit3" aria-labelledby="wk-edit3">
+              <h3 id="wk-edit3" tabindex="-1">Nur im Chat korrigiert</h3>
+              <p class="wk-speech"><small>Im laufenden Gespräch</small>„Alles klar, ich ändere den Raum auf 5.“</p>
+              <p class="wk-source"><small>In der Projektnotiz</small>Beginn um 10 Uhr · <strong>Raum 3</strong></p>
+              <button type="button" data-go="reply3" hidden>Neuen Chat öffnen<span aria-hidden="true">→</span></button>
+            </section>
+            <section class="wk-screen" data-screen="reply3" aria-labelledby="wk-reply3">
+              <h3 id="wk-reply3" tabindex="-1">„Bitte entwirf die Einladung für den Workshop.“</h3>
+              <p class="wk-invite"><small>Entwurf</small>„Wir treffen uns um 10 Uhr in <strong>Raum 3</strong>.“</p>
+              <p><strong>Der alte Raum steht wieder in der Einladung.</strong> Der neue Chat hat die Projektnotiz gelesen. Dort fehlt die Korrektur.</p>
+              <button type="button" data-go="edit5" hidden>Mit aktualisierter Notiz vergleichen<span aria-hidden="true">→</span></button>
+            </section>
+            <section class="wk-screen" data-screen="edit5" aria-labelledby="wk-edit5">
+              <h3 id="wk-edit5" tabindex="-1">Projektnotiz aktualisiert</h3>
+              <p class="wk-speech"><small>Im laufenden Gespräch</small>„Alles klar, ich ändere den Raum auf 5.“</p>
+              <p class="wk-source"><small>In der Projektnotiz</small>Beginn um 10 Uhr · <strong>Raum 5</strong></p>
+              <button type="button" data-go="reply5" hidden>Neuen Chat öffnen<span aria-hidden="true">→</span></button>
+            </section>
+            <section class="wk-screen" data-screen="reply5" aria-labelledby="wk-reply5">
+              <h3 id="wk-reply5" tabindex="-1">„Bitte entwirf die Einladung für den Workshop.“</h3>
+              <p class="wk-invite"><small>Entwurf</small>„Wir treffen uns um 10 Uhr in <strong>Raum 5</strong>.“</p>
+              <p><strong>Der neue Raum steht in der Einladung.</strong> Der nächste Assistent findet die geänderte Raumnummer und die bisherige Uhrzeit zusammen in der Projektnotiz.</p>
+              <button type="button" data-go="conflict" hidden>Älteren Entwurf prüfen<span aria-hidden="true">→</span></button>
+            </section>
+            <section class="wk-screen" data-screen="conflict" aria-labelledby="wk-conflict">
+              <h3 id="wk-conflict" tabindex="-1">Was passiert mit einer älteren Fassung?</h3>
+              <p>Ein zweiter Assistent hat vor dem Raumwechsel eine Ergänzung vorbereitet. Er möchte den Hinweis zum Seiteneingang speichern.</p>
+              <div class="wk-pair"><p><small>Frühere Fassung mit Ergänzung</small>10 Uhr · <strong>Raum 3</strong> · Bitte den Seiteneingang nutzen.</p><p><small>Aktuelle Projektnotiz</small>10 Uhr · <strong>Raum 5</strong></p></div>
+              <button type="button" data-go="stop" hidden>Speichern versuchen<span aria-hidden="true">→</span></button>
+            </section>
+            <section class="wk-screen" data-screen="stop" aria-labelledby="wk-stop">
+              <h3 id="wk-stop" tabindex="-1">Änderung angehalten</h3>
+              <p>Die Projektnotiz hat sich inzwischen geändert. Raum 5 bleibt erhalten. Der Hinweis zum Eingang ist noch offen.</p>
+              <p class="wk-source"><small>Aktuelle Projektnotiz</small>Beginn um 10 Uhr · <strong>Raum 5</strong></p>
+              <button type="button" data-go="review" hidden>Aktuellen Stand lesen<span aria-hidden="true">→</span></button>
+            </section>
+            <section class="wk-screen" data-screen="review" aria-labelledby="wk-review">
+              <h3 id="wk-review" tabindex="-1">Vorschlag nach dem erneuten Lesen</h3>
+              <p class="wk-invite">„Wir treffen uns um 10 Uhr in Raum 5. <strong>Bitte nutzen Sie den Seiteneingang.</strong>“</p>
+              <button type="button" data-go="done" hidden>Hinweis übernehmen<span aria-hidden="true">→</span></button>
+            </section>
+            <section class="wk-screen" data-screen="done" aria-labelledby="wk-done">
+              <h3 id="wk-done" tabindex="-1">Im nächsten Chat</h3>
+              <p class="wk-invite">„Der Workshop beginnt um 10 Uhr in <strong>Raum 5</strong>. Der Zugang führt über den <strong>Seiteneingang</strong>.“</p>
+            </section>
+            <nav class="wk-actions" hidden aria-label="Workshop steuern">
+              <button type="button" data-back>← Zurück zum Vergleich</button>
+              <button type="button" data-reset>Beispiel neu starten</button>
+            </nav>
+          </div>
         </div>
-        <div class="memory-entry memory-b">
-          <b>KI B</b><p>Liest den neuen Stand und ergänzt den Ort.<strong>Raum 3</strong></p>
-        </div>
-        <div class="memory-answer">
-          <span>Im nächsten Chat</span>
-          <p>„Der Workshop beginnt um 10 Uhr in Raum 3.“</p>
-        </div>
-      </figure>
+      </aside>
+      <section class="wk-copy wk-part-1" data-chapter="1">
+        <span class="wk-kicker">Kontextverlust</span>
+        <h2>Warum die alte Antwort wieder auftauchte</h2>
+        <p>Schon in längeren Gesprächen verlor die KI gelegentlich den Überblick. In einem neuen Chat musste ich Unterlagen und bisherige Ergebnisse wieder zusammensuchen. Ich wollte einen Assistenten, dessen Wissen mit jedem Projekt wächst.</p>
+        <p>Dafür habe ich in Obsidian, einem Programm für verknüpfte Notizen, einen gemeinsamen Wissensbestand aufgebaut. Von Anfang an konnte die KI dort selbstständig Dateien lesen, anlegen und bearbeiten.</p>
+        <p>Dann fiel mir etwas auf. Ich korrigierte eine Angabe, und für den Rest des Gesprächs stimmte sie. Im nächsten Chat bekam ich wieder die alte Antwort. Die Korrektur war im Gespräch geblieben. In der Projektnotiz stand noch der alte Wert.</p>
+        <button hidden type="button" class="wk-jump">Ein Workshop zieht um. Welche Raumnummer steht in der nächsten Einladung? <span aria-hidden="true">↗</span></button>
+      </section>
+      <section class="wk-copy wk-part-2" data-chapter="2">
+        <span class="wk-kicker">Übergabe</span>
+        <h2>Was beim nächsten Start bereitliegt</h2>
+        <p>Daraufhin habe ich die Regeln für den Umgang mit Korrekturen überarbeitet. Heute aktualisiert die KI weitgehend selbstständig die Projektnotiz, die sie beim nächsten Mal lesen wird. Am Ende der Sitzung prüft sie die Änderungen und vermerkt, was noch offen ist.</p>
+        <p>Der nächste Assistent lädt gezielt die Unterlagen, die er für seine Aufgabe braucht. So kann ich je nach Aufgabe die Stärken der verschiedenen Modelle nutzen.</p>
+        <figure class="wk-relay">
+          <figcaption>Vom letzten Gespräch zum nächsten</figcaption>
+          <div class="wk-route" aria-hidden="true">
+            <svg viewBox="0 0 480 126" fill="none" preserveAspectRatio="none">
+              <path class="wk-trace" d="M52 61C112 -8 146 126 222 62M258 62C326 -4 364 130 428 61"/>
+              <path class="wk-trace" d="M52 61C112 130 146 0 222 62M258 62C326 126 364 -8 428 61"/>
+              <path class="wk-pulse" d="M52 61C112 -8 146 126 222 62M258 62C326 -4 364 130 428 61" pathLength="100"/>
+            </svg>
+            <span>Claude</span>
+            <svg class="wk-paper" viewBox="0 0 82 92" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M10 15h52v69H10z" transform="rotate(-9 36 49)" fill="#b3c9f8" stroke="#6383d5"/><path d="M19 6h37l15 15v55H19Z" fill="#fff" stroke="#186c79"/><path d="M56 6v15h15M29 32h32M29 42h20M29 60l5 5 10-12M49 61h12" stroke="#107c78"/></svg>
+            <span>Codex</span>
+          </div>
+          <ol><li data-sequence-step>Stand festhalten</li><li data-sequence-step>Offenes notieren</li><li data-sequence-step>Quellen laden</li><li data-sequence-step>Weiterarbeiten</li></ol>
+          <button type="button" hidden data-preview-replay><span aria-hidden="true">↻</span> Ablauf wiederholen</button>
+        </figure>
+      </section>
+      <section class="wk-copy wk-part-3" data-chapter="3">
+        <span class="wk-kicker">MCP-Server und Skills</span>
+        <h2>Wie ich beide Assistenten angebunden habe</h2>
+        <p>Ich habe die Anforderungen und Funktionen festgelegt und die Architektur gemeinsam mit der KI erarbeitet. Die KI hat die Programmierung übernommen. Ich habe die Ergebnisse im Alltag geprüft und die Abläufe weiterentwickelt.</p>
+        <p>Über eigene <strong>MCP-Server</strong> stelle ich den Assistenten Werkzeuge zur Verfügung. Damit können sie etwa die passenden Projektnotizen abrufen und offene Aufgaben finden.</p>
+        <p>Für wiederkehrende Aufgaben habe ich eigene <strong>Skills</strong> entwickelt. Das sind Anleitungen, nach denen die KI vorgeht. Ein Skill legt zum Beispiel fest, was sie am Ende einer Sitzung prüfen und für die nächste festhalten soll.</p>
+      </section>
+      <section class="wk-copy wk-part-4" data-chapter="4">
+        <span class="wk-kicker">Paralleles Arbeiten</span>
+        <h2>Während eine KI noch arbeitet</h2>
+        <p>Wenn eine umfangreiche Aufgabe länger dauert, öffne ich eine zweite Sitzung und arbeite an einem anderen Projekt weiter. In meinem System können mehrere Assistenten auch verschiedene Bereiche desselben Projekts bearbeiten.</p>
+        <p>Bevor ein Assistent eine Änderung speichert, prüft das System, ob seine Ausgangsdaten noch aktuell sind. Hat sich die betreffende Datei inzwischen geändert, hält es den Schreibvorgang an. Wenn sich zwei Angaben widersprechen, entscheide ich, welche gilt.</p>
+        <button hidden type="button" class="wk-jump">Zum Workshop-Beispiel <span aria-hidden="true">↗</span></button>
+      </section>
+    </article>
+    <div class="wk-practice">
+      <section class="wk-copy wk-part-5" data-chapter="5">
+        <span class="wk-kicker">Autonome Routinen</span>
+        <h2>Eine offene Aufgabe, fünf Tage später</h2>
+        <p>Auch geplante Routinen greifen auf den gemeinsamen Arbeitsstand zu. Bei der Prüfung englischer Testunterlagen hielt eine Routine fest, dass der vollständige Vergleich mit der deutschen Fassung noch ausstand. Fünf Tage später griff eine weitere Routine diesen Punkt auf, verglich die Texte und dokumentierte die gefundenen Mängel.</p>
+        <p>Bei meiner <a href="bewerbungs-workflow.html">Jobsuche</a> sah ich den Nutzen jeden Morgen. Die Routinen hatten bereits passende Stellen herausgesucht, eingegangene Antworten den Bewerbungen zugeordnet und den jeweiligen Stand aktualisiert.</p>
+      </section>
+      <section class="wk-copy wk-part-6" data-chapter="6">
+        <span class="wk-kicker">Aus der Praxis</span>
+        <h2>Was ich heute noch nachbessere</h2>
+        <p>Mittlerweile bearbeite ich mehrere komplexe Projekte über längere Zeit parallel. Nur vereinzelt greift ein Assistent noch auf eine veraltete Angabe zurück. Dann lasse ich die Ursache untersuchen und passe die Regeln an. Entscheidend ist für mich, ob der nächste Chat mit der richtigen Information weiterarbeitet.</p>
+      </section>
     </div>
-    <div class="flow-visual detail-product detail-product-knowledge" data-detail-product="knowledge" data-project-visual="knowledge" data-preview-sequence="knowledge-detail" data-preview-duration="6200" aria-label="Zwei synthetische Projekte arbeiten getrennt und führen bestätigtes Wissen kontrolliert fort.">
-      <p class="process-caption">So arbeiten zwei Projekte parallel</p><div class="parallel-lanes"><span>Projekt A</span><span>Projekt B</span></div>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Bereiche</li><li data-sequence-step><b>02</b>Stand prüfen</li><li data-sequence-step><b>03</b>Sicher schreiben</li><li data-sequence-step><b>04</b>Aktuell starten</li></ol>
-      <p class="stop-branch">Bei widersprüchlichen Änderungen entscheide ich, welcher Stand gilt.</p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
-    </div>
-    <section class="case-reading"><h2>Der Engpass</h2><p>Wer KI für mehrere Aufgaben nutzt, muss wichtige Informationen oft erneut erklären. Was nur in einem Chat steht, fehlt bei der nächsten Aufgabe. Arbeiten mehrere Assistenten gleichzeitig, kann einer die Änderungen eines anderen überschreiben.</p></section>
-    <section class="case-reading"><h2>Die Lösung</h2><p>Das externe Memory-System hält bestätigte Ergebnisse dauerhaft fest und stellt sie bei späteren Aufgaben wieder bereit. Für gleichzeitige Arbeit gibt es Regeln, die widersprüchliche Änderungen erkennen und anhalten.</p></section>
-    <section class="case-reading"><h2>Der Ablauf</h2><ol class="case-steps"><li><strong>Trennen</strong><p>Projekte erhalten fest abgegrenzte Bereiche.</p></li><li><strong>Prüfen</strong><p>Ziel und aktueller Stand werden verglichen.</p></li><li><strong>Übernehmen</strong><p>Nur getrennte, bestätigte Änderungen werden geschrieben.</p></li><li><strong>Fortschreiben</strong><p>Neue Information landet in der zuständigen Quelle.</p></li><li><strong>Neu starten</strong><p>Die nächste Sitzung lädt den aktuellen Stand.</p></li></ol></section>
-    <section class="case-reading"><h2>Mein Beitrag</h2><p>Ich habe das System und seine Regeln entworfen, Fehlerfälle im eigenen Betrieb geprüft und den Ablauf im täglichen Einsatz verbessert. Implementierung, Tests und Dokumentation entstanden KI-gestützt.</p></section>
-    <section class="case-reading"><h2>Ergebnis und Nutzen</h2><p>Paralleles Arbeiten bleibt möglich, solange Ziele getrennt sind. Unsichere Situationen werden sichtbar angehalten. Bestätigte Neuerungen landen zuverlässig im Wissensbestand statt in einzelnen Chats zu verschwinden.</p></section>
-    <section class="case-reading"><h2>Einordnung</h2><p>Ich nutze das System für meine eigenen lokalen Projekte. Der Schutz vor dem Überschreiben greift bei Werkzeugen, die sich an die gemeinsamen Regeln halten.</p></section>
+    <section class="wk-copy wk-part-7" data-chapter="7">
+        <span class="wk-kicker">Kontakt</span>
+        <h2>Was müssen Sie bei jeder Übergabe neu erklären?</h2>
+        <p>Schildern Sie mir, wo in Ihrem Betrieb wichtige Informationen verloren gehen. Gemeinsam schauen wir uns an, was beim nächsten Arbeitsschritt schon bereitliegen sollte.</p>
+        <a class="wk-mail" href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir <span aria-hidden="true">↗</span></a>
+      </section>
     <a class="back-link memory-back" href="../index.html#projekt-wissensbetrieb">
       <span class="memory-mini" aria-hidden="true"><i class="memory-a"></i><i class="memory-b"></i></span>
       ← Zurück zum Projekt
     </a>
-    <p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>
 </body>

@@ -4,9 +4,11 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
-  <title>KI-Sprachcoach für PC und Smartphone – Fabio Steyer</title>
+  <title>Ein Englischcoach mit Lerngedächtnis – Fabio Steyer</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css"><link rel="stylesheet" href="../Verlaufsstudie.css">
   <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="sprachcoach.css">
+  <script type="module" src="sprachcoach.mjs"></script>
   <script type="module" src="../desktop.mjs" blocking="render"></script>
 </head>
 <body>
@@ -16,47 +18,100 @@
   <main id="inhalt" tabindex="-1">
     <a class="case-return" href="../index.html#projekt-sprachtrainer">← Zurück zum Projekt</a>
     <div class="coach-intro">
-      <header>
-        <p class="eyebrow">Persönlicher Prototyp · Sprache und Text</p>
-        <h1>KI-Sprachcoach für PC und Smartphone – mit persönlichem Lernstand</h1>
-        <p class="case-lead">Mit dem Sprachcoach üben Sie mündlich oder schriftlich. Er merkt sich neue Wörter und häufige Fehler für die nächste Übung. Ihr Lernstand wird lokal gespeichert und zwischen Ihren Geräten synchronisiert. Ihre Lernkarten bleiben privat.</p>
+      <header class="sc-copy">
+        <p class="sc-caption">KI-Sprachcoach · Persönlicher Prototyp</p>
+        <h1>Ein Englischcoach mit <em>Lerngedächtnis.</em></h1>
+        <p>Wer im Labor auf Englisch von einem Versuch berichtet, braucht andere Fragen als beim Smalltalk. Für diesen Coach geben das gewählte Thema, der Anlass und der bisherige Lernstand den Einstieg vor.</p>
+        <p>Im fiktiven Beispiel kann die Person Arbeitsschritte bereits sicher beschreiben. Üben möchte sie, aus einer Beobachtung eine Begründung zu entwickeln. Die Rückfrage setzt deshalb direkt bei ihrer Antwort an.</p>
       </header>
       <div class="coach-deck">
-        <div class="coach-card" role="group" aria-label="Beispiel einer englischen Lernkarte">
+        <div class="coach-card" role="group" aria-label="Fiktiver Ausschnitt aus einem beruflichen Übungsgespräch">
           <div class="coach-label">
-            <span>Englisch · <span lang="en">Simple Past</span></span>
-            <svg viewBox="0 0 144 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
-              <path d="M7 19v10M17 11v26M27 15v18M37 5v38M47 13v22M57 8v32M67 17v14M77 4v40M87 12v24M97 15v18M107 6v36M117 13v22M127 9v30M137 18v12"/>
-            </svg>
+            <span>Fiktives Übungsgespräch</span>
+            <svg class="sc-wave" aria-hidden="true" viewBox="0 0 360 70" fill="none" stroke="currentColor" stroke-linecap="round"><g id="sc-voice"><path d="M3 33v4"/><path d="M9 33v4"/><path d="M15 32v6"/><path d="M21 31v8"/><path d="M27 29v12"/><path d="M33 29v12"/><path d="M39 30v10"/><path d="M45 28v14"/><path d="M51 23v24"/><path d="M57 15v40"/><path d="M63 11v48"/><path d="M69 15v40"/><path d="M75 22v26"/><path d="M81 25v20"/><path d="M87 22v26"/><path d="M93 17v36"/><path d="M99 17v36"/><path d="M105 22v26"/><path d="M111 27v16"/><path d="M117 30v10"/><path d="M123 30v10"/><path d="M129 28v14"/><path d="M135 26v18"/><path d="M141 24v22"/><path d="M147 25v20"/><path d="M153 27v16"/><path d="M159 27v16"/><path d="M165 22v26"/><path d="M171 13v44"/><path d="M177 7v56"/><path d="M183 9v52"/><path d="M189 18v34"/><path d="M195 23v24"/><path d="M201 20v30"/><path d="M207 12v46"/><path d="M213 8v54"/><path d="M219 11v48"/><path d="M225 19v32"/><path d="M231 26v18"/><path d="M237 28v14"/><path d="M243 24v22"/><path d="M249 20v30"/><path d="M255 18v34"/><path d="M261 20v30"/><path d="M267 25v20"/><path d="M273 27v16"/><path d="M279 25v20"/><path d="M285 20v30"/><path d="M291 18v34"/><path d="M297 22v26"/><path d="M303 28v14"/><path d="M309 31v8"/><path d="M315 32v6"/><path d="M321 32v6"/><path d="M327 32v6"/><path d="M333 32v6"/><path d="M339 33v4"/><path d="M345 33v4"/><path d="M351 33v4"/><path d="M357 33v4"/></g></svg>
           </div>
-          <p class="coach-question">Wie lautet die Vergangenheitsform von „<b lang="en">go</b>“?</p>
-          <p class="coach-line" lang="en">Yesterday I <span class="coach-gap"><span class="case-sr">blank</span></span><strong>went</strong> home.</p>
-          <div class="coach-action">
-            <details class="coach-answer">
-              <summary><span>Lösung zeigen</span><span>Noch einmal üben</span></summary>
-              <p>Das Verb „<b lang="en">go</b>“ ist unregelmäßig. Im <span lang="en">Simple Past</span> heißt es „<b lang="en">went</b>“.</p>
-            </details>
-            <p class="coach-hint">Sprechen Sie den Satz laut und ergänzen Sie das fehlende Wort.</p>
+          <div class="sc-session" data-sc-demo>
+            <div class="sc-turn"><span>Thema aus den Notizen</span><p>Vorstellungsgespräch im Labor. Einen auffälligen Messwert auf Englisch erklären.</p></div>
+            <div class="sc-turn"><span>Coach</span><p lang="en">“One reading was much higher than the others. What did you check first?”</p></div>
+            <div class="sc-turn"><span>Antwort</span><p lang="en">“I checked the sensor. It was wet.”</p></div>
+            <div class="sc-turn"><span>Rückfrage des Coaches</span><p lang="en">“How did you find out that the wet sensor affected the reading?”</p></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="flow-visual detail-product detail-product-language" data-detail-product="language" data-project-visual="language" data-preview-sequence="language-detail" data-preview-duration="5800" aria-label="Synthetische Sprachübung führt über Prüfung und lokal verwalteten Lernstand zu persönlichen Lernkarten.">
-      <p class="process-caption">Von der Sprachübung zur Lernkarte</p>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Lernziel</li><li data-sequence-step><b>02</b>Sprache / Text</li><li data-sequence-step><b>03</b>Prüfung</li><li data-sequence-step><b>04</b>Lernstand</li><li data-sequence-step><b>05</b>Lernkarten</li></ol>
-      <p class="stop-branch">Bei einem ungültigen Ergebnis bleiben Lernstand und Karten unverändert.</p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+    <a class="sc-invite" href="#gespraech"><span aria-hidden="true">↓</span> Was nimmt der Coach ins nächste Gespräch mit?</a>
+    <div class="sc-spread sc-practice">
+      <section id="gespraech" tabindex="-1" class="sc-dialog" aria-labelledby="sc-title">
+        <span class="sc-caption">Dasselbe Lernziel in zwei Gesprächen</span>
+        <h2 id="sc-title">Was beim Themenwechsel mitkommt</h2>
+        <div class="sc-journal" data-sc-demo>
+          <div class="sc-entry"><h3>Im Lernstand</h3><p><strong>Sicher:</strong> Arbeitsschritte schildern.<br><strong>Weiter üben:</strong> erklären, woran sich eine Ursache erkennen lässt.</p></div>
+          <div class="sc-entry sc-flash"><h3>Wortschatz für Anki</h3><p><span>Messwert</span> <span aria-hidden="true">→</span> <strong lang="en">reading</strong></p></div>
+          <div class="sc-entry"><h3>Nächstes Thema · Smalltalk</h3><p>Diesmal geht es um eine Radtour. Der Coach greift das Begründen erneut auf.</p><blockquote lang="en">“You changed your route. What did you notice that made you turn back?”</blockquote></div>
+        </div>
+      </section>
+      <section class="sc-copy">
+        <span class="sc-caption">Die Idee</span>
+        <h2>Heute Smalltalk, morgen ein Vorstellungsgespräch</h2>
+        <p>Ursprünglich wollte ich eine Sprachlern-App abonnieren. Bei den Preisen für ein weiteres Abo fragte ich mich, wie gut mich so eine App mit der Zeit kennenlernen würde. Würde sie erkennen, was mir inzwischen leichtfällt und wo ich noch Übung brauche?</p>
+        <p>Ich wollte selbst entscheiden, worüber ich spreche. Mal möchte ich mich im Smalltalk sicherer fühlen, mal auf Englisch über ein wissenschaftliches Thema aus dem Studium sprechen. Vor einem Vorstellungsgespräch brauche ich die Fachbegriffe der jeweiligen Branche.</p>
+        <p>Also habe ich einen eigenen Sprachcoach konzipiert. Das Thema wähle ich. Der Coach soll die Fragen so stellen, dass sie zu meinem Sprachniveau und meinen bisherigen Schwierigkeiten passen.</p>
+      </section>
     </div>
-    <section class="case-reading"><h2>Der Engpass</h2><p>Sprachübungen sollen zum eigenen Ziel passen. Neue Wörter und häufige Fehler sollen bei der nächsten Sitzung wieder aufgegriffen werden, statt verloren zu gehen.</p></section>
-    <section class="case-reading"><h2>Die Lösung</h2><p>Der KI-Sprachcoach lässt Übungen per Sprache oder Text zu – am PC ebenso wie auf einem Android-Smartphone. Ziele und bestätigte Ergebnisse fließen in einen lokal verwalteten Lernstand ein. Für die Übungen werden vorhandene KI-Dienste genutzt; Lernkarten werden im persönlichen Profil verwaltet.</p></section>
-    <section class="case-reading"><h2>Der Ablauf</h2><ol class="case-steps"><li><strong>Festlegen</strong><p>Ziel, Niveau und Tutorregeln bestimmen.</p></li><li><strong>Üben</strong><p>Voice oder Text in einer vorhandenen Oberfläche nutzen.</p></li><li><strong>Prüfen</strong><p>Sitzungsergebnis lokal validieren.</p></li><li><strong>Fortschreiben</strong><p>Lernstand nur bei gültigem Ergebnis aktualisieren.</p></li><li><strong>Wiederholen</strong><p>Bestätigte Inhalte an Anki übergeben.</p></li></ol></section>
-    <section class="case-reading"><h2>Mein Beitrag</h2><p>Ich habe Lernkonzept und Regeln entwickelt, die Nutzung am PC und Smartphone eingerichtet und Übungen per Sprache und Text auf realen Geräten geprüft. Code, Tests und Dokumentation entstanden stark KI-gestützt.</p></section>
-    <section class="case-reading"><h2>Ergebnis und Nutzen</h2><p>Ich habe Sprach- und Textübungen, Wiederholungen, Fehlerfälle und die Synchronisation zwischen Geräten geprüft. Auch die erneute Übertragung an Anki wurde getestet. Eine gesprochene Übung floss in den Lernstand ein. Eine Verbesserung des Sprachniveaus wurde dabei nicht gemessen.</p></section>
-    <section class="case-reading"><h2>Einordnung</h2><p>Funktionsfähiger persönlicher Prototyp mit punktueller realer Nutzung. Weitere Sprachen und alle Niveaus sind eine Ausbauperspektive. Sprach- und Textübungen nutzen vorhandene KI-Dienste; Lernkarten und Synchronisation nutzen vorhandene Software. Der Ablauf ist deshalb nicht vollständig lokal.</p></section>
+    <div class="sc-spread sc-method">
+      <section class="sc-copy">
+        <span class="sc-caption">Das Lerngedächtnis</span>
+        <h2>Was nach dem Gespräch bleibt</h2>
+        <p>Für das Gespräch nutze ich den Sprachmodus von ChatGPT oder Claude. Meinen Lernstand verwalte ich in Obsidian, wo ich auch meine persönlichen Notizen führe. So kann der Coach aktuelle Themen aufgreifen. Für die nächste Übung hält das System außerdem fest, welche Wörter neu waren und was ich weiter üben möchte.</p>
+        <p>Am Ende des Gesprächs fasst die KI die Ergebnisse in einem vereinbarten Format zusammen. Auf meinem Gerät prüfen Python-Skripte, ob alle nötigen Angaben vorliegen und ob die Sitzung schon gespeichert wurde. Erst dann aktualisieren sie den Lernstand und bereiten den Einstieg in die nächste Sitzung vor.</p>
+        <p>Bei einem meiner Tests lieferte die KI das Ergebnis im falschen Format. Ich ließ es noch einmal ausgeben und präzisierte anschließend die Anleitung für den Coach. Die Prüfung vor dem Speichern hat sich also schon bei den ersten Gesprächen gelohnt.</p>
+      </section>
+      <figure class="sc-map">
+        <figcaption>Ein Gespräch, zwei Wege zum Üben</figcaption>
+        <svg viewBox="0 0 480 382" role="img" aria-label="Die KI liefert das Gesprächsergebnis. Nach der Prüfung auf dem Gerät fließt es in den Lernstand. Daraus entstehen der Einstieg für das nächste Gespräch und Karten für Anki.">
+          <g class="sc-routes">
+            <path d="M240 48V195 M240 239C240 285 112 263 112 320 M240 239C240 285 368 263 368 320"/>
+            <path class="sc-trace" pathLength="100" d="M240 48V195"/>
+            <path class="sc-trace" pathLength="100" d="M240 239C240 285 112 263 112 320 M240 239C240 285 368 263 368 320"/>
+          </g>
+          <g data-sequence-step transform="translate(240 31)"><rect x="-119" y="-25" width="238" height="50" rx="25"/><text y="7">Gespräch mit KI</text></g>
+          <g data-sequence-step transform="translate(240 119)"><rect x="-119" y="-25" width="238" height="50" rx="25"/><text y="7">Prüfung am Gerät</text></g>
+          <g class="sc-core" data-sequence-step transform="translate(240 211)"><rect x="-119" y="-29" width="238" height="58" rx="12"/><text y="7">Lokaler Lernstand</text></g>
+          <g class="sc-fork" data-sequence-step transform="translate(112 345)"><rect x="-110" y="-30" width="220" height="60" rx="12"/><text y="-3">Nächstes</text><text y="19">Gespräch</text></g>
+          <g class="sc-fork" data-sequence-step transform="translate(368 345)"><rect x="-110" y="-30" width="220" height="60" rx="12"/><text y="-3">Lernkarten</text><text y="19">in Anki</text></g>
+        </svg>
+      </figure>
+    </div>
+    <div class="sc-spread sc-tools">
+      <section class="sc-copy">
+        <span class="sc-caption">Im Alltag</span>
+        <h2>Vom Smartphone zum nächsten Gespräch</h2>
+        <p>Die größte Herausforderung war die Auswahl der Werkzeuge. Ich wollte am Smartphone und am PC mit demselben Lernstand üben, ohne ein zusätzliches Sprachlern-Abo abzuschließen oder nach jedem Gespräch meine Notizen von Hand zu sortieren.</p>
+        <p>Auf dem Smartphone kopiere ich den vorbereiteten Einstieg in den Sprachchat. Nach dem Gespräch tippe ich auf ein Widget, um die Verarbeitung zu starten. Ausgewählte Wörter und Wendungen übernimmt das System als Lernkarten in Anki. Dort kann ich sie auch zwischen zwei Gesprächen wiederholen.</p>
+      </section>
+      <aside class="sc-data">
+        <svg class="sc-wave" aria-hidden="true" viewBox="0 0 360 70" fill="none" stroke="currentColor" stroke-linecap="round"><use href="#sc-voice"/></svg>
+        <p><strong>Wo liegen die Daten?</strong> Der jeweilige KI-Dienst verarbeitet den vorbereiteten Einstieg und das Gespräch. Die Prüfung der Ergebnisse und die Aktualisierung meines Lernstands laufen auf meinen Geräten. Meine Notizen synchronisiere ich zwischen Smartphone und PC. Die Lernkarten werden auch über AnkiWeb synchronisiert.</p>
+      </aside>
+    </div>
+    <div class="sc-spread sc-end">
+      <section class="sc-copy">
+        <span class="sc-caption">Erprobung</span>
+        <h2>Was ich bisher ausprobiert habe</h2>
+        <p>Ich habe die Werkzeuge ausgewählt, den Ablauf entworfen und mit Unterstützung der KI die Programme eingerichtet und verbunden. In kurzen Smalltalk-Gesprächen auf Android habe ich geprüft, ob der Coach aktuelle Themen aus meinen Notizen aufgreift. Auch die Übernahme der Ergebnisse in den Lernstand und die Synchronisation der Karten mit AnkiDroid haben funktioniert. Am Windows-PC habe ich die Verbindung zu Anki mit einer Testkarte geprüft.</p>
+        <p>Was ich erst über längere Zeit beurteilen kann, ist die Qualität der persönlichen Begleitung. Greift der Coach eine Schwierigkeit im passenden Moment wieder auf? Und merkt er auch, wann ich eine Form sicher beherrsche und wir uns etwas anderem widmen können?</p>
+      </section>
+      <section class="sc-contact">
+        <span class="sc-caption">Kontakt</span>
+        <h2>Was soll Ihre Software beim nächsten Mal schon wissen?</h2>
+        <p>Wo übertragen Sie nach einem Gespräch noch von Hand Informationen in ein anderes Programm? Zeigen Sie mir den Ablauf. Gemeinsam schauen wir, welche Schritte sich mit Ihren vorhandenen Werkzeugen vereinfachen lassen.</p>
+        <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
     <a class="back-link coach-back" href="../index.html#projekt-sprachtrainer">
       <span class="coach-mini" aria-hidden="true" lang="en">go → went</span>
       ← Zurück zum Projekt
     </a>
-    <p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>
 </body>

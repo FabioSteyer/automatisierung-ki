@@ -4,11 +4,13 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-TBFpCK65p+DaiuUm/epP99u4hGBMHOTvtsqo9vszxls='; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <style>@media (scripting: enabled) { @view-transition { navigation: auto; } }</style>
-  <title>JobKlar – Vom Stellenfund zur Bewerbung – Fabio Steyer</title>
+  <title>Wie ich meine Jobsuche automatisiert habe – Fabio Steyer</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"><link rel="stylesheet" href="../assets/motion/light-guide.css">
   <link rel="stylesheet" href="../Verlaufsstudie.css">
   <link rel="stylesheet" href="../desktop.css">
+  <link rel="stylesheet" href="bewerbung.css">
+  <script type="module" src="bewerbung.mjs"></script>
   <script type="module" src="../desktop.mjs" blocking="render"></script>
 </head>
 <body>
@@ -17,74 +19,140 @@
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Projekte</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
     <a class="case-return" href="../index.html#projekt-jobklar">← Zurück zum Projekt</a>
-    <div class="job-intro">
-      <header>
-        <p class="eyebrow">JobKlar · Eigenanwendung</p>
-        <h1>Vom Stellenfund zur Bewerbung</h1>
-        <p class="case-lead">Mein Assistent sucht nach passenden Stellen und gleicht die Anforderungen mit meinem Profil ab. Aus den belegten Erfahrungen entstehen ein Lebenslauf, ein Anschreiben und Fragen fürs Gespräch.</p>
-        <p class="job-decision">Was ich abschicke, entscheide ich selbst.</p>
+    <article class="jb-story">
+      <header class="jb-copy jb-opening" data-chapter="0">
+        <span class="jb-label">Prozessautomatisierung · Eigenanwendung</span>
+        <h1>Wie ich meine <em>Jobsuche</em> automatisiert habe</h1>
+        <p>Morgens konnte ich direkt entscheiden, auf welche Stellen ich mich bewerben wollte. Mein Assistent hatte die neuen Anzeigen schon mit meinem Profil verglichen. Daneben sah ich, welche Unternehmen auf meine Bewerbungen geantwortet hatten.</p>
+          <p>Bei meiner Jobsuche stand ich unter Zeitdruck. Ich wollte jede Bewerbung auf die Stelle zuschneiden. Also habe ich die Aufgaben automatisiert, die mir dafür Zeit nahmen.</p>
       </header>
-      <div class="job-file">
-        <div class="job-file-head">
-          <span>Fiktive Stelle und fiktives Profil</span>
-          <strong>Projektkoordination im Einkauf</strong>
-          <div class="job-radar" aria-hidden="true"><i></i></div>
+      <aside class="jb-rail" aria-label="Interaktive Bewerbungsmappe">
+        <div class="jb-folder" id="mappe">
+          <div class="jb-cover">
+            <div class="jb-radar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <svg class="jb-voice" aria-hidden="true" viewBox="0 0 124 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <path d="M4 30v4"/><path d="M10 27v10"/><path d="M16 28.5v7"/><path d="M22 23v18"/><path d="M28 14.5v35"/><path d="M34 24v16"/><path d="M40 18.5v27"/><path d="M46 6.5v51"/><path d="M52 18v28"/><path d="M58 26v12"/><path d="M64 20.5v23"/><path d="M70 14v36"/><path d="M76 25.5v13"/><path d="M82 28.5v7"/><path d="M88 21.5v21"/><path d="M94 17v30"/><path d="M100 24v16"/><path d="M106 29v6"/><path d="M112 27.5v9"/><path d="M118 30v4"/>
+            </svg>
+            <span>Fiktive Stelle und fiktives Profil</span>
+            <strong>Projektkoordination im Einkauf</strong>
+          </div>
+          <fieldset class="jb-tabs">
+            <legend class="case-sr">Beispielansicht auswählen</legend>
+            <input class="case-sr" name="example" type="radio" id="match" checked><label for="match">Abgleich</label>
+            <input class="case-sr" name="example" type="radio" id="letter"><label for="letter">Anschreiben</label>
+            <input class="case-sr" name="example" type="radio" id="interview"><label for="interview">Interview</label>
+            <div class="jb-page jb-match">
+              <div class="jb-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M3 7h18v13H3z M9 7V4h6v3M3 12l9 2 9-2M11 13v2h2v-2"/></svg><div><b>Gesucht</b><p>Liefertermine mit mehreren Zulieferern abstimmen. SAP-Kenntnisse sind erwünscht.</p></div></div>
+              <div class="jb-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M5 12l4 4L19 6"/></svg><div><b>Im Profil belegt</b><p>Liefertermine für drei Zulieferer in einer Liste gepflegt. Bei Verzögerungen gemeinsam mit dem Einkauf die Reihenfolge festgelegt.</p></div></div>
+              <div class="jb-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6m-6 4h6"/></svg><div><b>Für den Lebenslauf ausgewählt</b><p>Liefertermine von drei Zulieferern koordiniert und Prioritäten mit dem Einkauf abgestimmt.</p></div></div>
+              <div class="jb-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.1"/></svg><div><b>Offen</b><p>Für SAP-Kenntnisse fehlt ein Nachweis. Die Erfahrung mit der Terminplanung passt zur Aufgabe.</p></div></div>
+              <button class="jb-link" type="button" data-open="letter">Weiter zum Anschreiben <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+            </div>
+            <div class="jb-page jb-letter">
+              <b>Erster Entwurf</b>
+              <p class="jb-draft">„Mit meiner <mark>umfassenden SAP-Erfahrung</mark> und meinem ausgeprägten Organisationstalent <mark>steuere ich Lieferketten souverän</mark>.“</p>
+              <details class="jb-proof">
+                <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M5 12h14"/></svg> <span>Prüfung anzeigen</span><span>Zurück zum Entwurf</span></summary>
+                <div class="jb-findings">
+                  <div class="jb-entry"><div><b>Was fällt auf?</b><p>Für SAP-Erfahrung fehlt der Beleg. Die Abstimmung einzelner Liefertermine wird zur Verantwortung für die ganze Lieferkette. Was die Person tatsächlich getan hat, bleibt unklar.</p></div></div>
+                  <div class="jb-entry"><div><b>Überarbeitete Fassung</b><p>„Für drei Zulieferer habe ich die zugesagten Termine in einer Liste zusammengeführt. Bei Verzögerungen habe ich mit dem Einkauf geklärt, welche Lieferung zuerst gebraucht wurde.“</p></div></div>
+                  <div class="jb-entry"><div><b>Erneut geprüft</b><p>Die Aussage lässt sich aus dem Profil belegen. Die Frage nach SAP-Kenntnissen bleibt offen.</p></div></div>
+                </div>
+              </details>
+              <button class="jb-link" type="button" data-open="interview">Weiter zum Interview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+            </div>
+            <div class="jb-page jb-interview">
+              <div class="jb-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 4h16v13H9l-5 4z M8 10v2m4-5v8m4-6v4"/></svg><div><b>Frage im Probeinterview</b><p>„Zwei Zulieferer melden gleichzeitig eine Verzögerung. Wie haben Sie entschieden, welche Lieferung Vorrang hat?“</p></div></div>
+              <fieldset class="jb-choices">
+                <legend>Wählen Sie eine Beispielantwort.</legend>
+                <input type="radio" class="case-sr" id="answer-0" name="answer"><label for="answer-0"><span>A</span>„Ich habe zuerst die zugesagten Termine in meiner Liste verglichen.“</label>
+                <input type="radio" class="case-sr" id="answer-1" name="answer"><label for="answer-1"><span>B</span>„Ich habe mit dem Einkauf geklärt, welche Lieferung zuerst gebraucht wurde.“</label>
+                <div class="jb-reply" aria-live="polite" aria-atomic="true">
+                  <p class="jb-reply-0"><b>Rückfrage</b>„Was konnten Sie aus den Terminen allein noch nicht ablesen?“</p><p class="jb-reply-1"><b>Rückfrage</b>„Welche Informationen aus Ihrer Liste haben dem Einkauf bei der Entscheidung geholfen?“</p>
+                </div>
+              </fieldset>
+              <small>Diese kurze Textsimulation zeigt zwei mögliche Gesprächsverläufe. Im echten Probeinterview habe ich frei mit der KI gesprochen.</small>
+              <div class="jb-tools"><button class="jb-link" type="button" data-switch>Andere Antwort ausprobieren</button><button class="jb-link" type="button" data-open="match">Zum Abgleich <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+            </div>
+          </fieldset>
         </div>
-        <fieldset class="job-pages">
-          <legend class="case-sr">Ein Beispiel aus der Bewerbungsmappe auswählen</legend>
-          <input class="case-sr" type="radio" id="match" name="example" checked>
-          <label for="match">Abgleich</label>
-          <input class="case-sr" type="radio" id="letter" name="example">
-          <label for="letter">Anschreiben</label>
-          <input class="case-sr" type="radio" id="interview" name="example">
-          <label for="interview">Interview</label>
-          <div class="job-paper job-match">
-            <p><b>Gefordert</b>Liefertermine mit mehreren Zulieferern abstimmen.</p>
-            <p><b>Im Profil belegt</b>Termine für drei Lieferanten in einer Liste erfasst und mit dem Einkauf priorisiert.</p>
-            <p><b>Offen</b>SAP ist erwünscht. Im Profil fehlt dafür ein Nachweis.</p>
-          </div>
-          <div class="job-paper job-letter">
-            <p><b>Auszug aus dem Anschreiben</b>„Für drei Lieferanten habe ich die zugesagten Termine in einer Liste zusammengeführt. Bei Verzögerungen habe ich mit dem Einkauf geklärt, welche Lieferung zuerst gebraucht wurde.“</p>
-            <p><b>Prüfvermerk</b>Die Terminplanung ist belegt. Die Frage nach SAP-Kenntnissen bleibt offen.</p>
-          </div>
-          <div class="job-paper job-interview">
-            <p><b>Frage im Probeinterview</b>„Zwei Lieferanten melden gleichzeitig eine Verzögerung. Wie haben Sie entschieden, welche Lieferung Vorrang hat?“</p>
-            <p><b>Nachfrage</b>„Welche Informationen aus Ihrer Terminliste haben dem Einkauf bei der Entscheidung geholfen?“</p>
-          </div>
-        </fieldset>
+      </aside>
+      <section class="jb-copy jb-part-1" data-chapter="1">
+          <span class="jb-label">01 / Stellenradar</span>
+          <h2>Was morgens schon erledigt war</h2>
+          <p>Zwei Routinen liefen täglich von selbst. Die erste durchsuchte Jobportale und wertete Stellenhinweise aus. Doppelte Treffer fasste sie zusammen. Weil manche Anzeigen auf den Portalen schon veraltet waren, ergänzte ich eine Regel. Der Assistent durfte eine Stelle erst bewerten, wenn er die vollständige Anzeige beim Arbeitgeber prüfen konnte. So sah ich, welche Anforderungen ich erfüllte und wo mir ein Nachweis fehlte.</p>
+          <p>Die zweite Routine las die Rückmeldungen in meinem Postfach, ordnete sie den Bewerbungen zu und aktualisierte deren Status. So fand ich Einladungen und Rückfragen direkt bei den zugehörigen Unterlagen.</p>
+          <figure class="jb-morning jb-visual">
+            <figcaption>Zwei Routinen am Morgen · Beispiel</figcaption>
+            <div>
+              <div class="jb-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M3 7h18v13H3z M9 7V4h6v3M3 12l9 2 9-2M11 13v2h2v-2"/></svg><b>Neue Stelle</b></div>
+              <span>Projektkoordination im Einkauf</span>
+              <div class="jb-sequence"><span class="jb-sheets" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6m-6 4h6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6m-6 4h6"/></svg></span><span>Zwei Treffer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><strong>Eine Stelle bewertet</strong></div>
+            </div>
+            <div>
+              <div class="jb-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg><b>Neue Antwort</b></div>
+              <span>Laufende Bewerbung im Vertrieb</span>
+              <div class="jb-sequence"><span>Eingereicht</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><strong>Einladung</strong></div>
+            </div>
+          </figure>
+        </section>
+      <section class="jb-copy jb-part-2" data-chapter="2">
+          <span class="jb-label">02 / Bewerbungsunterlagen</span>
+          <h2>Welche Erfahrung passt zu dieser Stelle?</h2>
+          <p>In einem ausführlichen Lebenslauf hatte ich meine bisherigen Tätigkeiten, Projekte und Kompetenzen gesammelt. Sobald ich mehrere Stellen ausgewählt hatte, konnte der Assistent die Bewerbungen parallel vorbereiten.</p>
+          <p>Für jede Anzeige glich die KI die Anforderungen und Schlüsselbegriffe mit meinen Erfahrungen ab. Sie wählte aus, welche Aufgaben im Lebenslauf nach vorn gehörten und welches Beispiel sich für das Anschreiben eignete. Für die Gestaltung hatte ich vorab recherchiert, was in der jeweiligen Branche üblich war.</p>
+          <figure class="jb-selection jb-visual">
+            <figcaption>Meine Auswahl</figcaption><svg class="jb-fan" viewBox="0 0 480 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <g transform="translate(6 16)"><path d="M3 0h46l15 15v55H3z M49 0v15h15 M14 18h20m-20 12h37m-37 12h37m-37 12h21"/><path class="jb-highlight" d="M14 42h37" stroke-width="6"/></g>
+                <path class="jb-branch" pathLength="1" d="M81 52H122C174 52 172 18 227 18H274"/><path class="jb-branch" pathLength="1" d="M81 52H122C174 52 172 52 227 52H328"/><path class="jb-branch" pathLength="1" d="M81 52H122C174 52 172 86 227 86H382"/>
+                <g class="jb-file jb-file-0" transform="translate(274 4)"><path d="M0 5Q0 0 6 0h26l8 8h43q6 0 6 6v49q0 5-6 5H6q-6 0-6-5Z"/><path d="M12 21h41m-41 10h60m-60 10h48m-48 10h32"/></g><g class="jb-file jb-file-1" transform="translate(328 19)"><path d="M0 5Q0 0 6 0h26l8 8h43q6 0 6 6v49q0 5-6 5H6q-6 0-6-5Z"/><path d="M12 21h41m-41 10h60m-60 10h48m-48 10h32"/></g><g class="jb-file jb-file-2" transform="translate(382 34)"><path d="M0 5Q0 0 6 0h26l8 8h43q6 0 6 6v49q0 5-6 5H6q-6 0-6-5Z"/><path d="M12 21h41m-41 10h60m-60 10h48m-48 10h32"/></g>
+                <path class="jb-transfer" d="M20 58H88Q143 58 200 62T394 65h44" pathLength="1"/>
+              </svg>
+            <div><span>Vollständiges Profil</span><span>Individuelle Bewerbungen</span></div>
+          </figure>
+          <button class="jb-link" type="button" data-open="match">Auswahl im Lebenslauf ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </section>
+      <section class="jb-copy jb-part-3" data-chapter="3">
+          <span class="jb-label">03 / Qualitätskontrolle</span>
+          <h2>Wenn die KI zu viel verspricht</h2>
+          <p>In den ersten Entwürfen stellte die KI manche meiner Fähigkeiten übertrieben dar. Viele Anschreiben klangen so austauschbar, dass ich mich darin kaum wiedererkannte. Aus meinen Korrekturen und der Recherche zu typischen KI-Formulierungen entwickelte ich Regeln für die nächsten Bewerbungen.</p>
+          <p>Python-Skripte suchten nach wiederkehrenden Sprachmustern. Weitere KI-Assistenten prüften Inhalt und Schreibstil. Für eine unabhängige Einschätzung ließ ich die Texte zusätzlich von einem Modell aus einer anderen KI-Familie beurteilen.</p>
+          <p>Die KI überarbeitete die Texte anhand der Rückmeldungen. Danach liefen die Prüfungen erneut. Auch die fertigen PDFs wurden auf Lesbarkeit und Layout kontrolliert. Wenn mir bei der Endkontrolle ein Fehler wiederholt auffiel, ergänzte ich die Prüfungen.</p>
+          <figure class="jb-cycle jb-visual">
+            <figcaption>So wird der Entwurf geprüft</figcaption>
+            <ol>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M5 12h14"/></svg>Sprachmuster</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Inhalt und Stil</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M3 5h8v14H3z M14 5h7v14h-7M6 9h2m-2 4h2m9-4h1m-1 4h1"/></svg>Unabhängige Zweitbewertung</li>
+            </ol>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 9a8 8 0 0 1 15-1l1 2m0-5v5h-5M20 15a8 8 0 0 1-15 1l-1-2m0 5v-5h5"/></svg> Überarbeiten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Erneut prüfen</div>
+          </figure>
+          <button class="jb-link" type="button" data-open="letter">Anschreiben prüfen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </section>
+      <section class="jb-copy jb-part-4" data-chapter="4">
+          <span class="jb-label">04 / Einreichung</span>
+          <h2>Zwölf Bewerbungen in wenigen Stunden</h2>
+          <p>An einem besonders produktiven Tag konnte ich in einer einzigen Sitzung zwölf individuelle Bewerbungen fertigstellen, prüfen und einreichen.</p>
+          <p>Ich las jedes fertige Paket selbst und ließ bei Bedarf noch etwas ändern. Der Assistent öffnete die Bewerbungsformulare. Ausgefüllt und abgeschickt habe ich sie selbst.</p>
+          <ol class="jb-manual"><li>Selbst prüfen</li><li>Formular ausfüllen</li><li>Absenden</li></ol>
+        </section>
+      <section class="jb-copy jb-part-5" data-chapter="5">
+          <span class="jb-label">05 / Gesprächsvorbereitung</span>
+          <h2>Im Probeinterview fragte die KI nach</h2>
+          <p>Sobald eine Einladung eintraf, startete ich die Vorbereitung. Der Assistent stellte Informationen zum Unternehmen, zu meinen Gesprächspartnern und ihren Aufgaben zusammen. Gemeinsam mit der KI arbeitete ich heraus, welche Erfahrungen ich hervorheben wollte und wie ich auf kritische Fragen zu meinen Schwächen antworten konnte.</p>
+          <p>Am hilfreichsten war für mich das Probeinterview im Sprachmodus. Die KI kannte die Stellenanzeige, die Unternehmensrecherche und genau die Unterlagen, die ich eingereicht hatte. Auf meine Antwort folgte eine Rückfrage, die sich auf das bezog, was ich gerade gesagt hatte.</p>
+          <p>Für das Gespräch bereitete ich mir kurze Erinnerungsstützen vor. Direkt danach fragte mich der Assistent nach dem Verlauf und den besprochenen Themen. Die Auswertung half mir, mich auf die nächste Runde bei diesem Unternehmen und auf Gespräche mit anderen Arbeitgebern vorzubereiten.</p>
+          <button class="jb-link" type="button" data-open="interview">Probeinterview ausprobieren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </section>
+    </article>
+    <div class="jb-end">
+      <div class="jb-outlook"><h2>Was daraus entsteht</h2><p>Ich entwickle den Assistenten inzwischen so weiter, dass auch andere Menschen ihn für ihre eigene Jobsuche nutzen können.</p></div>
+      <div class="jb-contact">
+        <div><h2>Was sollte für Sie morgens schon erledigt sein?</h2><p>Schildern Sie mir einen Ablauf, der in Ihrem Betrieb jeden Tag Zeit kostet. Gemeinsam klären wir, welche Aufgaben sich automatisieren lassen und wo Sie selbst entscheiden möchten.</p></div>
+        <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
-
-    <section class="case-reading">
-      <h2>Warum ich die Suche automatisiert habe</h2>
-      <div>
-        <p>Bei meiner Jobsuche tauchten dieselben Anzeigen auf mehreren Portalen auf. Für jeden interessanten Treffer musste ich die Anforderungen erneut mit meinen Nachweisen vergleichen und die passende Lebenslaufversion finden.</p>
-        <p>Heute durchsucht der Assistent regelmäßig die von mir ausgewählten Quellen. Er fasst doppelte Treffer zusammen und prüft den vollständigen Anzeigentext gegen meine Zielrollen und Ausschlusskriterien.</p>
-      </div>
-    </section>
-
-    <section class="case-reading">
-      <h2>Was aus einem Treffer wird</h2>
-      <ol class="case-steps job-steps">
-        <li><strong>Anforderungen abgleichen</strong><p>Der Assistent trennt Pflichtkriterien von Wünschen. Für jede Anforderung zeigt er die passende Erfahrung aus meinem Profil oder kennzeichnet eine offene Frage.</p></li>
-        <li><strong>Unterlagen zuschneiden</strong><p>Im Lebenslauf rücken passende Aufgaben nach vorn. Das Anschreiben greift eine davon auf und beschreibt, wie ich sie gelöst habe.</p></li>
-        <li><strong>Die fertige Bewerbung prüfen</strong><p>Vor dem Versand kontrolliere ich Aussagen und Schlüsselbegriffe. Zusätzlich prüft der Ablauf, ob der PDF-Text lesbar ist, die Metadaten stimmen und das Layout passt.</p></li>
-        <li><strong>Das Gespräch üben</strong><p>Eine Interviewsimulation fragt zu konkreten Aussagen aus der Bewerbung nach. So kann ich meine Beispiele durchgehen und mich auf Rückfragen zu offenen Punkten vorbereiten.</p></li>
-      </ol>
-    </section>
-
-    <section class="case-reading">
-      <h2>Mein Beitrag</h2>
-      <div><p>Ich habe die Suchregeln, die Bewertung der Stellen und die Qualitätsprüfungen aus meiner eigenen Bewerbungspraxis entwickelt. Ich lege fest, welcher Nachweis eine Aussage trägt, und prüfe die Ergebnisse selbst.</p>
-      <p>Mit KI-Unterstützung habe ich die Anweisungen, Dokumentvorlagen und technischen Abläufe ausgearbeitet. Aus dieser Eigenanwendung entwickle ich JobKlar als geführtes Werkzeug weiter.</p></div>
-    </section>
-    <aside class="job-note">
-      <h2>Stand der Entwicklung</h2>
-      <p>Ich nutze den Assistenten für meine eigene Jobsuche. Wie sich JobKlar bei anderen Bewerbenden bewährt, ist noch offen. Alle Angaben in der Beispielmappe sind erfunden.</p>
-      <a class="back-link" href="../index.html#projekt-jobklar">← Zurück zum Projekt</a>
-      <div class="job-radar" aria-hidden="true"><i></i></div>
-    </aside>
-    <p class="case-exit">Sie haben einen ähnlichen Engpass? <a href="mailto:fabiosteyer.digital@gmail.com">Schreiben Sie mir</a>. Gemeinsam klären wir zuerst, welche Lösung zu Ihrem Ablauf passt.</p>
+    <a class="back-link" href="../index.html#projekt-jobklar">← Zurück zum Projekt</a>
   </main>
   <footer><nav class="footer-nav" aria-label="Rechtliches"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav><p>Fabio Steyer – Automatisierung &amp; KI-Lösungen</p></footer><a class="to-top" href="#top" data-to-top>Nach oben</a><script defer src="../assets/vendor/gsap.min.js"></script><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/vendor/lenis.min.js"></script><script type="module" src="../assets/site.mjs"></script>
 </body>
