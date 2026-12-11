@@ -2,7 +2,7 @@ import { createPerfGuard } from './perf-guard.mjs';
 
 // Desktop preview based on the Geist release. Keep the original hero and mobile paths.
 // On desktop each wave settles at its own pace. The waves leave the viewport at different heights.
-export const GUIDE_SECTION_SELECTOR = 'main .hero, #angebot, .scene-principle, #projekte, .project-chapter, #rolle, #kontakt';
+export const GUIDE_SECTION_SELECTOR = 'main .hero, #angebot, .scene-principle, #projekte, .project-chapter, #kontakt';
 export const GUIDE_LINE_COUNT = 18;
 // Detail pages have no homepage sections. There the whole journey of the strands is spread over the
 // length of the page: loose at the top, gathered while reading, fanned out towards the end.
@@ -95,8 +95,7 @@ void main(){
   float strandY = -.29*down*(1. - chIn) + chW*mix(-.3, .26, cs);
   float fan = sec(9.4, 10.6); fan = fan*fan*(3. - 2.*fan);
   float conv = sec(10.4, 11.3); conv = conv*conv*(3. - 2.*conv);
-  // Travel follows the measured project boundaries. Round just the start of
-  // the exit, since the scroll curve already eases towards the bottom.
+  // Fade the extra project contrast as the section approaches the footer.
   bool desktop = u_finish.x >= 0.;
   float alignWaves = smoothstep(.65, 1.6, u_sec);
   float spread = smoothstep(3.25, 9.35, u_sec);
@@ -133,29 +132,25 @@ void main(){
       y = mix(y, loose + pointer, alignWaves);
     }
     if (home) {
-      // Keep the opening motion. The waves retain their own phase while the
-      // distance between them narrows, including throughout the project run.
-      float phase = fi*1.7 + u_time*(.15+r*.2);
-      float turn = travel*(1.3 + 1.2*r);
-      float wave = sin(p.x*(1.6+r*2.) + phase + turn);
-      float ripple = sin(p.x*4.1 - fi + u_time*.3 + travel*2.3);
+      // Each strand keeps its opening phase and starts approaching its own
+      // part of the outlet immediately. Only the rate changes at the projects.
+      float t = travel + (r - .5)*.48*travel*(1. - travel);
+      float phase = fi*1.7 + u_time*(.15 + r*.2);
+      float wave = sin(p.x*(1.6 + r*2.) + phase + t*(1.3 + 1.2*r));
+      float ripple = sin(p.x*4.1 - fi + u_time*.3 + t*2.3);
+      float body = (r - .5)*mix(.9, .57, t)
+                 + mix(.2, .095, t)*wave + mix(.1, .05, t)*ripple;
+
+      // Preserve most of the opening height order at the edge, so strands
+      // do not all cross one another on the way to their final band.
+      float edgeLane = mix(r - .5, lane, .18);
+      float drift = sin(uv.x*12. + u_time*.26 + edgeLane*2.6);
+      float bend = sin(uv.x*16. + phase + t*2.6);
+      float outlet = -.5 + band*(1. + edgeLane*.76 + .155*drift + .085*bend);
+      float approach = smoothstep(.32, 1.03, uv.x)*t;
       float pointer = .03*exp(-dot(d2,d2)*18.);
-      float gather = travel*(1.6 - .9*travel);
-      float width = .9 - .65*gather;
-      float path = (r-.5)*width + (.2-.15*gather)*wave + (.1-.075*gather)*ripple;
-      float loose = mix(y, path + pointer*(1. - .55*travel), smoothstep(0., .12, travel));
-      y = loose;
-      if (closing > 0.) {
-        // The exit stays open, curved and moving right through the viewport edge.
-        float drift = sin(uv.x*12. + u_time*.26 + lane*2.6);
-        float bend = sin(uv.x*16. + phase + u_sec*.25);
-        float ribbon = -.5 + band*(1. + lane*.66 + .155*drift + .085*bend);
-        float approach = smoothstep(.06, 1.03, uv.x);
-        float tail = sin(p.x*(1.6+r*2.) + phase + fi*.27 + u_sec*.38);
-        float tailRipple = sin(p.x*4.1 - fi + u_time*.3 + u_sec*.52);
-        float outgoing = mix(.55*lane + .085*tail + .038*tailRipple, ribbon, approach);
-        y = mix(loose, outgoing, closing);
-      }
+      float path = mix(body, outlet, approach) + pointer*(1. - .55*t)*(1. - approach);
+      y = mix(y, path, smoothstep(0., .12, travel));
     }
     float d = abs(p.y - y);
     float w = (.0011 + .0008*r)*(1. + 3.5*far) + .0005*u_vel;

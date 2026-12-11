@@ -572,3 +572,33 @@ if (desktop.matches && returnCase) {
     });
   }, {once:true});
 }
+
+const contact = document.querySelector('body[data-home-page] #kontakt');
+if (contact) {
+  // Published bookmarks used this fragment before the contact section became the closing panel.
+  function followFormerRoleLink() {
+    if (location.hash === '#rolle') location.replace('#kontakt');
+  }
+  followFormerRoleLink();
+  addEventListener('hashchange', followFormerRoleLink);
+
+  const button = contact.querySelector('.contact-copy-address');
+  const address = contact.querySelector('.contact-address');
+  const feedback = contact.querySelector('.contact-feedback');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      feedback.textContent = 'E-Mail-Adresse kopiert.';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      feedback.textContent = 'Bitte die Adresse über das Kontextmenü kopieren.';
+    }
+  });
+}
