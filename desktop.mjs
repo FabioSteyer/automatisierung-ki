@@ -219,6 +219,7 @@ function initExampleLoop(drawing) {
   }
 
   function alignEntry() {
+    if (!desktop.matches) return;
     if (!motion || !visible || document.hidden || paused) return;
     const box = copy.getBoundingClientRect();
     const remaining = box.bottom - (innerHeight - exampleBottomInset());
@@ -246,7 +247,7 @@ function initExampleLoop(drawing) {
   }
 
   function setMode() {
-    const next = desktop.matches && document.documentElement.dataset.motion === 'full' && !reduced.matches;
+    const next = document.documentElement.dataset.motion === 'full' && !reduced.matches;
     if (next === motion) return;
     motion = next;
     paused = false;
@@ -547,12 +548,17 @@ function centerDrawing(chapter) {
 
 // Explicit returns also restore keyboard focus to the project link.
 const returnCase = cases.find(item => location.hash === item.hash && document.referrer.endsWith(item.path));
-if (desktop.matches && returnCase) {
+if (returnCase) {
   addEventListener('pageshow', async () => {
     await document.fonts.ready;
     requestAnimationFrame(() => {
       const chapter = document.querySelector(returnCase.hash);
       if (document.activeElement !== document.body && document.activeElement !== chapter) return;
+      if (!desktop.matches) {
+        const link = chapter?.querySelector('.project-deep-link');
+        link?.focus();
+        return;
+      }
       centerDrawing(chapter);
       const link = chapter?.querySelector('.project-deep-link');
       link?.focus({preventScroll:true});

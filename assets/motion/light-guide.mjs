@@ -7,6 +7,11 @@ export const GUIDE_LINE_COUNT = 18;
 // Detail pages have no homepage sections. There the whole journey of the strands is spread over the
 // length of the page: loose at the top, gathered while reading, fanned out towards the end.
 export const GUIDE_DETAIL_SPAN = 11.3;
+// Legal desktop pages share a reading-distance scale, independent of document length.
+export const GUIDE_LEGAL_LINES_PER_STAGE = 18;
+export function computeLegalGuideSection(scrollY, lineHeight) {
+  return Math.max(0, Number(scrollY) || 0) / ((Number(lineHeight) > 0 ? Number(lineHeight) : 28) * GUIDE_LEGAL_LINES_PER_STAGE);
+}
 export function computeGuideProgress(scrollY, scrollHeight, viewportHeight) {
   const range = Number(scrollHeight) - Number(viewportHeight);
   if (!(range > 0)) return 0;
@@ -67,7 +72,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform float u_travel; uniform vec2 u_finish; uniform vec2 u_res; uniform float u_time; uniform float u_sec; uniform float u_vel; uniform float u_track; uniform float u_lines; uniform float u_detail; uniform float u_wash;
+uniform float u_travel; uniform vec2 u_finish; uniform vec2 u_res; uniform float u_time; uniform float u_sec; uniform float u_vel; uniform float u_track; uniform float u_lines; uniform float u_detail; uniform float u_wash; uniform float u_legal;
 uniform vec2 u_ptr; uniform vec3 u_bg; uniform vec3 u_paper; uniform vec3 u_path; uniform vec3 u_mark; uniform vec3 u_deep;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
@@ -97,6 +102,7 @@ void main(){
   float conv = sec(10.4, 11.3); conv = conv*conv*(3. - 2.*conv);
   // Fade the extra project contrast as the section approaches the footer.
   bool desktop = u_finish.x >= 0.;
+  float legal = desktop ? u_legal : 0.;
   float alignWaves = smoothstep(.65, 1.6, u_sec);
   float spread = smoothstep(3.25, 9.35, u_sec);
   bool home = desktop && u_detail < .5;
@@ -112,6 +118,8 @@ void main(){
     float far = hash(vec2(fi, 7.7)); far *= far;
     float group = mod(fi, 3.) - 1.;
     float wild = (r - .5)*.9 + .2*sin(p.x*(1.6+r*2.) + fi*1.7 + u_time*(.15+r*.2)) + .1*sin(p.x*4.1 - fi + u_time*.3);
+    // Legal pages keep individual waves, with less of the opening scatter.
+    wild *= mix(1., .54, legal);
     float braid = chW*.035*sin(p.x*3.5 + group*2.1 + u_time*.4 + u_sec*2.2);
     float lane = fi / (u_lines - 1.) - .5;
     float bundle = strandY + .24*lane + .015*(r-.5) + .035*sin(p.x*1.3 + u_time*.2) + group*split + braid + chW*mix(-.08, .08, cs)*p.x;
@@ -126,6 +134,8 @@ void main(){
       float wave = sin(p.x*(1.6+r*2.) + phase + spread*(fi*.27 + u_sec*.38));
       float ripple = sin(p.x*4.1 - fi + u_time*.3 + spread*u_sec*.52);
       float offset = mix(-.12, .08, spread) + lane*mix(.38, .66, spread);
+      // Preserve the original calculation on every other page.
+      if (legal > .5) offset -= .2*smoothstep(.6, 1., spread)*lane*mix(.38, .66, spread);
       float path = offset + (.042 + .04*r)*wave + .024*ripple;
       float loose = mix(wild, path, settle);
       float pointer = .03*exp(-dot(d2,d2)*18.)*(1. - order*.5);
@@ -242,7 +252,9 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   const locations = { travel: uniform('u_travel'), finish: uniform('u_finish'), res: uniform('u_res'), time: uniform('u_time'), sec: uniform('u_sec'), vel: uniform('u_vel'), track: uniform('u_track'), lines: uniform('u_lines'), ptr: uniform('u_ptr') };
   const sections = [...documentObject.querySelectorAll(GUIDE_SECTION_SELECTOR)];
   const detail = !documentObject.querySelector('body[data-home-page]');
+  const legal = documentObject.body.hasAttribute('data-legal-page');
   gl.uniform1f(uniform('u_detail'), detail ? 1 : 0);
+  gl.uniform1f(uniform('u_legal'), legal ? 1 : 0);
   gl.uniform1f(uniform('u_wash'), canvas.dataset.guideSurface === 'wash' ? 1 : 0);
   canvas.dataset.guideMode = detail ? 'detail' : 'home';
 
@@ -267,9 +279,11 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   const firstProject = sections.findIndex(el => el.matches('.project-chapter'));
   const lastProject = sections.findLastIndex(el => el.matches('.project-chapter'));
   let travel = 0;
+  let legalLineHeight = 28;
   function measureSection() {
     const height = windowObject.innerHeight;
     const y = windowObject.scrollY || 0;
+    if (legal) return computeLegalGuideSection(y, legalLineHeight);
     const bottom = documentObject.documentElement.scrollHeight - height;
     if (detail) return computeGuideProgress(y, bottom + height, height) * GUIDE_DETAIL_SPAN;
     const rects = sections.map(el => el.getBoundingClientRect());
@@ -284,9 +298,13 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   }
 
   function resize() {
+    if (legal) {
+      const textStyles = windowObject.getComputedStyle?.(documentObject.querySelector('.legal-page') || documentObject.body);
+      legalLineHeight = parseFloat(textStyles?.lineHeight) || (parseFloat(textStyles?.fontSize) || 17.5) * 1.6;
+    }
     // Zoom or another monitor changes the device pixel ratio.
     settings = resolveGuideSettings(level, windowObject.devicePixelRatio);
-    const ratio = computeGuideRatio(settings.pixelRatio, canvas.clientWidth, canvas.clientHeight);
+    const ratio = computeGuideRatio(windowObject.innerWidth < 1025 ? Math.min(1, settings.pixelRatio) : settings.pixelRatio, canvas.clientWidth, canvas.clientHeight);
     const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
     const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
     if (canvas.width !== width) canvas.width = width;
@@ -295,15 +313,15 @@ export function initLightGuide({ canvas, reduced, windowObject, getTrack }) {
   }
 
   function draw() {
-    // Negative flag preserves the mobile shader. The band uses CSS pixels.
+    // Both sizes use the wave path; the outlet band is measured in CSS pixels.
     gl.uniform1f(locations.travel, travel);
-    gl.uniform2f(locations.finish, windowObject.innerWidth < 1025 ? -1 : 1, 112 / Math.max(1, windowObject.innerHeight));
+    gl.uniform2f(locations.finish, 1, 112 / Math.max(1, windowObject.innerHeight));
     gl.uniform2f(locations.res, canvas.width, canvas.height);
     gl.uniform1f(locations.time, seconds);
     gl.uniform1f(locations.sec, section);
     gl.uniform1f(locations.vel, velocity);
     gl.uniform1f(locations.track, resolveGuideTrack(getTrack ? getTrack() : -1, section));
-    gl.uniform1f(locations.lines, settings.lineCount);
+    gl.uniform1f(locations.lines, windowObject.innerWidth < 1025 ? Math.min(12, settings.lineCount) : settings.lineCount);
     gl.uniform2f(locations.ptr, pointer[0], 1 - pointer[1]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     const text = section.toFixed(2);
