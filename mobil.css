@@ -1,7 +1,9 @@
 /* Erste Mobilfassung. Die freigegebene Desktopgestaltung bleibt ab 1025 px unverändert. */
 @media screen and (max-width:1024px) {
-  html { scroll-padding-block-start:7.25rem; }
+  /* A root scroll inset also scrolls the already-visible sticky button on focus. */
+  html { scroll-padding-block-start:0; }
   body { min-inline-size:0; padding-block-start:0 !important; }
+  body[data-home-page] [data-reveal] { transform:none !important; }
   .site-header {
     position:sticky !important; inset-block-start:0; z-index:50; inline-size:100%;
     translate:none !important; transform:none !important;
@@ -30,7 +32,7 @@
     border:0; inline-size:.8rem; background:currentColor; clip-path:polygon(5% 0,100% 50%,5% 100%);
   }
   main,footer { inline-size:min(calc(100% - 2rem),48rem); margin-inline:auto; }
-  main :is(section[id],article[id],.project-chapter-copy[id],h2[id]) { scroll-margin-block-start:1rem; }
+  main :is(section[id],article[id],.project-chapter-copy[id],h2[id]) { scroll-margin-block-start:calc(var(--header-space,7.25rem) + 1rem); }
   body[data-home-page] .hero { min-block-size:0; padding:2rem 0 3rem; }
   .hero .hero-copy h1 { font-size:clamp(2rem,8.5vw,3.8rem); line-height:1.1; margin:.4em 0 .65em; }
   .hero .hero-copy p:not(.eyebrow) { font-size:1.0625rem; line-height:1.55; margin:0 0 1.15rem; }
@@ -51,6 +53,7 @@
   }
   .project-chapter > .project-chapter-copy {
     order:0; inline-size:100%; min-inline-size:0; margin:0; padding:1.2rem;
+    color:var(--signal-bg);
     background:color-mix(in srgb,var(--signal-result) 92%,transparent); border:0; border-block-start:2px solid #6d8dff80;
   }
   .project-chapter .project-chapter-copy h3 { font-size:clamp(1.7rem,7vw,2.3rem); line-height:1.12; margin-block:.45em .7em; }
@@ -64,12 +67,66 @@
   .project-process .process-caption { font-size:.88rem; line-height:1.4; }
   .project-process :is([data-example-controls],[role="group"]) { flex-wrap:wrap; gap:.25rem; }
   .project-process button { min-block-size:44px; font-size:.94rem; }
+  /* Pausing removes activity, while the controls keep the same layout space. */
+  .project-chapter .project-process .workshop-controls { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .workshop-controls [data-workshop-playback] { grid-column:1/-1; }
+  .project-process :is([data-workshop-playback],.lesson-playback,[data-portfolio-replay])[hidden] { display:grid; visibility:hidden; }
   .project-process :is(.scene-art,svg) { max-inline-size:100%; }
+  /* The small-screen drawings use real text and the existing example progress. */
+  .project-process :is(.tender-scene,.price-grid-frame,.workshop-board,.lesson-board) > svg { display:none; }
+  .project-process-tender .process-before { display:none; }
+  .project-process .mobile-graphic { display:grid; gap:.7rem; font:400 1rem/1.45 var(--font-sans); }
+  .mobile-graphic .mobile-card { display:grid; gap:.3rem; padding:.85rem; border:1px solid; border-radius:.6rem; min-inline-size:0; }
+  .mobile-graphic :is(p,dl,dd) { margin:0; }
+  .mobile-graphic strong { font-weight:650; }
+  .mobile-graphic .mobile-label { display:block; font-size:.875rem; line-height:1.4; }
+  .mobile-graphic .mobile-value { font-size:1.35rem; line-height:1.25; }
+  .mobile-tender { color:#f3f7ff; }
+  .mobile-tender .mobile-card { background:#1b2b4a; border-color:#647a9d; }
+  .mobile-tender .mobile-label { color:#c8d9f4; }
+  .mobile-tender .mobile-check { color:#a5e5de; font-size:.95rem; font-weight:650; }
+  .mobile-price { color:#251835; }
+  .mobile-price .mobile-card { background:#faf6f9; border-color:#d7becf; }
+  .mobile-price .mobile-label { color:#604a63; }
+  .mobile-price .mobile-bill { border-inline-start:3px solid #9c245e; }
+  .mobile-price-result { padding:.85rem .3rem .1rem; border-block-start:1px solid #d7becf; }
+  .mobile-price-math { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.2rem; font-size:1.1rem; }
+  .mobile-price-math strong:last-child { color:#9c245e; }
+  [data-example-step="match"] .mobile-offer { border-inline-start:3px solid #9c245e; }
+  [data-example-step="compare"] .mobile-price-result { border-color:#9c245e; background:#faf0f5; }
+  .mobile-workshop { padding:.85rem; color:#f3f7ff; }
+  .mobile-workshop .mobile-card { border-color:#7189a6; background:#172a46; }
+  .mobile-workshop .mobile-label { color:#c9d9eb; }
+  .mobile-workshop .mobile-memory { background:#203455; border-color:#91a9c5; }
+  .mobile-memory dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+  .mobile-memory dt { font-size:.875rem; color:#c9d9eb; }
+  .mobile-memory dd { font-size:1.2rem; font-weight:650; }
+  .mobile-swap { display:inline-grid; vertical-align:baseline; }
+  .mobile-swap > * { grid-area:1/1; }
+  .mobile-time .mobile-before { opacity:calc(1 - var(--save)); }
+  .mobile-time .mobile-after { opacity:var(--save); color:#b6d2ff; }
+  .mobile-room .mobile-before { opacity:calc(1 - var(--record)); }
+  .mobile-room .mobile-after { opacity:var(--record); color:#90e7de; }
+  .mobile-route { block-size:1rem; inline-size:3px; margin:-.5rem auto; background:#526c89; }
+  .mobile-route::before { content:""; display:block; block-size:100%; background:#90e7de; transform-origin:top; }
+  .mobile-route-save::before { transform:scaleY(var(--save)); }
+  .mobile-route-record::before { transform:scaleY(var(--record)); }
+  .mobile-language { color:#2e2441; }
+  .mobile-language .mobile-card { border-color:#c9bdd6; background:#fff; }
+  .mobile-language .mobile-label { color:#59476f; }
+  .mobile-language .mobile-sentence { font-size:1.2rem; font-weight:600; }
+  .mobile-verb { padding:0 .2rem; background:#f7d8c0; border-radius:.2rem; }
+  .mobile-verb .mobile-before { opacity:calc(1 - var(--fix)); }
+  .mobile-verb .mobile-after { opacity:var(--fix); }
+  .mobile-language .mobile-lesson-card { color:#fff4ea; background:#453570; }
+  .mobile-lesson-card .mobile-label { color:#e2d9fb; }
+  .mobile-language .mobile-lesson-record { border-inline-start:3px solid color-mix(in srgb,#68479a calc(var(--record) * 100%),#c9bdd6); }
+  .mobile-language .mobile-lesson-next { border-inline-start:3px solid color-mix(in srgb,#68479a calc(var(--question) * 100%),#c9bdd6); }
   .project-deep-link { display:inline-flex; align-items:center; min-block-size:44px; margin-block-start:.5rem; }
   body[data-home-page] #kontakt { min-block-size:0; padding:2rem 0 2.5rem; gap:1.5rem; background:transparent; border:0; border-block-start:1px solid #293d6a33; color:#101a3c; }
   #kontakt::before { content:none; }
   #kontakt .contact-copy { background:color-mix(in srgb,var(--signal-result) 92%,transparent); padding:.75rem; }
-  #kontakt .eyebrow { color:#4a408c; }
+  body[data-home-page] #kontakt .eyebrow { color:#4a408c; }
   #kontakt .contact-copy h2 { font-size:clamp(2rem,7.5vw,2.8rem); color:#101a3c; }
   #kontakt .contact-copy h2 span { color:#5939ae; }
   #kontakt .contact-copy p:not(.eyebrow) { font-size:1.0625rem; color:#273451; line-height:1.55; }

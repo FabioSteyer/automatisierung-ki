@@ -107,7 +107,6 @@ function addSceneKey(drawing) {
   }
   let current;
   function update() {
-    if (!desktop.matches) return;
     const scene = drawing.style.getPropertyValue('--scene');
     const progress = Number(scene || 1);
     if (radar) {
@@ -116,6 +115,7 @@ function addSceneKey(drawing) {
       else delete key.dataset.step;
       return;
     }
+    if (!desktop.matches) return;
     const scale = Number.parseFloat(drawing.style.scale) || 1;
     const zoom = (1 / scale).toFixed(3);
     if (key.style.getPropertyValue('--key-zoom') !== zoom) key.style.setProperty('--key-zoom', zoom);
