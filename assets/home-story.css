@@ -23,7 +23,116 @@ body[data-home-page] .project-run-intro {
   min-block-size: clamp(32rem, 72vh, 48rem);
 }
 
-/* Rolle und Kontakt tragen wenig Text: inhaltsnahe Höhe, vertikal zentriert. */
+/* Persönliche Vorstellung: Die diagonalen Kanten greifen die Rauten des Logos auf. */
+body[data-home-page] #rolle {
+  padding-block: clamp(52px, 6vw, 88px);
+  color: var(--signal-bg);
+}
+
+.profile-intro {
+  display: grid;
+  grid-template-columns: min(26vw, 328px) minmax(0, 1fr);
+  column-gap: clamp(36px, 7vw, 100px);
+  align-items: center;
+  width: min(100%, 1050px);
+  margin-inline: auto;
+}
+
+.profile-intro picture {
+  --cut: 24%;
+  position: relative;
+  grid-row: 1 / 4;
+  isolation: isolate;
+}
+
+.profile-intro picture::before,
+.profile-intro picture::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.profile-intro picture::before {
+  inset: -4% 5% 5% -4%;
+  background: linear-gradient(135deg, #3560f0, #7243e6 34%, transparent 58%);
+  clip-path: polygon(0 14%, 14% 0, 65% 0, 65% 1%, 14.5% 1%, 1% 14.5%, 1% 65%, 0 65%);
+}
+
+.profile-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: polygon(14% 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 14%);
+}
+
+.profile-intro picture::after {
+  width: 31%;
+  aspect-ratio: 90 / 56;
+  bottom: 1%;
+  right: -5%;
+  background: url("logo.svg") center / contain no-repeat;
+  filter: drop-shadow(0 5px 8px #101a3c22);
+}
+
+#rolle .eyebrow {
+  align-self: end;
+  margin: 0;
+  color: #384ea6;
+  letter-spacing: .08em;
+  font-size: .82rem;
+  text-transform: uppercase;
+}
+
+#rolle h2 {
+  margin: .15em 0 .12em;
+  font-size: clamp(38px, 4.6vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.profile-copy { align-self: start; }
+
+#rolle .profile-copy p {
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.55;
+  margin: .8em 0 0;
+  max-width: 54ch;
+}
+
+@media (max-width: 680px) {
+  body[data-home-page] #rolle { padding-block: 38px; }
+  .profile-intro {
+    grid-template-columns: min(30vw, 140px) minmax(0, 1fr);
+    gap: 6px clamp(18px, 6vw, 36px);
+  }
+  .profile-intro picture { grid-row: 1 / 3; margin-left: 4px; }
+  #rolle .eyebrow { font-size: clamp(10px, 2.7vw, 12px); letter-spacing: .04em; }
+  #rolle h2 { align-self: start; margin: 0; font-size: clamp(32px, 9.5vw, 46px); }
+  .profile-copy { grid-column: 1 / -1; margin-top: 6px; }
+
+  /* Eigene Spur für den festen Rücksprung, auch ohne JavaScript. */
+  body[data-home-page] .to-top {
+    inline-size: 44px;
+    block-size: 44px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+
+  body[data-home-page] .to-top::before {
+    inline-size: .65rem;
+    block-size: .65rem;
+    border-color: currentColor;
+  }
+
+  #kontakt .button {
+    max-inline-size: calc(100% - 52px - env(safe-area-inset-right, 0px));
+    padding-inline: clamp(8px, 3vw, 16px);
+    text-align: center;
+  }
+}
+
 body[data-home-page] #rolle,
 body[data-home-page] #kontakt {
   display: grid;
