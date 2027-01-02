@@ -1,6 +1,10 @@
 /* Lichtleiter, helle Fassung: eine feste Bühne hinter der Startseite. Farben nur aus den Variablen von F1. */
 .light-guide { position: fixed; inset: 0; inline-size: 100%; block-size: 100vh; block-size: 100lvh; z-index: -1; pointer-events: none; display: block; }
 .light-guide[data-guide-state="fallback"] { display: none; }
+/* Der Lichtleiter startet erst nach einem ankommenden Seitenwechsel und blendet dann ein. */
+.light-guide { transition: opacity .5s ease; }
+.light-guide:not([data-guide-state]) { opacity: 0; }
+html[data-motion="reduced"] .light-guide { transition: none; }
 
 /* Helle Abschnitte werden durchlässig, damit die Bühne die Seite trägt. Dunkle Flächen behalten ihren Lesekontrast. */
 body[data-home-page] main :is(.hero, #angebot, .scene-principle, .project-run-intro, #rolle) { background: transparent; }
@@ -20,14 +24,18 @@ html[data-project-trip] .project-illustration {
 }
 @media (prefers-reduced-motion:no-preference) {
   html[data-tender-trip] .tender-scene { view-transition-name:tender-document; }
-  html[data-tender-trip]::view-transition-group(tender-document) { animation-duration:480ms; animation-timing-function:cubic-bezier(.22,.75,.22,1); }
-  html[data-tender-trip]::view-transition-old(root), html[data-tender-trip]::view-transition-new(root) { animation-duration:340ms; }
+  html[data-tender-trip]::view-transition-group(tender-document) { animation-duration:740ms; animation-timing-function:cubic-bezier(.22,.75,.22,1); }
+  html[data-tender-trip]::view-transition-old(root), html[data-tender-trip]::view-transition-new(root) { animation-duration:520ms; }
   html[data-tender-trip]::view-transition-old(tender-document),html[data-tender-trip]::view-transition-new(tender-document) { height:100%; object-fit:contain; }
 }
 /* Der Radartreffer gibt den Fluchtpunkt für das gesamte Fenster vor. */
+/* Ein durchgehender Zug: Die Vergrößerung wächst gleichmäßig beschleunigt, der Treffer wandert dabei weich in die Mitte. */
 @keyframes radar-dive {
-  0% { transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(.48, 0, .82, .56); }
-  34% { transform: translate(var(--pan-x), var(--pan-y)) scale(3.6); opacity: 1; }
+  0% { transform: translate(0, 0) scale(1); opacity: 1; animation-timing-function: linear; }
+  10.8% { transform: translate(calc(var(--pan-x) * .104), calc(var(--pan-y) * .104)) scale(1.87); animation-timing-function: linear; }
+  21.6% { transform: translate(calc(var(--pan-x) * .352), calc(var(--pan-y) * .352)) scale(3.5); animation-timing-function: linear; }
+  32.4% { transform: translate(calc(var(--pan-x) * .648), calc(var(--pan-y) * .648)) scale(6.56); opacity: 1; animation-timing-function: linear; }
+  43.2% { transform: translate(calc(var(--pan-x) * .896), calc(var(--pan-y) * .896)) scale(12.3); opacity: .55; animation-timing-function: linear; }
   54%, 100% { transform: translate(var(--pan-x), var(--pan-y)) scale(23); opacity: 0; }
 }
 @keyframes radar-arrive {
@@ -35,9 +43,25 @@ html[data-project-trip] .project-illustration {
   74% { transform: scale(1); }
   100% { clip-path: circle(76% at center); transform: scale(1); }
 }
-@keyframes radar-pulse {
-  0%, 36% { background-size: 48vmax 48vmax; }
-  82%, 100% { background-size: 245vmax 245vmax; }
+/* Die Ringe wachsen über eine Skalierung; die Verläufe werden dabei nur einmal gezeichnet. */
+@keyframes radar-rings {
+  0%, 36% { transform: scale(.32); }
+  82%, 100% { transform: scale(1.633); }
+}
+/* Die Verläufe des Radarflugs einmal vorab zeichnen, damit der Browser sie beim Seitenwechsel nicht erst vorbereiten muss. */
+body[data-home-page]::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  opacity: .02;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, transparent 5%, #b4eaff 5.3%, transparent 5.6%, transparent 13%, #80b4ff 13.2%, transparent 13.5%, transparent 28%, #7199ff99 28.2%, transparent 28.5%, transparent 51%, #6b94fa88 51.2%, transparent 51.5%),
+    repeating-conic-gradient(from 10deg, #8fafff22 0deg, transparent .3deg 15deg),
+    radial-gradient(circle, #addfff 0%, #4269d7 12%, #192b71 38%, #0c1638 76%);
 }
 @media (prefers-reduced-motion: no-preference) {
   html[data-radar-trip] {
@@ -45,10 +69,10 @@ html[data-project-trip] .project-illustration {
     --radar-y: 55vh;
     --pan-x: calc(50vw - var(--radar-x));
     --pan-y: calc(50vh - var(--radar-y));
-    --flight: 1200ms;
+    --flight: 800ms;
   }
   html[data-radar-trip] body * { view-transition-name: none !important; }
-  html[data-radar-trip="in"] body[data-home-page]::after {
+  html[data-radar-trip] body[data-home-page]::after {
     content: "";
     position: fixed;
     left: var(--radar-x);
@@ -62,15 +86,24 @@ html[data-project-trip] .project-illustration {
     background: radial-gradient(circle, #addfff 0%, #4269d7 12%, #192b71 38%, #0c1638 76%);
     overflow: hidden;
   }
-  html[data-radar-trip]::view-transition-group(job-radar) { animation-duration: var(--flight); }
-  html[data-radar-trip]::view-transition-image-pair(root) {
+  html[data-radar-trip]::view-transition-group(job-radar) { animation-duration: var(--flight); z-index: -1; }
+  html[data-radar-trip]::view-transition-image-pair(job-radar) { isolation: auto; }
+  html[data-radar-trip]::view-transition-old(job-radar),
+  html[data-radar-trip]::view-transition-new(job-radar) {
+    inset: auto;
+    left: calc(1px - 75vmax + var(--pan-x));
+    top: calc(1px - 75vmax + var(--pan-y));
+    width: 150vmax;
+    height: 150vmax;
+    max-width: none;
+    opacity: 1;
+    mix-blend-mode: normal;
     background:
       radial-gradient(circle, transparent 5%, #b4eaff 5.3%, transparent 5.6%, transparent 13%, #80b4ff 13.2%, transparent 13.5%, transparent 28%, #7199ff99 28.2%, transparent 28.5%, transparent 51%, #6b94fa88 51.2%, transparent 51.5%),
       repeating-conic-gradient(from 10deg, #8fafff22 0deg, transparent .3deg 15deg);
-    background-position: center;
-    animation: radar-pulse var(--flight) cubic-bezier(.44, .05, .7, 1) both;
-    background-repeat: no-repeat;
+    animation: radar-rings var(--flight) cubic-bezier(.44, .05, .7, 1) both;
   }
+  html[data-radar-trip="out"]::view-transition-new(job-radar) { animation-direction: reverse; }
   html[data-radar-trip]::view-transition-old(root),
   html[data-radar-trip]::view-transition-new(root) {
     mix-blend-mode: normal;
@@ -83,7 +116,6 @@ html[data-project-trip] .project-illustration {
     transform-origin: center;
     animation: radar-arrive var(--flight) cubic-bezier(.36, .04, .18, 1) both;
   }
-  html[data-radar-trip="out"]::view-transition-image-pair(root),
   html[data-radar-trip="out"]::view-transition-old(root),
   html[data-radar-trip="out"]::view-transition-new(root) { animation-direction: reverse; }
 }
@@ -109,19 +141,19 @@ html[data-project-trip] .project-illustration {
 @media (prefers-reduced-motion: no-preference) {
   html[data-price-trip] body * { view-transition-name: none; }
   html[data-price-trip]::view-transition { background: var(--signal-result); }
-  html[data-price-trip]::view-transition-old(root) { animation: price-leave 1000ms both; }
-  html[data-price-trip]::view-transition-new(root) { animation: price-enter 1000ms both; }
+  html[data-price-trip]::view-transition-old(root) { animation: price-leave 760ms both; }
+  html[data-price-trip]::view-transition-new(root) { animation: price-enter 760ms both; }
   html[data-price-trip]::view-transition-group(*.price) {
-    animation-duration: 820ms;
+    animation-duration: 620ms;
     animation-timing-function: cubic-bezier(.42, 0, .17, 1);
     animation-fill-mode: both;
     z-index: 2;
   }
-  html[data-price-trip]::view-transition-group(*.middle) { animation-delay: 80ms; }
+  html[data-price-trip]::view-transition-group(*.middle) { animation-delay: 60ms; }
   html[data-price-trip="in"]::view-transition-group(*.last),
-  html[data-price-trip="out"]::view-transition-group(*.first) { animation-delay: 160ms; }
+  html[data-price-trip="out"]::view-transition-group(*.first) { animation-delay: 120ms; }
   html[data-price-trip]::view-transition-old(*.price),
-  html[data-price-trip]::view-transition-new(*.price) { height: 100%; animation-duration: 100ms; animation-delay: 400ms; animation-fill-mode: both; mix-blend-mode: normal; }
+  html[data-price-trip]::view-transition-new(*.price) { height: 100%; animation-duration: 80ms; animation-delay: 300ms; animation-fill-mode: both; mix-blend-mode: normal; }
 }
 @keyframes memory-open {
   0%, 18% { clip-path: circle(0 at 76% 51%); }
@@ -132,7 +164,7 @@ html[data-project-trip] .project-illustration {
   76%, 100% { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-memory-trip] { --memory-time: 1050ms; }
+  html[data-memory-trip] { --memory-time: 780ms; }
   html[data-memory-trip] body * { view-transition-name: none; }
   html[data-memory-trip] .lanes-scene { position: relative; }
   .memory-snapshot { position: absolute; pointer-events: none; border-radius: .35rem; background: linear-gradient(#5674d4, #3953a1); }
@@ -149,13 +181,13 @@ html[data-project-trip] .project-illustration {
   html[data-memory-trip] :is(.memory-snapshot,[data-memory-source],[data-memory-source] .memory-a,[data-memory-source] .memory-b) { view-transition-class: memory; }
   html[data-memory-trip]::view-transition-group(*.memory) {
     z-index: 2;
-    animation-duration: 850ms;
+    animation-duration: 640ms;
     animation-fill-mode: both;
     animation-timing-function: cubic-bezier(.45, 0, .16, 1);
   }
   html[data-memory-trip]::view-transition-group(memory-page) { z-index: 1; }
-  html[data-memory-trip="in"]::view-transition-group(memory-a) { animation-delay: 85ms; }
-  html[data-memory-trip="in"]::view-transition-group(memory-b) { animation-delay: 165ms; }
+  html[data-memory-trip="in"]::view-transition-group(memory-a) { animation-delay: 65ms; }
+  html[data-memory-trip="in"]::view-transition-group(memory-b) { animation-delay: 125ms; }
   /* Keep both lines inside the window on the long trip from the lower link. */
   html[data-memory-trip="out"]::view-transition-group(*.memory) {
     animation-duration: var(--memory-time);
@@ -206,7 +238,7 @@ html[data-project-trip] .project-illustration {
   56%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-coach-trip] { --turn: 1080ms; }
+  html[data-coach-trip] { --turn: 780ms; }
   html[data-coach-trip] body * { view-transition-name: none; }
   html[data-coach-trip] .voice-scene { position: relative; }
   .coach-snapshot { position: absolute; pointer-events: none; }

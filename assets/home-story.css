@@ -255,6 +255,15 @@ body[data-home-page] .project-run-intro > * {
   color: color-mix(in srgb, var(--chapter-ink) 76%, transparent);
 }
 
+.external-project-link.external-project-secondary {
+  display: flex;
+  inline-size: fit-content;
+  margin-block-start: 0;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+  font-size: .88em;
+  font-weight: 550;
+}
+
 .project-deep-link,
 .external-project-link {
   display: inline-flex;

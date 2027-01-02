@@ -1,6 +1,10 @@
 // Register before the page styles load so a cold navigation can animate too.
 (() => {
 'use strict';
+// Die Seite erfährt hier, wann ein ankommender Seitenwechsel beendet ist.
+let settleArrival;
+window.__tripArrival = new Promise(resolve => { settleArrival = resolve; });
+if (!('onpagereveal' in window)) settleArrival({ hold: 0 });
 if ('adoptedStyleSheets' in document && 'CSSViewTransitionRule' in window) {
   const navigationStyle = new CSSStyleSheet();
   navigationStyle.replaceSync('@view-transition { navigation: auto; }');
@@ -48,13 +52,13 @@ function aimAtRadar(transition, phase, entering) {
       function followTarget() {
         if (!root.hasAttribute('data-radar-trip')) return;
         const elapsed = performance.now() - start;
-        if (!checked && elapsed >= 240) {
+        if (!checked && elapsed >= 160) {
           checked = true;
           const link = chapter?.querySelector('.project-deep-link')?.getBoundingClientRect();
           if (link && (link.top < 0 || link.bottom > innerHeight)) centerDrawing(chapter);
         }
         measureHit();
-        if (elapsed < 430) requestAnimationFrame(followTarget);
+        if (elapsed < 290) requestAnimationFrame(followTarget);
       }
       followTarget();
     }
@@ -162,6 +166,17 @@ function captureCoachCard() {
   };
 }
 
+// Bausteine, die auf die Detailseite fliegen, sollen im Bild landen: die Zielgrafik vor dem Wechsel ganz in den sichtbaren Bereich holen.
+function bringIntoView(selector) {
+  const box = document.querySelector(selector)?.getBoundingClientRect();
+  if (!box || !box.height) return;
+  const room = 24;
+  const overflow = box.bottom - (innerHeight - room);
+  if (overflow <= 0) return;
+  const shift = Math.min(overflow, Math.max(box.top - room, 0));
+  if (shift > 0) scrollBy({ top: shift, behavior: 'instant' });
+}
+
 function centerDrawing(chapter) {
   chapter?.querySelector('.project-illustration')?.scrollIntoView({ block: 'center', behavior: 'instant' });
 }
@@ -197,19 +212,30 @@ function prepareTrip(event, activation) {
   root.setAttribute('data-project-trip', '');
   root.setAttribute(project.attribute, entering ? 'in' : 'out');
   if (project.attribute === 'data-price-trip') {
+    if (entering && event.type === 'pagereveal') bringIntoView('.price-grid-frame');
     releaseSnapshots = capturePrices();
   }
   if (project.attribute === 'data-memory-trip') {
+    if (entering && event.type === 'pagereveal') bringIntoView('.lanes-scene');
     releaseSnapshots = captureMemory();
   }
   if (project.attribute === 'data-coach-trip') {
+    if (entering && event.type === 'pagereveal') bringIntoView('.voice-scene');
     releaseSnapshots = captureCoachCard();
   }
   if (project.attribute === 'data-radar-trip') {
     aimAtRadar(transition, event.type, entering);
   }
   transition.finished.then(reset, reset);
+  return entering ? 'in' : 'out';
 }
 addEventListener('pageswap', event => prepareTrip(event, event.activation));
-addEventListener('pagereveal', event => prepareTrip(event, window.navigation?.activation));
+addEventListener('pagereveal', event => {
+  const direction = prepareTrip(event, window.navigation?.activation);
+  const transition = event.viewTransition;
+  if (!transition) { settleArrival({ hold: 0 }); return; }
+  // Die angekommene Grafik bleibt kurz im fertigen Zustand, bevor ihr Beispiel startet.
+  const done = () => settleArrival({ hold: direction === 'in' ? 800 : 0 });
+  transition.finished.then(done, done);
+});
 })();

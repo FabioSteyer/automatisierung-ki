@@ -430,6 +430,14 @@ html[data-motion="full"] .detail-product.is-preview-playing .project-illustratio
   }
 }
 
+/* Auf der Startseite läuft der Radarzeiger gleichmäßig um, unabhängig vom Scrollen. Ohne Bewegung zeigt er auf den Treffer. */
+@keyframes apply-sweep-turn {
+  from { transform: rotate(124deg); }
+  to { transform: rotate(484deg); }
+}
+[data-scroll-story] .project-illustration .apply-sweep { transform: rotate(124deg); }
+html[data-motion="full"] [data-scroll-story] [data-sequence-visible="true"] .apply-sweep { animation: apply-sweep-turn 5s linear infinite; }
+
 /* Stufe 1 (02.01.2027): helle Karte, Bewerbungsbeispiel auf dunkler Detailseite */
 .detail-product .project-illustration[data-illustration="application"] {
   padding: clamp(.9rem, 2vw, 1.5rem);

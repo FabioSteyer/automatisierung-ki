@@ -343,7 +343,7 @@ export function resolvePreviewDuration(value) {
   return Math.min(6200, Math.max(2500, duration));
 }
 
-export function initPreviewMotion({ root, reduced, IntersectionObserverCtor }) {
+export function initPreviewMotion({ root, reduced, IntersectionObserverCtor, arrival }) {
   const previews = [...root.querySelectorAll?.('[data-preview-sequence]') ?? []]
     .filter((preview) => !preview.closest?.('[data-scroll-story]'));
   const cleanups = [];
@@ -402,16 +402,30 @@ export function initPreviewMotion({ root, reduced, IntersectionObserverCtor }) {
     };
   }
 
+  let active = true;
+  const holdTimers = new Set();
+  const whenArrived = (run) => {
+    if (typeof arrival?.then !== 'function') { run(); return; }
+    arrival.then((info) => {
+      if (!active) return;
+      const hold = Number(info?.hold) || 0;
+      if (hold <= 0) { run(); return; }
+      const timer = setTimeout(() => { holdTimers.delete(timer); if (active) run(); }, hold);
+      holdTimers.add(timer);
+    });
+  };
   const observer = new IntersectionObserverCtor((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting || entry.intersectionRatio < 0.3) continue;
-      start(entry.target);
       observer.unobserve(entry.target);
+      whenArrived(() => start(entry.target));
     }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.3 });
   for (const preview of previews) observer.observe(preview);
   return {
     disconnect() {
+      active = false;
+      for (const timer of holdTimers) clearTimeout(timer);
       observer.disconnect();
       for (const timer of timers.values()) clearTimeout(timer);
       for (const preview of previews) {
@@ -465,8 +479,17 @@ export function computeCenteredProgress(elementTop, elementHeight, viewportHeigh
   return clampStoryProgress((end + travel - Number(elementTop || 0)) / travel);
 }
 
+// Project graphics finish earlier than other scroll-bound content: as soon as the graphic is
+// completely in view with room below it. The scroll distance never drops below half a screen,
+// and graphics too tall for that keep the centred rule.
 export function computePreviewProgress(elementTop, viewportHeight, elementHeight = 0, lowestReachableTop = Number.NEGATIVE_INFINITY) {
-  return computeCenteredProgress(elementTop, elementHeight, viewportHeight, lowestReachableTop);
+  const viewport = Math.max(Number(viewportHeight) || 0, 1);
+  const size = Math.max(Number(elementHeight) || 0, 0);
+  const centred = Math.max((viewport - size) / 2, viewport * 0.12);
+  let end = Math.max(centred, Math.min(viewport * 0.92 - size, viewport * 0.46));
+  if (Number.isFinite(lowestReachableTop)) end = Math.max(end, lowestReachableTop);
+  const travel = Math.max(viewport * 0.96 - end, viewport * 0.1);
+  return clampStoryProgress((end + travel - Number(elementTop || 0)) / travel);
 }
 
 // A scan line runs from the top of its graphic to the bottom edge. A graphic that fits the
@@ -490,6 +513,22 @@ export function advanceSequenceProgress(start, target, elapsedMs, visible, durat
   const elapsed = Math.max(Number(elapsedMs) || 0, 0);
   const progress = clampStoryProgress(elapsed / duration);
   return Number((from + (to - from) * progress).toFixed(6));
+}
+
+// Follows the scroll position directly at normal scroll speeds and caps the playback speed,
+// so a fast scroll plays the graphic through instead of snapping it.
+export function followSequenceProgress(rendered, target, elapsedMs, { responseMs = 70, fullRunMs = 1600, settleMs = 4000 } = {}) {
+  const from = clampStoryProgress(Number(rendered) || 0);
+  const to = clampStoryProgress(Number(target) || 0);
+  const gap = to - from;
+  if (Math.abs(gap) < 0.0005) return to;
+  const elapsed = Math.max(Number(elapsedMs) || 0, 0);
+  const eased = Math.abs(gap) * (1 - Math.exp(-elapsed / Math.max(Number(responseMs) || 70, 1)));
+  // A floor on the speed closes the last small gap in a few frames instead of creeping towards it.
+  const floor = elapsed / Math.max(Number(settleMs) || 4000, 1);
+  const step = Math.min(Math.max(eased, floor), elapsed / Math.max(Number(fullRunMs) || 1600, 1), Math.abs(gap));
+  const next = from + Math.sign(gap) * step;
+  return Math.abs(to - next) < 0.0005 ? to : Number(next.toFixed(6));
 }
 
 export function computeContinuityProgress(storyTop, storyHeight, viewportHeight, headerOffset = 0) {
@@ -594,6 +633,7 @@ export function initScrollStory({ root, reduced, windowObject }) {
         ? computeScanProgress(motionRect.top, motionRect.height, viewportHeight, motionRect.top - remainingScroll, scanTravel == null ? 0 : motionRect.height - scanTravel - 3)
         : computePreviewProgress(motionRect.top, viewportHeight, motionRect.height, motionRect.top - remainingScroll);
       const visible = motionRect.top < viewportHeight && motionRect.bottom > 0;
+      if (sequence.dataset.sequenceVisible !== String(visible)) sequence.dataset.sequenceVisible = String(visible);
       const state = sequenceStates.get(sequence);
 
       if (state.rendered == null) {
@@ -608,7 +648,8 @@ export function initScrollStory({ root, reduced, windowObject }) {
         state.target = target;
         state.startedAt = now;
         state.settled = true;
-      } else {
+      } else if (scanHero) {
+        // The document scan of the earlier portfolio keeps its short fixed blend.
         const targetChanged = Math.abs(target - state.target) >= 0.0005;
         if (targetChanged) {
           state.start = state.rendered;
@@ -623,6 +664,13 @@ export function initScrollStory({ root, reduced, windowObject }) {
           state.rendered = state.target;
           state.settled = true;
         }
+      } else {
+        const elapsed = Math.min(Math.max(now - state.startedAt, 0), 50);
+        state.startedAt = now;
+        state.target = target;
+        state.rendered = followSequenceProgress(state.rendered, target, elapsed);
+        state.start = state.rendered;
+        state.settled = state.rendered === target;
       }
 
       if (visible && !state.settled) sequenceNeedsFrame = true;
@@ -1154,12 +1202,25 @@ export function initSite({ documentRoot, documentBody, storage, mediaQuery, Inte
   updateButton(button, value);
   let reveal = initReveal({ root: documentBody, reduced: value === 'reduced', IntersectionObserverCtor });
   let flows = initFlowMotion({ root: documentBody, reduced: value === 'reduced', IntersectionObserverCtor });
-  let previews = initPreviewMotion({ root: documentBody, reduced: value === 'reduced', IntersectionObserverCtor });
+  const arrival = windowObject?.__tripArrival;
+  let previews = initPreviewMotion({ root: documentBody, reduced: value === 'reduced', IntersectionObserverCtor, arrival });
   let story = initScrollStory({ root: documentBody, reduced: value === 'reduced', windowObject });
   let cases = initKnowledgeCase(documentBody, { reduced: value === 'reduced' });
   let portfolioHero = initPortfolioHero(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
   let portfolio = initPortfolioShowcase(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
-  let field = initLightGuide({ canvas: documentBody.querySelector('[data-light-guide]'), reduced: value === 'reduced', windowObject });
+  let field = { disconnect() {} };
+  let fieldStarted = false;
+  const beginField = () => {
+    if (fieldStarted) return;
+    fieldStarted = true;
+    field = initLightGuide({ canvas: documentBody.querySelector('[data-light-guide]'), reduced: value === 'reduced', windowObject });
+  };
+  // Der Lichtleiter braucht beim Start spürbar Rechenzeit. Nach einem Seitenwechsel wartet er deshalb auf eine ruhige Phase.
+  const whenIdle = (run) => {
+    if (typeof windowObject?.requestIdleCallback === 'function') windowObject.requestIdleCallback(run, { timeout: 1500 });
+    else run();
+  };
+  if (typeof arrival?.then === 'function') arrival.then(() => whenIdle(beginField)); else beginField();
   let motion = initMotionCore({ documentRoot, windowObject, reduced: value === 'reduced' });
 
   button?.addEventListener('click', () => {
@@ -1183,6 +1244,7 @@ export function initSite({ documentRoot, documentBody, storage, mediaQuery, Inte
     portfolio = initPortfolioShowcase(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
     motion.disconnect();
     motion = initMotionCore({ documentRoot, windowObject, reduced: value === 'reduced' });
+    fieldStarted = true;
     field.disconnect();
     field = initLightGuide({ canvas: documentBody.querySelector('[data-light-guide]'), reduced: value === 'reduced', windowObject });
   });
