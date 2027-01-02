@@ -429,3 +429,11 @@ html[data-motion="full"] .detail-product.is-preview-playing .project-illustratio
     font-size: .94rem;
   }
 }
+
+/* Stufe 1 (02.01.2027): helle Karte, Bewerbungsbeispiel auf dunkler Detailseite */
+.detail-product .project-illustration[data-illustration="application"] {
+  padding: clamp(.9rem, 2vw, 1.5rem);
+  border: 1px solid #c5cbe0;
+  border-radius: .7rem;
+  background: var(--chapter-surface);
+}

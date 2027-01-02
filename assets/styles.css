@@ -1330,3 +1330,15 @@ body:has(> .site-header[data-header="compact"]) { padding-block-start: var(--hea
 
 /* Farbkonzept F1: Schaltfläche in Saphir mit weißer Schrift */
 .button, .scene .button { border-color: #2748d0; background: #2748d0; color: #ffffff; }
+
+/* Stufe 1 (02.01.2027): Wiederholen-Schaltfläche der Detailseiten */
+.preview-replay { display: inline-flex; align-items: center; min-block-size: 44px; margin-block-start: .8rem; padding-inline: 1rem; border: 1px solid var(--signal-path); background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: .9rem; font-weight: 750; }
+.preview-replay[hidden] { display: none; }
+.preview-replay:focus-visible { outline: 3px solid var(--signal-question); outline-offset: 2px; }
+
+/* Stufe 1 (02.01.2027): kompakterer Kopfbereich auf schmalen Bildschirmen */
+@media (max-width: 47.99rem) {
+  .site-header:not([data-header="compact"]):not([data-header="hidden"]) { gap: .25rem; padding-block: .5rem; }
+  .site-header:not([data-header="compact"]):not([data-header="hidden"]) .site-nav { gap: 0 .75rem; }
+  .site-header [data-motion-toggle] { align-self: flex-start; font-size: .9rem; }
+}

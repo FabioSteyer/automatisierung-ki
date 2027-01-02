@@ -460,7 +460,7 @@ body[data-home-page] .project-run-intro > * {
   justify-content: space-between;
   align-items: center;
   color: color-mix(in srgb, var(--chapter-ink) 74%, transparent);
-  font-size: .64rem;
+  font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -474,8 +474,9 @@ body[data-home-page] .project-run-intro > * {
 
 .portfolio-micro {
   color: color-mix(in srgb, var(--chapter-ink) 62%, var(--chapter-accent));
-  font-size: .58rem;
+  font-size: .75rem;
   font-weight: 800;
+  line-height: 1.25;
   letter-spacing: .12em;
 }
 
@@ -522,7 +523,7 @@ body[data-home-page] .project-run-intro > * {
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: .66rem;
+  font-size: .75rem;
   font-weight: 850;
 }
 
@@ -647,7 +648,7 @@ body[data-home-page] .project-run-intro > * {
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 800;
 }
 
@@ -690,7 +691,7 @@ body[data-home-page] .project-run-intro > * {
   margin-block-start: .3rem;
   color: color-mix(in srgb, var(--chapter-ink) 58%, transparent);
   font-family: var(--font-sans, sans-serif);
-  font-size: .62rem;
+  font-size: .75rem;
 }
 
 .coordination-processes > span[data-active="true"] small {
@@ -701,7 +702,7 @@ body[data-home-page] .project-run-intro > * {
 .coordination-bridge {
   margin: .85rem 0;
   color: var(--signal-question);
-  font-size: .58rem;
+  font-size: .75rem;
   font-weight: 850;
   letter-spacing: .07em;
   text-align: center;
@@ -716,7 +717,7 @@ body[data-home-page] .project-run-intro > * {
   gap: .55rem;
   align-items: center;
   color: color-mix(in srgb, var(--chapter-ink) 44%, transparent);
-  font-size: .55rem;
+  font-size: .75rem;
   font-weight: 800;
   letter-spacing: .05em;
   opacity: .62;
@@ -788,7 +789,7 @@ body[data-home-page] .project-run-intro > * {
   margin-block-end: .6rem;
   justify-content: space-between;
   color: color-mix(in srgb, var(--chapter-ink) 68%, transparent);
-  font-size: .58rem;
+  font-size: .75rem;
 }
 
 .coordination-entries > span {
@@ -796,7 +797,7 @@ body[data-home-page] .project-run-intro > * {
   padding: .45rem;
   border: 1px solid color-mix(in srgb, var(--chapter-accent) 40%, transparent);
   color: var(--chapter-accent);
-  font-size: .65rem;
+  font-size: .75rem;
   font-weight: 850;
   text-align: center;
 }
@@ -836,7 +837,7 @@ body[data-home-page] .project-run-intro > * {
 .coordination-result p {
   margin: .2rem 0 0;
   color: color-mix(in srgb, var(--chapter-ink) 68%, transparent);
-  font-size: .68rem;
+  font-size: .75rem;
 }
 
 .coordination-replay {
@@ -848,7 +849,7 @@ body[data-home-page] .project-run-intro > * {
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: .7rem;
+  font-size: .75rem;
   font-weight: 850;
 }
 
@@ -910,7 +911,7 @@ body[data-home-page] .project-run-intro > * {
 
 .project-chapter-web[data-selected-design="editorial-evidence-stage"] .project-chapter-copy-web .status {
   border-color: color-mix(in srgb, var(--signal-question) 74%, transparent);
-  color: var(--signal-question);
+  color: #f58ab3;
 }
 
 @media (min-width: 73.75rem) {
