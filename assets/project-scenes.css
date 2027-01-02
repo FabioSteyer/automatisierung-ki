@@ -1,0 +1,431 @@
+/* Artwork restored from the 22 December 2026 v7 preview. Site layout and playback stay in the current website. */
+
+/* Gemeinsame Bausteine der gezeichneten Szenen: Flächen mit Verlauf, feine Kanten, weiche Schatten, Leuchtpunkte. */
+.scene-art { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.scene-art text { fill: var(--chapter-ink); font-weight: 600; }
+.scene-art .art-label { fill: color-mix(in srgb, var(--chapter-ink) 84%, transparent); font-size: 15px; letter-spacing: .03em; text-anchor: middle; }
+.scene-art .art-kicker { fill: color-mix(in srgb, var(--chapter-ink) 68%, transparent); font-size: 12px; letter-spacing: .04em; }
+.scene-art .art-num { fill: color-mix(in srgb, var(--chapter-ink) 56%, transparent); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.scene-art .on-acc { fill: var(--signal-result); }
+.art-dot { fill: color-mix(in srgb, var(--chapter-ink) 28%, transparent); }
+.art-hair { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 14%, transparent); stroke-width: 1; }
+.art-row { fill: color-mix(in srgb, var(--chapter-ink) 5%, transparent); }
+.art-flow { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 40%, transparent); stroke-dasharray: 2 7; stroke-linecap: round; stroke-width: 2; }
+.art-glyph { fill: none; stroke: var(--chapter-ink); stroke-linecap: round; stroke-width: 2.2; }
+.art-check { fill: none; stroke: var(--signal-result); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4; }
+.art-ghost { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 45%, transparent); stroke-width: 1.2; }
+.art-slot { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 34%, transparent); stroke-dasharray: 3 4; stroke-width: 1.2; }
+.s-card1 { stop-color: color-mix(in srgb, var(--chapter-surface) 94%, var(--chapter-accent)); }
+.s-card2 { stop-color: color-mix(in srgb, var(--chapter-surface) 78%, var(--signal-panel)); }
+.s-edge1 { stop-color: color-mix(in srgb, var(--chapter-accent) 80%, transparent); }
+.s-edge2 { stop-color: color-mix(in srgb, var(--chapter-accent) 14%, transparent); }
+.s-acc1 { stop-color: color-mix(in srgb, var(--chapter-accent) 82%, var(--signal-bg)); }
+.s-acc2 { stop-color: color-mix(in srgb, var(--chapter-accent) 54%, var(--signal-bg)); }
+.s-warn1 { stop-color: color-mix(in srgb, var(--signal-question) 86%, var(--signal-bg)); }
+.s-warn2 { stop-color: color-mix(in srgb, var(--signal-question) 58%, var(--signal-bg)); }
+.s-soft1 { stop-color: color-mix(in srgb, var(--chapter-ink) 32%, transparent); }
+.s-soft2 { stop-color: color-mix(in srgb, var(--chapter-ink) 9%, transparent); }
+.s-ink1 { stop-color: color-mix(in srgb, var(--chapter-ink) 70%, transparent); }
+.s-ink2 { stop-color: color-mix(in srgb, var(--chapter-ink) 42%, transparent); }
+.s-glow1 { stop-color: var(--chapter-accent); stop-opacity: .3; }
+.s-glow2 { stop-color: var(--chapter-accent); stop-opacity: 0; }
+.s-dot { fill: color-mix(in srgb, var(--chapter-ink) 13%, transparent); }
+.s-shadow { flood-color: var(--signal-bg); flood-opacity: .26; }
+
+/* Szene 1, Ausschreibungen: Preise wandern aus der Preisdatei ins Verzeichnis, zwei Sonderfälle warten auf die Prüfung, am Ende die Freigabe. */
+.tender-row { --p: clamp(0, calc((var(--scene, 1) - (.04 + var(--k) * .095)) / .35), 1); }
+.tender-k0 { --k: 0; --dy: 113px; }
+.tender-k1 { --k: 1; --dy: 63px; }
+.tender-k2 { --k: 2; --dy: -37px; }
+.tender-k3 { --k: 3; --dy: -87px; }
+.tender-chip { opacity: calc(clamp(0, calc(var(--p) / .25), 1) * (1 - clamp(0, calc((var(--p) - .62) / .38), 1))); transform: translate(calc((1 - var(--p)) * -282px), calc((1 - var(--p)) * var(--dy))); }
+.tender-value { opacity: clamp(0, calc((var(--p) - .62) / .38), 1); }
+.tender-special { --flag: clamp(0, calc((var(--scene, 1) - var(--at)) / .15), 1); --release: clamp(0, calc((var(--scene, 1) - .8) / .17), 1); }
+.tender-s0 { --at: .36; }
+.tender-s1 { --at: .6; }
+.scene-art .tender-flag { fill: var(--signal-question); opacity: calc(var(--flag) * (1 - var(--release))); }
+.tender-checked { opacity: var(--release); }
+.tender-step-review { opacity: clamp(0, calc((var(--scene, 1) - .58) / .17), 1); }
+.tender-step-stamp { opacity: clamp(0, calc((var(--scene, 1) - .8) / .17), 1); }
+
+/* Szene 2, Bewerbungen: ein Radar findet Stellen, eine wird gewählt, Unterlagen entstehen, ein Mensch entscheidet. */
+.apply-scene, .docs-scene, .lanes-scene, .voice-scene { display: grid; gap: .8rem; }
+.apply-ring { fill: none; stroke: color-mix(in srgb, var(--chapter-ink) 18%, transparent); stroke-width: 1; }
+.apply-rim { stroke: color-mix(in srgb, var(--chapter-accent) 55%, transparent); stroke-width: 1.5; }
+.apply-sweep { transform: rotate(calc(var(--scene, 1) * 90deg)); transform-origin: 170px 200px; }
+.apply-wedge { opacity: .22; }
+.apply-hand { fill: none; stroke: var(--chapter-accent); stroke-linecap: round; stroke-width: 2; }
+.apply-dot { opacity: clamp(0, calc((var(--scene, 1) - (.04 + var(--i) * .045)) / .15), 1); }
+.apply-dot:not(.apply-hit) { fill: color-mix(in srgb, var(--chapter-ink) 58%, transparent); }
+.apply-d0 { --i: 0; }
+.apply-d1 { --i: 1; }
+.apply-d2 { --i: 2; }
+.apply-d3 { --i: 3; }
+.apply-d4 { --i: 4; }
+.apply-d5 { --i: 5; }
+.apply-match { opacity: clamp(0, calc((var(--scene, 1) - .36) / .16), 1); }
+.apply-match circle { fill: none; stroke: var(--chapter-accent); stroke-width: 2; }
+.apply-match .apply-echo { opacity: .4; stroke-width: 1; }
+.apply-wire { fill: none; stroke: var(--chapter-accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, calc((var(--scene, 1) - .42) / .24), 1)); stroke-linecap: round; stroke-width: 2; }
+.apply-doc { --in: clamp(0, calc((var(--scene, 1) - var(--at)) / .16), 1); opacity: var(--in); transform: translateY(calc((1 - var(--in)) * 6px)); }
+.apply-doc0 { --at: .55; }
+.apply-doc1 { --at: .62; }
+.apply-choice { opacity: clamp(0, calc((var(--scene, 1) - .81) / .17), 1); }
+
+/* Szene 4, Dokumentenverarbeitung: ein Stapel läuft durch die Weiche des Skripts und landet als geordnetes Raster. */
+.docs-token, .docs-cell { --p: clamp(0, calc((var(--scene, 1) - (.035 + var(--i) * .075)) / .42), 1); }
+.docs-i0 { --i: 0; }
+.docs-i1 { --i: 1; }
+.docs-i2 { --i: 2; }
+.docs-i3 { --i: 3; }
+.docs-i4 { --i: 4; }
+.docs-i5 { --i: 5; }
+.docs-sheet { opacity: calc(1 - .7 * clamp(0, calc((var(--scene, 1) - (.035 + var(--i, 9) * .075)) / .2), 1)); }
+.docs-cell { opacity: clamp(0, calc((var(--p) - .72) / .28), 1); }
+.docs-up { --way: -90px; }
+.docs-down { --way: 90px; }
+.docs-token { --a: clamp(0, calc(var(--p) / .44), 1); --b: clamp(0, calc((var(--p) - .44) / .315), 1); --c: clamp(0, calc((var(--p) - .755) / .245), 1); opacity: calc(clamp(0, calc(var(--p) / .22), 1) * (1 - clamp(0, calc((var(--p) - .72) / .28), 1))); transform: translate(calc(var(--a) * 200px + var(--b) * 110px + var(--c) * 64px), calc((var(--b) - var(--c)) * var(--way))); }
+.docs-scene .reuse-branch { opacity: clamp(0, calc((var(--scene, 1) - .87) / .12), 1); }
+
+/* Szene 5, Wissensbetrieb: zwei Bahnen laufen auf dieselbe Stelle zu, eine hält an, liest neu und schreibt danach. */
+.lanes-scene { --go-a: clamp(0, calc((var(--scene, 1) - .025) / .51), 1); --go-b: clamp(0, calc((var(--scene, 1) - .025) / .4), 1); --on-b: clamp(0, calc((var(--scene, 1) - .59) / .29), 1); }
+.lanes-pulse-a { opacity: calc(1 - clamp(0, calc((var(--scene, 1) - .535) / .14), 1)); transform: translate(calc(var(--go-a) * 286px), calc(var(--go-a) * 48px)); }
+.lanes-pulse-b { opacity: calc(1 - clamp(0, calc((var(--scene, 1) - .88) / .11), 1)); transform: translate(calc((var(--go-b) * .6 + var(--on-b) * .4) * 286px), calc((var(--go-b) * .6 + var(--on-b) * .4) * -94px)); }
+.lanes-stopmark { opacity: clamp(0, calc((var(--scene, 1) - .35) / .14), 1); }
+.lanes-stopring { stroke: var(--signal-question); stroke-width: 2.5; }
+.lanes-stopbar { fill: var(--signal-question); }
+.lanes-write-a { opacity: clamp(0, calc((var(--scene, 1) - .51) / .14), 1); }
+.lanes-write-b { opacity: clamp(0, calc((var(--scene, 1) - .85) / .13), 1); }
+.lanes-reread { opacity: clamp(0, calc((var(--scene, 1) - .46) / .14), 1); }
+.lanes-reread path { fill: none; stroke: var(--chapter-accent); stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, calc((var(--scene, 1) - .46) / .22), 1)); stroke-linecap: round; stroke-width: 2; }
+.lanes-done { opacity: clamp(0, calc((var(--scene, 1) - .87) / .12), 1); }
+.lanes-scene .stop-branch { opacity: clamp(0, calc((var(--scene, 1) - .87) / .12), 1); }
+
+/* Szene 6, Sprachcoach: ein gesprochener Satz wird zu Text, der Fehler wird verbessert und wandert als Lernkarte in den Lernstand. */
+.voice-scene { --right: clamp(0, calc((var(--scene, 1) - .56) / .14), 1); }
+.voice-stand { fill: none; stroke: var(--chapter-ink); stroke-linecap: round; stroke-width: 2.5; }
+.voice-grille { fill: none; stroke: var(--signal-result); stroke-linecap: round; stroke-width: 1.5; opacity: .6; }
+.voice-bar { opacity: clamp(0, calc((var(--scene, 1) - (.04 + var(--j) * .018)) / .14), 1); }
+.voice-bar:nth-child(1) { --j: 0; }
+.voice-bar:nth-child(2) { --j: 1; }
+.voice-bar:nth-child(3) { --j: 2; }
+.voice-bar:nth-child(4) { --j: 3; }
+.voice-bar:nth-child(5) { --j: 4; }
+.voice-bar:nth-child(6) { --j: 5; }
+.voice-bar:nth-child(7) { --j: 6; }
+.voice-bar:nth-child(8) { --j: 7; }
+.voice-bar:nth-child(9) { --j: 8; }
+.voice-bar:nth-child(10) { --j: 9; }
+.voice-bar:nth-child(11) { --j: 10; }
+.voice-bar:nth-child(12) { --j: 11; }
+.voice-bar:nth-child(13) { --j: 12; }
+.voice-bar:nth-child(14) { --j: 13; }
+.voice-text { opacity: clamp(0, calc((var(--scene, 1) - .26) / .15), 1); }
+.voice-old { opacity: calc(1 - var(--right)); }
+.voice-wrong { opacity: clamp(0, calc((var(--scene, 1) - .42) / .12), 1); }
+.voice-right { opacity: var(--right); }
+.voice-deck { opacity: .55; }
+.voice-card { --in: clamp(0, calc((var(--scene, 1) - .63) / .34), 1); opacity: var(--in); transform: translate(calc((1 - var(--in)) * 26px), calc((1 - var(--in)) * -24px)) scale(calc(.92 + var(--in) * .08)); transform-box: fill-box; transform-origin: center; }
+.voice-scene .stop-branch { opacity: clamp(0, calc((var(--scene, 1) - .88) / .11), 1); }
+
+
+/* Die beiden Preisquellen im Ausschreibungsbeispiel. */
+.project-illustration[data-illustration="tender"] .tender-source { color: #85e1d3; }
+.project-illustration[data-illustration="tender"] .tender-cost { color: #ffc98b; }
+.tender-source rect { fill: #17254b; stroke: currentColor; stroke-opacity: .65; }
+.project-illustration[data-illustration="tender"] .tender-route { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 4 4; }
+.tender-route:not(.tender-cost) { color: #85e1d3; }
+.tender-source text, .tender-item, .tender-table-title {
+  font: 600 14px var(--font-sans); fill: #f3f6ff;
+}
+.tender-source .tender-source-value { fill: currentColor; }
+.project-illustration[data-illustration="tender"] .tender-work { fill: #ffc98b; }
+
+.project-illustration[data-illustration="tender"] .tender-k0 { --dy: 54px; }
+.project-illustration[data-illustration="tender"] .tender-k1 { --dy: 4px; }
+.project-illustration[data-illustration="tender"] .tender-k2 { --dy: -96px; }
+.project-illustration[data-illustration="tender"] .tender-k3 { --dy: -146px; }
+
+/* Die Bewerbung lässt sich auch als statisches Beispiel lesen. */
+.project-illustration[data-illustration="application"] {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: clamp(.6rem, 1.2vw, 1.4rem);
+}
+.application-example {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  font: 450 clamp(.94rem, 1.15vw, 1.14rem)/1.32 var(--font-sans);
+}
+.application-example li {
+  border-inline-start: 2px solid #aeb9d6;
+  padding: .5em .7em;
+  color: #172449;
+}
+.application-example li + li { margin-block-start: .35em; }
+.application-example strong, .application-example span { display: block; }
+.application-example strong { font-weight: 680; margin-bottom: .2em; }
+.application-example del { color: #893550; }
+.application-example .application-revision { color: #194879; margin-top: .2em; }
+
+/* Ein Rechnungsbeleg, das zugehörige Angebot und die zu prüfende Differenz. */
+.project-illustration[data-illustration="decision"] {
+  --price-ink: #251835;
+  --price-berry: #9c245e;
+  --price-rule: #d7becf;
+}
+@property --price-playhead {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.project-illustration[data-illustration="decision"] {
+  --price-playhead: var(--example-position, 1);
+  --scan: clamp(0, calc(var(--price-playhead) / .16), 1);
+  --identify: clamp(0, calc((var(--price-playhead) - .025) / .08), 1);
+  --extract: clamp(0, calc((var(--price-playhead) - .14) / .17), 1);
+  --key-align: clamp(0, calc((var(--price-playhead) - .20) / .11), 1);
+  --lower: clamp(0, calc((var(--price-playhead) - .12) / .12), 1);
+  --offer: clamp(0, calc((var(--price-playhead) - .31) / .15), 1);
+  --connect: clamp(0, calc((var(--price-playhead) - .46) / .13), 1);
+  --matched: clamp(0, calc((var(--price-playhead) - .58) / .065), 1);
+  --quote: clamp(0, calc((var(--price-playhead) - .59) / .08), 1);
+  --bill-progress: clamp(0, calc((var(--price-playhead) - .69) / .16), 1);
+  --quote-progress: clamp(0, calc((var(--price-playhead) - .745) / .16), 1);
+  --bill-travel: calc(var(--bill-progress) * var(--bill-progress) * (3 - 2 * var(--bill-progress)));
+  --quote-travel: calc(var(--quote-progress) * var(--quote-progress) * (3 - 2 * var(--quote-progress)));
+  --result: clamp(0, calc((var(--price-playhead) - .90) / .07), 1);
+  display: grid; gap: .55rem; color: var(--price-ink);
+  font: 480 clamp(1rem, 1.16vw, 1.15rem)/1.35 var(--font-sans);
+}
+.price-ledger { padding: clamp(.85rem, 1.5vw, 1.45rem); border: 1px solid var(--price-rule); border-radius: .65rem; background: #fff; }
+.price-grid-frame { position: relative; width: 100%; max-width: 35.5rem; margin-inline: auto; }
+.price-grid { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+.price-grid text { font-family: var(--font-sans); fill: var(--price-ink); }
+.price-sheet-bg { fill: #faf6f9; stroke: var(--price-rule); stroke-width: 1.4; }
+.price-paper-edge, .price-rule { fill: none; stroke: var(--price-rule); }
+.price-doc-name { font-size: 23px; font-weight: 680; }
+.price-grid .price-doc-meta { fill: #604a63; font-size: 15px; }
+.price-field-title, .price-quote-label { font-size: 17px; }
+.price-field-title { opacity: clamp(0, calc((var(--key-align) - .55) / .45), 1); }
+.price-key { font: 650 19px var(--font-sans); }
+.price-key-box { fill: white; stroke: var(--price-berry); stroke-width: 1.6; }
+.price-key-field { transform: translateX(calc(var(--key-align) * 100px)); }
+.price-key-field .price-key-box { opacity: var(--identify); }
+.price-source { transform: translateX(calc((1 - var(--offer)) * 100px)); }
+.price-offer { opacity: var(--offer); transform: translateX(calc((1 - var(--offer)) * 18px)); }
+.price-reader { stroke: var(--price-berry); stroke-width: 2; transform: translateX(calc(196px * var(--scan))); opacity: calc(1 - var(--scan)); }
+.price-join, .price-tick { fill: none; stroke: var(--price-berry); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; }
+.price-join { stroke-dashoffset: calc(1 - var(--connect)); opacity: var(--offer); }
+.price-tick { stroke-dashoffset: calc(1 - var(--matched)); opacity: var(--matched); }
+.price-join-dot { fill: var(--price-berry); transform: translateX(calc(59px * var(--connect))); opacity: calc(var(--offer) * (1 - var(--matched))); }
+.price-quote-label { opacity: var(--quote); }
+/* Dieselben Preisfelder bleiben von der Belegzeile bis zur Rechnung im Bild. */
+.price-bill-operand {
+  transform-origin: 160px 129px;
+  transform: translate(calc((1 - var(--offer)) * 100px - var(--bill-travel) * 70px), calc((var(--lower) - 1) * 49px + var(--bill-travel) * 66px)) scale(calc(.84 + .16 * var(--extract)));
+}
+.price-quote-operand {
+  opacity: var(--quote);
+  transform: translate(calc((1 - var(--offer)) * 18px - var(--quote-travel) * 82px), calc(var(--quote-travel) * 66px));
+}
+.price-grid .docs-cell { opacity: 1; }
+.price-grid .price-context { opacity: 0; }
+.price-carry rect { fill: var(--price-berry); }
+.price-bill-operand .price-carry rect { opacity: var(--extract); }
+.price-grid .price-carry text, .price-grid .price-currency { font-size: 22px; font-weight: 680; fill: white; }
+.price-grid .price-bill-operand :is(.price-carry text, .price-currency) { fill: color-mix(in srgb, white calc(var(--extract) * 100%), var(--price-ink)); }
+.price-grid .price-decimals { opacity: calc(1 - var(--extract)); font-size: 19px; }
+.price-bill-operand .price-currency { transform: translateX(calc((1 - var(--extract)) * 22px)); }
+.price-grid :is(.price-bill-imprint, .price-quote-imprint) { fill: var(--price-ink); font-size: 20px; font-weight: 600; }
+.price-bill-imprint { opacity: clamp(0, calc(var(--bill-travel) / .18), 1); }
+.price-quote-imprint { opacity: clamp(0, calc(var(--quote-travel) / .18), 1); }
+.price-math path { fill: none; stroke: var(--price-rule); stroke-width: 1.7; stroke-dasharray: 1; }
+.price-bill-trail { stroke-dashoffset: calc(1 - var(--bill-travel)); opacity: var(--bill-travel); }
+.price-quote-trail { stroke-dashoffset: calc(1 - var(--quote-travel)); opacity: var(--quote-travel); }
+.price-math text { font-size: 25px; font-weight: 600; }
+.price-minus { opacity: var(--bill-travel); }
+.price-equals, .price-result { opacity: var(--result); }
+.price-grid .price-delta { fill: var(--price-berry); font-size: 28px; font-weight: 720; }
+.price-grid .price-delta-label { font-size: 16px; }
+.price-explanation { display: grid; align-items: start; border-top: 1px solid var(--price-rule); margin-top: .5em; padding-top: .55em; }
+.price-explanation p { grid-area: 1 / 1; margin: 0; font: inherit; color: var(--price-ink); visibility: hidden; opacity: 0; }
+.docs-scene:not([data-example-step]) [data-price-note="compare"],
+[data-example-step="read"] [data-price-note="read"],
+[data-example-step="match"] [data-price-note="match"],
+[data-example-step="compare"] [data-price-note="compare"] { visibility: visible; opacity: 1; }
+
+/* Ein gemeinsamer Notizstand zwischen zwei Chats. */
+@property --workshop-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.workshop-example {
+  --workshop-progress: var(--example-position, 1);
+  --save: clamp(0, calc((var(--workshop-progress) - .055) / .245), 1);
+  --handover: clamp(0, calc((var(--workshop-progress) - .33) / .25), 1);
+  --task: clamp(0, calc((var(--workshop-progress) - .39) / .25), 1);
+  --reply: clamp(0, calc((var(--workshop-progress) - .69) / .10), 1);
+  --record: clamp(0, calc((var(--workshop-progress) - .795) / .16), 1);
+  display: grid; gap: .75rem; color: #eaf3ff;
+}
+.workshop-board {
+  background: linear-gradient(125deg,#142440,#122039 55%,#143747);
+  box-shadow: inset 0 0 0 1px #546c89; border-radius: .7rem;
+}
+.workshop-art { display: block; width: 100%; font-family: var(--font-sans); }
+.workshop-art text { fill: #f3f7ff; text-anchor: middle; font-size: 19px; font-weight: 640; }
+.workshop-art .workshop-name, .workshop-art .workshop-heading { font-size: 24px; font-weight: 690; letter-spacing: -.5px; }
+.workshop-art .workshop-meta { font-size: 16px; font-weight: 480; fill: #c9d9eb; }
+.workshop-claude .workshop-name { fill: #b6d2ff; }
+.workshop-codex .workshop-name { fill: #90e7de; }
+.workshop-art .lanes-page { fill: #203455; stroke: #91a9c5; stroke-width: 1.4; filter: none; }
+.workshop-rule { stroke: #607995; }
+.workshop-art :is(.lanes-write-a,.lanes-write-b) { fill: #192b47; stroke: #68809d; opacity: 1; transform: none; }
+.workshop-art .workshop-time-token rect { fill: #b6d2ff; }
+.workshop-art .workshop-time-token text { fill: #152c50; }
+.workshop-art .workshop-room-token rect { fill: #90e7de; }
+.workshop-art .workshop-room-token text { fill: #123b3e; }
+.workshop-to-chat rect,.workshop-task-to-chat rect { fill: #193b49; stroke: #90c7c5; }
+.workshop-route { stroke: #b6d2ff; stroke-width: 2; fill: none; stroke-dasharray: 1; }
+.workshop-route-in { stroke-dashoffset: calc(1 - var(--save)); opacity: calc(.6 * var(--save)); }
+.workshop-route-read { stroke: #90e7de; stroke-dashoffset: calc(1 - var(--handover)); opacity: calc(.65 * var(--handover)); }
+.workshop-route-back { stroke: #90e7de; stroke-dashoffset: calc(1 - var(--record)); opacity: calc(.65 * var(--record)); }
+.workshop-origin { opacity: clamp(0, calc(var(--save) * 2.5), 1); }
+.workshop-old { opacity: clamp(0, calc((.85 - var(--save)) * 2), 1); }
+.workshop-time-token { transform: translateX(calc(192px * var(--save))); }
+.workshop-open { opacity: clamp(0, calc((.85 - var(--record)) * 2), 1); }
+.workshop-codex { opacity: calc(.50 + .50 * var(--handover)); }
+.workshop-to-chat {
+  opacity: clamp(0, calc(var(--handover) * 3), 1);
+  transform: translateX(calc(192px * var(--handover)));
+}
+.workshop-task-to-chat {
+  opacity: calc(clamp(0, var(--task) * 3, 1) * (1 - var(--reply)));
+  transform: translateX(calc(192px * var(--task)));
+}
+.workshop-reply { opacity: var(--reply); }
+.workshop-room-token { opacity: var(--reply); transform: translateX(calc(-192px * var(--record))); }
+.workshop-reply-origin { opacity: clamp(0, calc(var(--record) * 2.5), 1); }
+
+/* Das Sprachbeispiel führt denselben Übungsschwerpunkt durch drei Situationen. */
+.lesson-example {
+  --fix: clamp(0, (var(--example-position, 1) - .17) / .12, 1);
+  --branch: clamp(0, (var(--example-position, 1) - .32) / .24, 1);
+  --record: clamp(0, (var(--example-position, 1) - .43) / .19, 1);
+  --forward: clamp(0, (var(--example-position, 1) - .65) / .20, 1);
+  --question: clamp(0, (var(--example-position, 1) - .79) / .17, 1);
+}
+.lesson-board { position: relative; }
+.lesson-art { display: block; width: 100%; height: auto; font-family: var(--font-sans); fill: #241e40; }
+.lesson-sequence { opacity: var(--loop-ink, 1); }
+.lesson-label, .lesson-card-label { fill: #5b506b; font-size: 17px; font-weight: 580; }
+.lesson-sentence { font-size: 27px; font-weight: 640; letter-spacing: -.025em; }
+.lesson-highlight { fill: #f7d8c0; }
+.lesson-original { opacity: calc(1 - var(--fix)); }
+.lesson-fixed { opacity: var(--fix); }
+.lesson-path { fill: none; stroke: #876bb0; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; }
+.lesson-branch { stroke-dashoffset: calc(1 - var(--branch)); }
+.lesson-forward { stroke-dashoffset: calc(1 - var(--forward)); }
+.lesson-board .voice-card { opacity: calc(.28 + .72 * var(--record)); transform: none; }
+.lesson-card-word { font-size: 28px; font-weight: 650; }
+.lesson-record { opacity: var(--record); }
+.lesson-goal, .lesson-question { font-size: 22px; font-weight: 620; }
+.lesson-next { opacity: var(--question); }
+@property --illustration-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.project-illustration {
+  --font-sans: system-ui, sans-serif;
+  --scene: var(--illustration-progress);
+  --example-position: var(--illustration-progress);
+  min-inline-size: 0;
+  inline-size: 100%;
+  margin-inline: auto;
+  max-inline-size: 43rem;
+}
+
+.project-illustration svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: hidden;
+}
+
+html[data-motion="full"] [data-scroll-story] .project-illustration {
+  --illustration-progress: var(--preview-progress, 1);
+}
+
+.detail-product .project-illustration {
+  --chapter-ink: #172449;
+  --chapter-surface: #f4f6fb;
+  --chapter-accent: #465fbd;
+}
+
+.detail-product .tender-scene {
+  --chapter-ink: #f4f6fb;
+  --chapter-surface: #142440;
+  --chapter-accent: #8ecfc4;
+  background: #142440;
+  border-radius: .7rem;
+}
+
+.project-illustration[data-illustration="application"] {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+}
+
+.project-illustration .apply-sweep {
+  transform: rotate(calc(var(--scene) * 484deg));
+}
+
+.project-illustration .lesson-board {
+  background: #f8f5fb;
+  border: 1px solid #c9bdd6;
+  border-radius: .7rem;
+}
+
+.project-illustration .lesson-card-label { fill: #e2d9fb; }
+.project-illustration .lesson-card-word { fill: #fff4ea; }
+
+.project-illustration .price-explanation p {
+  margin: .55rem 0 0;
+  color: #251835;
+}
+
+.detail-product[data-detail-product="tender"] { --illustration-duration: 5.6s; }
+.detail-product[data-detail-product="application"] { --illustration-duration: 6.2s; }
+.detail-product[data-detail-product="decision"] { --illustration-duration: 5.8s; }
+.detail-product[data-detail-product="knowledge"] { --illustration-duration: 6.2s; }
+.detail-product[data-detail-product="language"] { --illustration-duration: 5.8s; }
+
+html[data-motion="full"] .detail-product.is-preview-playing .project-illustration {
+  animation: play-project-illustration var(--illustration-duration, 5.8s) linear both;
+}
+
+@keyframes play-project-illustration {
+  from { --illustration-progress: 0; }
+  to { --illustration-progress: 1; }
+}
+
+@media (max-width: 680px) {
+  .project-illustration[data-illustration="application"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-illustration .scene-art:has(.apply-sweep) {
+    max-inline-size: 13rem;
+    margin-inline: auto;
+  }
+
+  .project-illustration .application-example {
+    display: block;
+    font-size: .94rem;
+  }
+}
