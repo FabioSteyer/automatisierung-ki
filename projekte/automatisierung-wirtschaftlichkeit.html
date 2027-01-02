@@ -2,10 +2,13 @@
 <html lang="de">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <script src="../assets/motion/project-trips.mjs"></script>
   <title>Tausende alte Rechnungen für eine Preisprüfung nutzbar machen – Fabio Steyer</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"></head>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css">  <link rel="stylesheet" href="../assets/project-scenes.css">
+  <link rel="stylesheet" href="../assets/motion/project-trips.css">
+</head>
 <body>
-  <canvas class="signal-field" data-signal-field aria-hidden="true"></canvas>
+  <canvas class="light-guide" data-light-guide aria-hidden="true"></canvas>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Arbeitsproben</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
@@ -14,8 +17,76 @@
     <p class="lead">Stimmen die Preise auf alten Rechnungen mit den damaligen Angeboten überein? Um diese Frage zu prüfen, mussten mehrere tausend Dokumente aus der Vergangenheit aufgearbeitet werden. Dafür habe ich eigene Python-Skripte zum Auslesen und Strukturieren der Unterlagen entwickelt.</p>
     <div class="flow-visual detail-product detail-product-decision" data-detail-product="decision" data-project-visual="decision" data-preview-sequence="decision-detail" data-preview-duration="5800" aria-label="Synthetische Darstellung: alte Rechnungen und Angebote werden ausgelesen, gescannte Seiten per Texterkennung erfasst und Preisangaben für einen Vergleich aufbereitet.">
       <p class="process-caption">Synthetische Dokumente, keine realen Rechnungen oder Preise</p>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Dokumente</li><li data-sequence-step><b>02</b>Auslesen</li><li data-sequence-step><b>03</b>Texterkennung</li><li data-sequence-step><b>04</b>Preisprüfung</li></ol>
-      <p class="reuse-branch"><strong>Ziel:</strong> Preisangaben aus vielen Dokumenten vergleichbar machen</p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+      <div class="docs-scene project-illustration" data-illustration="decision">
+              <div class="price-ledger">
+                <div class="price-grid-frame">
+
+                  <svg class="price-grid" viewBox="0 0 470 226" role="img" aria-label="Die gescannte Rechnungszeile enthält K-317 und 250 Euro. Dieselbe Artikelnummer kennzeichnet im Bauvorhaben eindeutig das Angebot über 200 Euro. Beide Stückpreise wandern in die Rechnung: 250 Euro minus 200 Euro ergibt 50 Euro Abweichung pro Stück.">
+                    <g class="price-source">
+                      <path class="price-sheet-bg" d="M10 4h180l29 23v121q0 7-7 7H10q-7 0-7-7V11q0-7 7-7Z"/>
+                      <path class="price-paper-edge" d="M190 4v23h29"/>
+                      <text class="price-doc-name" x="17" y="30">Rechnung</text>
+                      <text class="price-doc-meta" x="18" y="49">Pos. 02, Rohrkupplung</text>
+                      <path class="price-rule" d="M17 56h188"/>
+                      <text class="price-field-title" x="17" y="87">Artikel-Nr.</text>
+                      <text class="price-field-title" x="17" y="135">Stückpreis</text>
+                      <g class="price-key-field">
+                        <rect class="price-key-box" x="15" y="65" width="90" height="32" rx="5"/>
+                        <text class="price-key" x="60" y="87" text-anchor="middle">K-317</text>
+                      </g>
+                      <text class="price-bill-imprint" x="159" y="136" text-anchor="middle">250 €</text>
+                      <path class="price-reader" d="M10 62v40"/>
+                    </g>
+                    <g class="price-offer">
+                      <rect class="price-sheet-bg" x="250" y="4" width="217" height="151" rx="7"/>
+                      <text class="price-doc-name" x="265" y="30">Angebot</text>
+                      <text class="price-doc-meta" x="265" y="49">Gleiches Bauvorhaben</text>
+                      <path class="price-rule" d="M265 56h187"/>
+                      <g class="price-match-key">
+                        <rect class="price-key-box" x="265" y="65" width="90" height="32" rx="5"/>
+                        <text class="price-key" x="310" y="87" text-anchor="middle">K-317</text>
+                        <path class="price-tick" pathLength="1" d="m368 81 5 5 11-13"/>
+                      </g>
+                      <text class="price-quote-label" x="365" y="135">je Stück</text>
+                      <text class="price-quote-imprint" x="311" y="136" text-anchor="middle">200 €</text>
+                    </g>
+                    <path class="price-join" pathLength="1" d="M205 81h59"/>
+                    <circle class="price-join-dot" cx="205" cy="81" r="3.5"/>
+                    <g class="price-math" aria-hidden="true">
+                      <path class="price-bill-trail" pathLength="1" d="M159 146l-70 51"/>
+                      <path class="price-quote-trail" pathLength="1" d="M311 146l-82 51"/>
+                      <text class="price-minus" x="158" y="206" text-anchor="middle">−</text>
+                      <text class="price-equals" x="306" y="206" text-anchor="middle">=</text>
+                    </g>
+                    <g class="price-quote-operand">
+                      <g class="docs-cell price-context" aria-hidden="true"><rect x="210" y="113" width="32" height="32"/><text x="225" y="136">100</text></g>
+                      <g class="docs-cell price-carry"><rect x="265" y="113" width="91" height="32" rx="5"/><text x="298" y="136" text-anchor="middle">200</text></g>
+                      <g class="docs-cell price-context" aria-hidden="true"><rect x="244" y="113" width="32" height="32"/><text x="258" y="136">50</text></g>
+                      
+                      <text class="price-currency" x="329" y="136">€</text>
+                    </g>
+                    <g class="price-bill-operand">
+                      <g class="docs-cell price-context" aria-hidden="true"><rect x="59" y="113" width="32" height="32"/><text x="74" y="136">100</text></g>
+                      <g class="docs-cell price-carry"><rect x="114" y="113" width="91" height="32" rx="5"/><text x="147" y="136" text-anchor="middle">250</text></g>
+                      <g class="docs-cell price-context" aria-hidden="true"><rect x="93" y="113" width="32" height="32"/><text x="107" y="136">50</text></g>
+                      <text class="price-decimals" x="169.5" y="136">,00</text>
+                      <text class="price-currency" x="178" y="136">€</text>
+                    </g>
+                    <g class="price-result">
+                      <text class="price-delta-label" x="394" y="182" text-anchor="middle">Differenz je Stück</text>
+                      <text class="price-delta" x="394" y="207" text-anchor="middle">50 €</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="price-explanation">
+                  <p data-price-note="read">Die Texterkennung liest die Belegzeile. Das Skript übernimmt Artikelnummer und Stückpreis.</p>
+                  <p data-price-note="match">Die Nummer K-317 führt bei diesem Bauvorhaben eindeutig zur passenden Angebotsposition.</p>
+                  <p data-price-note="compare">Für K-317 sind 200 € vereinbart. Die Abweichung von 50 € pro Stück wird zur Prüfung markiert.</p>
+                </div>
+              </div>
+              
+            </div>
+      <button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
     </div>
     <section><h2>Der Engpass</h2><p>Rechnungen und Angebote aus der Vergangenheit lagen in großer Zahl und in unterschiedlichen Formaten vor. Ein Teil war nur als Scan vorhanden. Die berechneten Preise sollten mit den damaligen Angeboten vergleichbar werden; eine einzelne Sichtung jeder Seite wäre sehr aufwendig gewesen.</p></section>
     <section><h2>Die Lösung</h2><p>Eigene Python-Skripte lesen Dokumente aus, erfassen Text aus gescannten Seiten und bereiten die Preisangaben strukturiert für einen systematischen Vergleich auf. KI-Werkzeuge allein konnten diese Menge wegen ihrer Nutzungslimits nicht bewältigen.</p></section>

@@ -2,10 +2,13 @@
 <html lang="de">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <script src="../assets/motion/project-trips.mjs"></script>
   <title>KI-Sprachcoach für PC und Smartphone – Fabio Steyer</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"></head>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css">  <link rel="stylesheet" href="../assets/project-scenes.css">
+  <link rel="stylesheet" href="../assets/motion/project-trips.css">
+</head>
 <body>
-  <canvas class="signal-field" data-signal-field aria-hidden="true"></canvas>
+  <canvas class="light-guide" data-light-guide aria-hidden="true"></canvas>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Arbeitsproben</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
@@ -14,8 +17,43 @@
     <p class="lead">Übe per Sprache oder Text, passend zu deinem Ziel. Neue Wörter und häufige Fehler werden festgehalten, damit du beim nächsten Mal daran anknüpfen kannst. Der Lernstand wird lokal verwaltet und zwischen deinen Geräten synchronisiert; persönliche Lernkarten werden nicht öffentlich geteilt.</p>
     <div class="flow-visual detail-product detail-product-language" data-detail-product="language" data-project-visual="language" data-preview-sequence="language-detail" data-preview-duration="5800" aria-label="Synthetische Sprachübung führt über Prüfung und lokal verwalteten Lernstand zu persönlichen Lernkarten.">
       <p class="process-caption">Fiktive Übung, persönlich verwalteter Lernstand</p>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Lernziel</li><li data-sequence-step><b>02</b>Sprache / Text</li><li data-sequence-step><b>03</b>Prüfung</li><li data-sequence-step><b>04</b>Lernstand</li><li data-sequence-step><b>05</b>Lernkarten</li></ol>
-      <p class="stop-branch">Ungültiges Ergebnis → <strong>Lernstand und Karten bleiben unverändert</strong></p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+      <div class="lesson-example project-illustration" data-illustration="language">
+              <div class="voice-scene lesson-board">
+
+                <svg class="lesson-art" viewBox="0 0 500 286" role="img" aria-label="Im Satz Yesterday I go home wird go zu went korrigiert. Dazu entsteht die Karte go → went. Der Lernstand hält Vergangenheit üben fest. Im nächsten Gespräch lässt sich die Form erneut verwenden.">
+                  <g class="lesson-sequence">
+                    <text class="lesson-label" x="18" y="24">Im Gespräch</text>
+                    <g lang="en" class="lesson-sentence">
+                      <text x="18" y="59">Yesterday I</text>
+                      <rect class="lesson-highlight" x="163" y="31" width="70" height="36" rx="8"/>
+                      <text class="lesson-original" x="198" y="59" text-anchor="middle">go</text>
+                      <text class="lesson-fixed" x="198" y="59" text-anchor="middle">went</text>
+                      <text x="240" y="59">home.</text>
+                    </g>
+                    <path class="lesson-path lesson-branch" pathLength="1" d="M198 72V85Q198 91 192 91H118Q110 91 110 99V108 M198 91H358Q366 91 366 99V111"/>
+                  </g>
+                  <g class="voice-card">
+                    <rect x="18" y="108" width="188" height="78" rx="12" fill="#453570"/>
+                    <text x="32" y="133" class="lesson-card-label">Lernkarte</text>
+                    <text x="32" y="169" class="lesson-card-word" lang="en">go → went</text>
+                  </g>
+                  <g class="lesson-sequence">
+                    <g class="lesson-record">
+                      <path d="M253 119V178" stroke="#aa8bd5" stroke-width="3" stroke-linecap="round"/>
+                      <text class="lesson-label" x="268" y="136">Lernstand</text>
+                      <text class="lesson-goal" x="268" y="166">Vergangenheit üben</text>
+                    </g>
+                    <path class="lesson-path lesson-forward" pathLength="1" d="M366 182V199Q366 207 358 207H30Q22 207 22 215V222"/>
+                    <g class="lesson-next">
+                      <text class="lesson-label" x="18" y="244">Nächstes Gespräch</text>
+                      <text class="lesson-question" lang="en" x="18" y="274">Where did you go after work yesterday?</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              
+            </div>
+      <button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
     </div>
     <section><h2>Der Engpass</h2><p>Sprachübungen sollen zum eigenen Ziel passen. Neue Wörter und häufige Fehler sollen bei der nächsten Sitzung wieder aufgegriffen werden, statt verloren zu gehen.</p></section>
     <section><h2>Die Lösung</h2><p>Der KI-Sprachcoach lässt Übungen per Sprache oder Text zu – am PC ebenso wie auf einem Android-Smartphone. Ziele und bestätigte Ergebnisse fließen in einen lokal verwalteten Lernstand ein. Für die Übungen werden vorhandene KI-Dienste genutzt; Lernkarten werden im persönlichen Profil verwaltet.</p></section>

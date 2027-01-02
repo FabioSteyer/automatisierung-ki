@@ -1,5 +1,5 @@
 import { initMotionCore } from './motion/core.mjs';
-import { initSignalField } from './motion/signal-field.mjs';
+import { initLightGuide } from './motion/light-guide.mjs';
 
 export function resolveMotionPreference(stored, systemReduced) {
   if (stored === 'reduced' || stored === 'full') return stored;
@@ -586,7 +586,7 @@ export function initScrollStory({ root, reduced, windowObject }) {
     let sequenceNeedsFrame = false;
     const sequenceReads = sequences.map((sequence) => {
       const scanHero = sequence.querySelector('[data-portfolio-hero]');
-      const motionElement = scanHero ?? sequence.querySelector('.chapter-sequence') ?? sequence;
+      const motionElement = scanHero ?? sequence.querySelector('.project-illustration') ?? sequence;
       const motionRect = motionElement.getBoundingClientRect();
       const scanWall = scanHero?.querySelector('.portfolio-document-wall');
       const scanTravel = scanWall ? Math.max(motionRect.bottom - scanWall.getBoundingClientRect().top - 3, 0) : null;
@@ -1159,7 +1159,7 @@ export function initSite({ documentRoot, documentBody, storage, mediaQuery, Inte
   let cases = initKnowledgeCase(documentBody, { reduced: value === 'reduced' });
   let portfolioHero = initPortfolioHero(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
   let portfolio = initPortfolioShowcase(documentBody, { reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
-  let field = initSignalField({ canvas: documentBody.querySelector('[data-signal-field]'), reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
+  let field = initLightGuide({ canvas: documentBody.querySelector('[data-light-guide]'), reduced: value === 'reduced', windowObject });
   let motion = initMotionCore({ documentRoot, windowObject, reduced: value === 'reduced' });
 
   button?.addEventListener('click', () => {
@@ -1184,7 +1184,7 @@ export function initSite({ documentRoot, documentBody, storage, mediaQuery, Inte
     motion.disconnect();
     motion = initMotionCore({ documentRoot, windowObject, reduced: value === 'reduced' });
     field.disconnect();
-    field = initSignalField({ canvas: documentBody.querySelector('[data-signal-field]'), reduced: value === 'reduced', windowObject, IntersectionObserverCtor });
+    field = initLightGuide({ canvas: documentBody.querySelector('[data-light-guide]'), reduced: value === 'reduced', windowObject });
   });
   return { disconnect: () => { reveal.disconnect(); flows.disconnect(); previews.disconnect(); story.disconnect(); cases.disconnect(); portfolioHero.disconnect(); portfolio.disconnect(); field.disconnect(); motion.disconnect(); toTop.disconnect(); header.disconnect(); } };
 }

@@ -1,0 +1,233 @@
+/* Lichtleiter, helle Fassung: eine feste Bühne hinter der Startseite. Farben nur aus den Variablen von F1. */
+.light-guide { position: fixed; inset: 0; inline-size: 100%; block-size: 100vh; block-size: 100lvh; z-index: -1; pointer-events: none; display: block; }
+.light-guide[data-guide-state="fallback"] { display: none; }
+
+/* Helle Abschnitte werden durchlässig, damit die Bühne die Seite trägt. Dunkle Flächen behalten ihren Lesekontrast. */
+body[data-home-page] main :is(.hero, #angebot, .scene-principle, .project-run-intro, #rolle) { background: transparent; }
+body[data-home-page] .scene::before { content: none; }
+body:has(> .light-guide) { isolation: isolate; }
+body[data-home-page] .project-chapter:not(.project-chapter-web) {
+  background: color-mix(in srgb, var(--chapter-surface) 74%, transparent);
+}
+body[data-home-page] .project-chapter:is(.project-chapter-application,.project-chapter-language,.project-chapter-decision) {
+  background: color-mix(in srgb, var(--chapter-surface) 30%, transparent);
+}
+body[data-home-page] main #kontakt { background: color-mix(in srgb, var(--signal-panel) 85%, transparent); }
+html[data-project-trip] :is(h1,h3) { view-transition-name: none; }
+html[data-project-trip] .project-illustration {
+  --illustration-progress: 1 !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-tender-trip] .tender-scene { view-transition-name:tender-document; }
+  html[data-tender-trip]::view-transition-group(tender-document) { animation-duration:480ms; animation-timing-function:cubic-bezier(.22,.75,.22,1); }
+  html[data-tender-trip]::view-transition-old(root), html[data-tender-trip]::view-transition-new(root) { animation-duration:340ms; }
+  html[data-tender-trip]::view-transition-old(tender-document),html[data-tender-trip]::view-transition-new(tender-document) { height:100%; object-fit:contain; }
+}
+/* Der Radartreffer gibt den Fluchtpunkt für das gesamte Fenster vor. */
+@keyframes radar-dive {
+  0% { transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(.48, 0, .82, .56); }
+  34% { transform: translate(var(--pan-x), var(--pan-y)) scale(3.6); opacity: 1; }
+  54%, 100% { transform: translate(var(--pan-x), var(--pan-y)) scale(23); opacity: 0; }
+}
+@keyframes radar-arrive {
+  0%, 53% { clip-path: circle(0 at center); transform: scale(.6); }
+  74% { transform: scale(1); }
+  100% { clip-path: circle(76% at center); transform: scale(1); }
+}
+@keyframes radar-pulse {
+  0%, 36% { background-size: 48vmax 48vmax; }
+  82%, 100% { background-size: 245vmax 245vmax; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-radar-trip] {
+    --radar-x: 28vw;
+    --radar-y: 55vh;
+    --pan-x: calc(50vw - var(--radar-x));
+    --pan-y: calc(50vh - var(--radar-y));
+    --flight: 1200ms;
+  }
+  html[data-radar-trip] body * { view-transition-name: none !important; }
+  html[data-radar-trip="in"] body[data-home-page]::after {
+    content: "";
+    position: fixed;
+    left: var(--radar-x);
+    top: var(--radar-y);
+    width: 2px;
+    height: 2px;
+    pointer-events: none;
+    view-transition-name: job-radar;
+  }
+  html[data-radar-trip]::view-transition {
+    background: radial-gradient(circle, #addfff 0%, #4269d7 12%, #192b71 38%, #0c1638 76%);
+    overflow: hidden;
+  }
+  html[data-radar-trip]::view-transition-group(job-radar) { animation-duration: var(--flight); }
+  html[data-radar-trip]::view-transition-image-pair(root) {
+    background:
+      radial-gradient(circle, transparent 5%, #b4eaff 5.3%, transparent 5.6%, transparent 13%, #80b4ff 13.2%, transparent 13.5%, transparent 28%, #7199ff99 28.2%, transparent 28.5%, transparent 51%, #6b94fa88 51.2%, transparent 51.5%),
+      repeating-conic-gradient(from 10deg, #8fafff22 0deg, transparent .3deg 15deg);
+    background-position: center;
+    animation: radar-pulse var(--flight) cubic-bezier(.44, .05, .7, 1) both;
+    background-repeat: no-repeat;
+  }
+  html[data-radar-trip]::view-transition-old(root),
+  html[data-radar-trip]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    transform-origin: var(--radar-x) var(--radar-y);
+    animation: radar-dive var(--flight) cubic-bezier(.52, .1, .8, .7) both;
+  }
+  html[data-radar-trip="in"]::view-transition-new(root),
+  html[data-radar-trip="out"]::view-transition-old(root) {
+    z-index: 1;
+    transform-origin: center;
+    animation: radar-arrive var(--flight) cubic-bezier(.36, .04, .18, 1) both;
+  }
+  html[data-radar-trip="out"]::view-transition-image-pair(root),
+  html[data-radar-trip="out"]::view-transition-old(root),
+  html[data-radar-trip="out"]::view-transition-new(root) { animation-direction: reverse; }
+}
+.price-token {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #bc477c, #923669);
+  color: #fff;
+  font: 650 clamp(1.35rem, 2vw, 2rem)/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  border-radius: .55em;
+  min-height: 2.65em;
+}
+.price-token { position: absolute; pointer-events: none; z-index: 10; min-height: 0; }
+@keyframes price-leave {
+  0%, 12% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+@keyframes price-enter {
+  0%, 41% { opacity: 0; }
+  86%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-price-trip] body * { view-transition-name: none; }
+  html[data-price-trip]::view-transition { background: var(--signal-result); }
+  html[data-price-trip]::view-transition-old(root) { animation: price-leave 1000ms both; }
+  html[data-price-trip]::view-transition-new(root) { animation: price-enter 1000ms both; }
+  html[data-price-trip]::view-transition-group(*.price) {
+    animation-duration: 820ms;
+    animation-timing-function: cubic-bezier(.42, 0, .17, 1);
+    animation-fill-mode: both;
+    z-index: 2;
+  }
+  html[data-price-trip]::view-transition-group(*.middle) { animation-delay: 80ms; }
+  html[data-price-trip="in"]::view-transition-group(*.last),
+  html[data-price-trip="out"]::view-transition-group(*.first) { animation-delay: 160ms; }
+  html[data-price-trip]::view-transition-old(*.price),
+  html[data-price-trip]::view-transition-new(*.price) { height: 100%; animation-duration: 100ms; animation-delay: 400ms; animation-fill-mode: both; mix-blend-mode: normal; }
+}
+@keyframes memory-open {
+  0%, 18% { clip-path: circle(0 at 76% 51%); }
+  100% { clip-path: circle(100vmax at 76% 51%); }
+}
+@keyframes memory-ink {
+  0%, 34% { opacity: 0; }
+  76%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-memory-trip] { --memory-time: 1050ms; }
+  html[data-memory-trip] body * { view-transition-name: none; }
+  html[data-memory-trip] .lanes-scene { position: relative; }
+  .memory-snapshot { position: absolute; pointer-events: none; border-radius: .35rem; background: linear-gradient(#5674d4, #3953a1); }
+  .memory-window {
+    background: linear-gradient(155deg, #1a2953, #121c3b);
+    border: 1px solid #465b98;
+    border-radius: .7rem;
+    box-shadow: 0 0 34px #5b85ff2b;
+  }
+  .memory-window::before { top: 6%; left: 18%; height: 2.4%; width: 3%; }
+  html[data-memory-trip] :is([data-memory-source],.memory-window) { view-transition-name: memory-page; }
+  html[data-memory-trip] :is(.memory-snapshot.memory-a, [data-memory-source] .memory-a) { view-transition-name: memory-a; }
+  html[data-memory-trip] :is(.memory-snapshot.memory-b, [data-memory-source] .memory-b) { view-transition-name: memory-b; }
+  html[data-memory-trip] :is(.memory-snapshot,[data-memory-source],[data-memory-source] .memory-a,[data-memory-source] .memory-b) { view-transition-class: memory; }
+  html[data-memory-trip]::view-transition-group(*.memory) {
+    z-index: 2;
+    animation-duration: 850ms;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(.45, 0, .16, 1);
+  }
+  html[data-memory-trip]::view-transition-group(memory-page) { z-index: 1; }
+  html[data-memory-trip="in"]::view-transition-group(memory-a) { animation-delay: 85ms; }
+  html[data-memory-trip="in"]::view-transition-group(memory-b) { animation-delay: 165ms; }
+  /* Keep both lines inside the window on the long trip from the lower link. */
+  html[data-memory-trip="out"]::view-transition-group(*.memory) {
+    animation-duration: var(--memory-time);
+    animation-timing-function: cubic-bezier(.5, 0, .24, 1);
+  }
+  html[data-memory-trip]::view-transition-old(root),
+  html[data-memory-trip]::view-transition-new(root),
+  html[data-memory-trip]::view-transition-old(*.memory),
+  html[data-memory-trip]::view-transition-new(*.memory) {
+    height: 100%;
+    mix-blend-mode: normal;
+    animation: none;
+  }
+  html[data-memory-trip="in"]::view-transition-new(root),
+  html[data-memory-trip="out"]::view-transition-old(root) {
+    z-index: 1;
+    animation: memory-open var(--memory-time) cubic-bezier(.46,0,.2,1) both;
+  }
+  html[data-memory-trip="in"]::view-transition-new(*.memory),
+  html[data-memory-trip="out"]::view-transition-old(*.memory) {
+    z-index: 1;
+    animation: memory-ink var(--memory-time) ease both;
+  }
+  html[data-memory-trip="out"]::view-transition-old(root),
+  html[data-memory-trip="out"]::view-transition-old(*.memory) { animation-direction: reverse; }
+}
+.workshop-board .memory-snapshot {
+  display: grid; align-items: center; justify-items: center; box-sizing: border-box;
+  color: #152c50; background: #b6d2ff; font: 650 clamp(.9rem, 1.25vw, 1.23rem) var(--font-sans);
+}
+.workshop-board .memory-b { color: #123b3e; background: #90e7de; }
+.workshop-board .memory-window { align-items: start; padding-top: 5%; color: #f3f7ff; background: #203455; }
+@keyframes coach-turn {
+  0% { transform: perspective(1100px) rotateY(0) rotateZ(0) scale(1); opacity: 1; }
+  24% { transform: perspective(1100px) rotateY(-18deg) rotateZ(-4deg) scale(1.09); }
+  49% { opacity: 1; }
+  50%, 100% { transform: perspective(1100px) rotateY(-90deg) rotateZ(-4deg) scale(1.09); opacity: 0; }
+}
+@keyframes coach-land {
+  0%, 50% { transform: perspective(1100px) rotateY(90deg) rotateZ(4deg) scale(1.09); opacity: 0; }
+  51% { opacity: 1; }
+  78% { transform: perspective(1100px) rotateY(12deg) rotateZ(2deg) scale(1.025); }
+  100% { transform: perspective(1100px) rotateY(0) rotateZ(0) scale(1); opacity: 1; }
+}
+@keyframes coach-fade {
+  0%, 12% { opacity: 1; }
+  48% { opacity: .17; }
+  56%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-coach-trip] { --turn: 1080ms; }
+  html[data-coach-trip] body * { view-transition-name: none; }
+  html[data-coach-trip] .voice-scene { position: relative; }
+  .coach-snapshot { position: absolute; pointer-events: none; }
+  html[data-coach-trip] :is(.coach-snapshot, [data-coach-source]) { view-transition-name: lesson-card; }
+  html[data-coach-trip]::view-transition { background: var(--signal-result); overflow: hidden; }
+  html[data-coach-trip]::view-transition-group(lesson-card) {
+    animation-duration: var(--turn);
+    animation-timing-function: cubic-bezier(.38, 0, .24, 1);
+    z-index: 2;
+  }
+  html[data-coach-trip]::view-transition-old(root),
+  html[data-coach-trip]::view-transition-new(root) { animation: coach-fade var(--turn) ease both; }
+  html[data-coach-trip]::view-transition-new(root) { animation-direction: reverse; }
+  html[data-coach-trip]::view-transition-old(lesson-card),
+  html[data-coach-trip]::view-transition-new(lesson-card) {
+    height: 100%;
+    mix-blend-mode: normal;
+    animation: coach-turn var(--turn) linear both;
+  }
+  html[data-coach-trip="in"]::view-transition-new(lesson-card),
+  html[data-coach-trip="out"]::view-transition-old(lesson-card) { animation-name: coach-land; }
+  html[data-coach-trip="out"]::view-transition-old(lesson-card),
+  html[data-coach-trip="out"]::view-transition-new(lesson-card) { animation-direction: reverse; }
+}

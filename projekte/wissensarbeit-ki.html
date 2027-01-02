@@ -2,10 +2,13 @@
 <html lang="de">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <script src="../assets/motion/project-trips.mjs"></script>
   <title>Damit KI nicht bei jedem Gespräch wieder bei null anfängt – Fabio Steyer</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css"></head>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/vendor/lenis.css"><link rel="stylesheet" href="../assets/motion/motion.css">  <link rel="stylesheet" href="../assets/project-scenes.css">
+  <link rel="stylesheet" href="../assets/motion/project-trips.css">
+</head>
 <body>
-  <canvas class="signal-field" data-signal-field aria-hidden="true"></canvas>
+  <canvas class="light-guide" data-light-guide aria-hidden="true"></canvas>
   <a class="skip-link" href="#inhalt">Direkt zum Inhalt</a>
   <header class="site-header"><a class="site-name" href="../index.html"><img class="site-logo" src="../assets/logo.svg" alt="" width="74" height="46"><strong>Fabio Steyer</strong><span>Automatisierung &amp; KI-Lösungen</span></a><nav class="site-nav" aria-label="Hauptnavigation"><a href="../index.html#projekte">Arbeitsproben</a><a href="../index.html#rolle">Rolle</a></nav><button type="button" data-motion-toggle aria-pressed="false">Bewegung: vollständig</button></header>
   <main id="inhalt" tabindex="-1">
@@ -13,9 +16,61 @@
     <h1 class="transition-title-project-5">Damit KI nicht bei jedem Gespräch wieder bei null anfängt</h1>
     <p class="lead">Wichtige Entscheidungen bleiben oft in einzelnen KI-Chats zurück. Für meine Arbeit habe ich deshalb ein externes Memory-System aufgebaut: eine dauerhafte Wissenssammlung außerhalb der Chats, die geprüfte Informationen für spätere Aufgaben bereithält.</p>
     <div class="flow-visual detail-product detail-product-knowledge" data-detail-product="knowledge" data-project-visual="knowledge" data-preview-sequence="knowledge-detail" data-preview-duration="6200" aria-label="Zwei synthetische Projekte arbeiten getrennt und führen bestätigtes Wissen kontrolliert fort.">
-      <p class="process-caption">Erfundene Projektstruktur, keine realen Pfade oder Kennungen</p><div class="parallel-lanes"><span>Projekt A</span><span>Projekt B</span></div>
-      <ol class="chapter-sequence"><li data-sequence-step><b>01</b>Bereiche</li><li data-sequence-step><b>02</b>Stand prüfen</li><li data-sequence-step><b>03</b>Sicher schreiben</li><li data-sequence-step><b>04</b>Aktuell starten</li></ol>
-      <p class="stop-branch">Kollision oder veralteter Stand → <strong>Menschliche Entscheidung nötig</strong></p><button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
+      <p class="process-caption">Erfundene Projektstruktur, keine realen Pfade oder Kennungen</p>
+      <div class="workshop-example project-illustration" data-illustration="knowledge">
+              <div class="lanes-scene workshop-board">
+
+                <svg class="workshop-art" viewBox="0 0 520 230" role="img" aria-label="Claude erhält die Änderung von 9 auf 10 Uhr und speichert sie in der gemeinsamen Workshop-Notiz. Codex liest im neuen Chat die Uhrzeit und die offene Raumfrage. Nach der Bestätigung ergänzt Codex Raum 3. Die Notiz enthält nun 10 Uhr und Raum 3.">
+                  <g class="workshop-speaker workshop-claude">
+                    <text class="workshop-name" x="68" y="46">Claude</text>
+                    <text class="workshop-meta" x="68" y="70">Wir beginnen um</text>
+                    <text class="workshop-origin" x="68" y="123">10 Uhr</text>
+                  </g>
+                  <g class="workshop-codex">
+                    <text class="workshop-name" x="452" y="46">Codex</text>
+                    <text class="workshop-meta" x="452" y="70">Neuer Chat</text>
+                  </g>
+                  <path class="workshop-route workshop-route-in" pathLength="1" d="M106 116H165"/>
+                  <path class="workshop-route workshop-route-read" pathLength="1" d="M348 116H395"/>
+                  <path class="workshop-route workshop-route-back" pathLength="1" d="M407 172H355"/>
+                  <path class="workshop-arrow workshop-arrow-in" d="m158 111 7 5-7 5"/>
+                  <path class="workshop-arrow workshop-arrow-read" d="m388 111 7 5-7 5"/>
+                  <path class="workshop-arrow workshop-arrow-back" d="m362 167-7 5 7 5"/>
+                  <rect class="lanes-page" x="172" y="22" width="176" height="184" rx="10"/>
+                  <path class="workshop-rule" d="M188 83H332"/>
+                  <text class="workshop-meta" x="260" y="47">Projektnotiz</text>
+                  <text class="workshop-heading" x="260" y="73">Workshop</text>
+                  <rect class="lanes-write-a" x="191" y="95" width="138" height="40" rx="6"/>
+                  <rect class="lanes-write-b" x="191" y="153" width="138" height="40" rx="6"/>
+                  <g class="workshop-values">
+                    <text class="workshop-old" x="260" y="123">9 Uhr</text>
+                    <text class="workshop-open" x="260" y="180">Raum offen</text>
+                    <g class="workshop-time-token">
+                      <rect x="17" y="96" width="102" height="39" rx="6"/>
+                      <text x="68" y="123">10 Uhr</text>
+                    </g>
+                    <g class="workshop-to-chat">
+                      <rect x="213" y="98" width="94" height="35" rx="5"/>
+                      <text x="260" y="123">10 Uhr</text>
+                    </g>
+                    <g class="workshop-task-to-chat">
+                      <rect x="201" y="155" width="118" height="35" rx="5"/>
+                      <text x="260" y="180">Raum offen</text>
+                    </g>
+                    <g class="workshop-reply">
+                      <text class="workshop-meta" x="452" y="151">Raum bestätigt</text>
+                      <text class="workshop-reply-origin" x="452" y="180">Raum 3</text>
+                    </g>
+                    <g class="workshop-room-token">
+                      <rect x="398" y="153" width="108" height="40" rx="6"/>
+                      <text x="452" y="180">Raum 3</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              
+            </div>
+      <button class="preview-replay" type="button" data-preview-replay hidden>Ablauf wiederholen</button>
     </div>
     <section><h2>Der Engpass</h2><p>Wer KI für mehrere Aufgaben nutzt, muss wichtige Informationen oft erneut erklären. Was nur in einem Chat steht, fehlt bei der nächsten Aufgabe. Arbeiten mehrere Assistenten gleichzeitig, können sie einander außerdem Änderungen überschreiben.</p></section>
     <section><h2>Die Lösung</h2><p>Das externe Memory-System hält bestätigte Ergebnisse dauerhaft fest und stellt sie bei späteren Aufgaben wieder bereit. Für gleichzeitige Arbeit gibt es Regeln, die widersprüchliche Änderungen erkennen und anhalten.</p></section>
