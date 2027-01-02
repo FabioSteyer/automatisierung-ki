@@ -252,11 +252,12 @@
 .price-grid .price-delta { fill: var(--price-berry); font-size: 28px; font-weight: 720; }
 .price-grid .price-delta-label { font-size: 16px; }
 .price-explanation { display: grid; align-items: start; border-top: 1px solid var(--price-rule); margin-top: .5em; padding-top: .55em; }
-.price-explanation p { grid-area: 1 / 1; margin: 0; font: inherit; color: var(--price-ink); visibility: hidden; opacity: 0; }
-.docs-scene:not([data-example-step]) [data-price-note="compare"],
-[data-example-step="read"] [data-price-note="read"],
-[data-example-step="match"] [data-price-note="match"],
-[data-example-step="compare"] [data-price-note="compare"] { visibility: visible; opacity: 1; }
+/* Der Erklärsatz folgt dem Ablauf: Auslesen, Zuordnen, Vergleichen. Ohne Ablauf steht der Schlusssatz. */
+.price-explanation { --note-match: clamp(0, calc((var(--price-playhead) - .38) / .04), 1); --note-compare: clamp(0, calc((var(--price-playhead) - .68) / .04), 1); }
+.price-explanation p { grid-area: 1 / 1; margin: 0; font: inherit; color: var(--price-ink); }
+[data-price-note="read"] { opacity: calc(1 - var(--note-match)); }
+[data-price-note="match"] { opacity: calc(var(--note-match) - var(--note-compare)); }
+[data-price-note="compare"] { opacity: var(--note-compare); }
 
 /* Ein gemeinsamer Notizstand zwischen zwei Chats. */
 @property --workshop-progress {
