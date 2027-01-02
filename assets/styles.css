@@ -1342,3 +1342,21 @@ body:has(> .site-header[data-header="compact"]) { padding-block-start: var(--hea
   .site-header:not([data-header="compact"]):not([data-header="hidden"]) .site-nav { gap: 0 .75rem; }
   .site-header [data-motion-toggle] { align-self: flex-start; font-size: .9rem; }
 }
+/* Detailseiten: Überschrift links, Text rechts. Ab 64rem wird die volle Breite genutzt. */
+.case-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2) var(--space-4);margin-block:clamp(3rem,7vw,6rem) 0;padding-block-start:var(--space-3);border-block-start:1px solid var(--border)}
+.case-nav a{display:inline-flex;align-items:center;min-block-size:44px}
+.next-case{font-weight:800}
+.case-study>.case-exit{max-width:none;margin-block:clamp(2rem,5vw,3.5rem) clamp(3rem,7vw,6rem);padding:clamp(1.25rem,4vw,2.5rem);background:var(--signal-panel);color:var(--signal-result);font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.4}
+.case-study>.case-exit a{color:var(--signal-result);font-weight:800}
+@media(min-width:48rem){
+.case-study .process-flow{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.case-study .process-flow li{align-content:start}
+}
+@media(min-width:64rem){
+.case-study>section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(2rem,5vw,5rem);align-items:start}
+.case-study>section>h2{margin:0;max-width:none;font-size:clamp(1.9rem,2.7vw,2.5rem);line-height:1.12}
+.case-study>section>:not(h2){grid-column:2}
+.case-study>section>p{margin:0;max-width:40rem;font-size:1.125rem;line-height:1.6}
+.case-study>section>p+p{margin-block-start:1rem}
+.case-study>section>.process-flow{grid-column:1/-1;margin-block:var(--space-4) 0}
+}

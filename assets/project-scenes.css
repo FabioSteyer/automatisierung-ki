@@ -185,19 +185,19 @@
 .project-illustration[data-illustration="decision"] {
   --price-playhead: var(--example-position, 1);
   --scan: clamp(0, calc(var(--price-playhead) / .16), 1);
-  --identify: clamp(0, calc((var(--price-playhead) - .025) / .08), 1);
+  --identify: clamp(0, calc((var(--price-playhead) - .025) / .11), 1);
   --extract: clamp(0, calc((var(--price-playhead) - .14) / .17), 1);
   --key-align: clamp(0, calc((var(--price-playhead) - .20) / .11), 1);
   --lower: clamp(0, calc((var(--price-playhead) - .12) / .12), 1);
   --offer: clamp(0, calc((var(--price-playhead) - .31) / .15), 1);
   --connect: clamp(0, calc((var(--price-playhead) - .46) / .13), 1);
-  --matched: clamp(0, calc((var(--price-playhead) - .58) / .065), 1);
-  --quote: clamp(0, calc((var(--price-playhead) - .59) / .08), 1);
+  --matched: clamp(0, calc((var(--price-playhead) - .58) / .10), 1);
+  --quote: clamp(0, calc((var(--price-playhead) - .59) / .10), 1);
   --bill-progress: clamp(0, calc((var(--price-playhead) - .69) / .16), 1);
   --quote-progress: clamp(0, calc((var(--price-playhead) - .745) / .16), 1);
   --bill-travel: calc(var(--bill-progress) * var(--bill-progress) * (3 - 2 * var(--bill-progress)));
   --quote-travel: calc(var(--quote-progress) * var(--quote-progress) * (3 - 2 * var(--quote-progress)));
-  --result: clamp(0, calc((var(--price-playhead) - .90) / .07), 1);
+  --result: clamp(0, calc((var(--price-playhead) - .895) / .10), 1);
   display: grid; gap: .55rem; color: var(--price-ink);
   font: 480 clamp(1rem, 1.16vw, 1.15rem)/1.35 var(--font-sans);
 }
@@ -269,7 +269,7 @@
   --save: clamp(0, calc((var(--workshop-progress) - .055) / .245), 1);
   --handover: clamp(0, calc((var(--workshop-progress) - .33) / .25), 1);
   --task: clamp(0, calc((var(--workshop-progress) - .39) / .25), 1);
-  --reply: clamp(0, calc((var(--workshop-progress) - .69) / .10), 1);
+  --reply: clamp(0, calc((var(--workshop-progress) - .67) / .125), 1);
   --record: clamp(0, calc((var(--workshop-progress) - .795) / .16), 1);
   display: grid; gap: .75rem; color: #eaf3ff;
 }

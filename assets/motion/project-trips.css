@@ -29,24 +29,25 @@ html[data-project-trip] .project-illustration {
   html[data-tender-trip]::view-transition-old(tender-document),html[data-tender-trip]::view-transition-new(tender-document) { height:100%; object-fit:contain; }
 }
 /* Der Radartreffer gibt den Fluchtpunkt für das gesamte Fenster vor. */
-/* Ein durchgehender Zug: Die Vergrößerung wächst gleichmäßig beschleunigt, der Treffer wandert dabei weich in die Mitte. */
+/* Ein durchgehender Zug geradewegs in den Treffer: Der Punkt bleibt an seiner Stelle, nur die Vergrößerung wächst gleichmäßig beschleunigt. */
 @keyframes radar-dive {
-  0% { transform: translate(0, 0) scale(1); opacity: 1; animation-timing-function: linear; }
-  10.8% { transform: translate(calc(var(--pan-x) * .104), calc(var(--pan-y) * .104)) scale(1.87); animation-timing-function: linear; }
-  21.6% { transform: translate(calc(var(--pan-x) * .352), calc(var(--pan-y) * .352)) scale(3.5); animation-timing-function: linear; }
-  32.4% { transform: translate(calc(var(--pan-x) * .648), calc(var(--pan-y) * .648)) scale(6.56); opacity: 1; animation-timing-function: linear; }
-  43.2% { transform: translate(calc(var(--pan-x) * .896), calc(var(--pan-y) * .896)) scale(12.3); opacity: .55; animation-timing-function: linear; }
-  54%, 100% { transform: translate(var(--pan-x), var(--pan-y)) scale(23); opacity: 0; }
+  0% { transform: scale(1); opacity: 1; animation-timing-function: linear; }
+  10.8% { transform: scale(1.87); animation-timing-function: linear; }
+  21.6% { transform: scale(3.5); animation-timing-function: linear; }
+  32.4% { transform: scale(6.56); opacity: 1; animation-timing-function: linear; }
+  43.2% { transform: scale(12.3); opacity: .55; animation-timing-function: linear; }
+  54%, 100% { transform: scale(23); opacity: 0; }
 }
+/* Die Detailseite öffnet sich aus dem Treffer heraus; 142 % reichen von jedem Punkt bis in die fernste Ecke. */
 @keyframes radar-arrive {
-  0%, 53% { clip-path: circle(0 at center); transform: scale(.6); }
+  0%, 53% { clip-path: circle(0 at var(--radar-x) var(--radar-y)); transform: scale(.6); }
   74% { transform: scale(1); }
-  100% { clip-path: circle(76% at center); transform: scale(1); }
+  100% { clip-path: circle(142% at var(--radar-x) var(--radar-y)); transform: scale(1); }
 }
-/* Die Ringe wachsen über eine Skalierung; die Verläufe werden dabei nur einmal gezeichnet. */
+/* Die Ringe wachsen über eine Skalierung; die Verläufe werden dabei nur einmal und in kleiner Fläche gezeichnet. */
 @keyframes radar-rings {
-  0%, 36% { transform: scale(.32); }
-  82%, 100% { transform: scale(1.633); }
+  0%, 36% { transform: scale(.8); }
+  82%, 100% { transform: scale(4.08); }
 }
 /* Die Verläufe des Radarflugs einmal vorab zeichnen, damit der Browser sie beim Seitenwechsel nicht erst vorbereiten muss. */
 body[data-home-page]::before {
@@ -67,8 +68,6 @@ body[data-home-page]::before {
   html[data-radar-trip] {
     --radar-x: 28vw;
     --radar-y: 55vh;
-    --pan-x: calc(50vw - var(--radar-x));
-    --pan-y: calc(50vh - var(--radar-y));
     --flight: 800ms;
   }
   html[data-radar-trip] body * { view-transition-name: none !important; }
@@ -83,7 +82,8 @@ body[data-home-page]::before {
     view-transition-name: job-radar;
   }
   html[data-radar-trip]::view-transition {
-    background: radial-gradient(circle, #addfff 0%, #4269d7 12%, #192b71 38%, #0c1638 76%);
+    /* Das Leuchten sitzt auf dem Treffer, nicht in der Bildmitte: sonst entsteht daneben ein zweiter Zielpunkt. */
+    background: radial-gradient(circle at var(--radar-x) var(--radar-y), #addfff 0%, #4269d7 12%, #192b71 38%, #0c1638 76%);
     overflow: hidden;
   }
   html[data-radar-trip]::view-transition-group(job-radar) { animation-duration: var(--flight); z-index: -1; }
@@ -91,16 +91,18 @@ body[data-home-page]::before {
   html[data-radar-trip]::view-transition-old(job-radar),
   html[data-radar-trip]::view-transition-new(job-radar) {
     inset: auto;
-    left: calc(1px - 75vmax + var(--pan-x));
-    top: calc(1px - 75vmax + var(--pan-y));
-    width: 150vmax;
-    height: 150vmax;
+    left: calc(1px - 30vmax);
+    top: calc(1px - 30vmax);
+    width: 60vmax;
+    height: 60vmax;
     max-width: none;
     opacity: 1;
     mix-blend-mode: normal;
     background:
       radial-gradient(circle, transparent 5%, #b4eaff 5.3%, transparent 5.6%, transparent 13%, #80b4ff 13.2%, transparent 13.5%, transparent 28%, #7199ff99 28.2%, transparent 28.5%, transparent 51%, #6b94fa88 51.2%, transparent 51.5%),
       repeating-conic-gradient(from 10deg, #8fafff22 0deg, transparent .3deg 15deg);
+    /* Feste Zeichengröße: ohne diese Angabe zeichnet der Browser die Ringe am Ende der Skalierung neu und stockt dabei spürbar. */
+    will-change: transform;
     animation: radar-rings var(--flight) cubic-bezier(.44, .05, .7, 1) both;
   }
   html[data-radar-trip="out"]::view-transition-new(job-radar) { animation-direction: reverse; }
@@ -113,7 +115,7 @@ body[data-home-page]::before {
   html[data-radar-trip="in"]::view-transition-new(root),
   html[data-radar-trip="out"]::view-transition-old(root) {
     z-index: 1;
-    transform-origin: center;
+    transform-origin: var(--radar-x) var(--radar-y);
     animation: radar-arrive var(--flight) cubic-bezier(.36, .04, .18, 1) both;
   }
   html[data-radar-trip="out"]::view-transition-old(root),

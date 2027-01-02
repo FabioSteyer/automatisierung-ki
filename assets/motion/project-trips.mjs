@@ -47,16 +47,9 @@ function aimAtRadar(transition, phase, entering) {
       // While the detail page is still covering the radar, account for font
       // loading, native history restoration and the chapter's scroll animation.
       const start = performance.now();
-      const chapter = document.querySelector('#projekt-jobklar');
-      let checked = false;
       function followTarget() {
         if (!root.hasAttribute('data-radar-trip')) return;
         const elapsed = performance.now() - start;
-        if (!checked && elapsed >= 160) {
-          checked = true;
-          const link = chapter?.querySelector('.project-deep-link')?.getBoundingClientRect();
-          if (link && (link.top < 0 || link.bottom > innerHeight)) centerDrawing(chapter);
-        }
         measureHit();
         if (elapsed < 290) requestAnimationFrame(followTarget);
       }
@@ -177,8 +170,33 @@ function bringIntoView(selector) {
   if (shift > 0) scrollBy({ top: shift, behavior: 'instant' });
 }
 
-function centerDrawing(chapter) {
-  chapter?.querySelector('.project-illustration')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+// Beim Verlassen der Startseite merkt sich die Seite, wo die Zeichnung im Fenster stand.
+// Beim Rückweg steht sie vom ersten Bild an wieder dort, auch wenn die Startseite beim Laden noch nachrückt
+// (der Kopfbereich klappt ein) oder der Browser seine eigene Position erst später setzt.
+const drawingOf = hash => document.querySelector(hash)?.querySelector('.project-illustration');
+function rememberDrawing(hash) {
+  const drawing = drawingOf(hash);
+  try { if (drawing) sessionStorage.setItem('trip-top' + hash, String(drawing.getBoundingClientRect().top)); } catch { /* ohne Speicher wird beim Rückweg zentriert */ }
+}
+function restoreDrawing(hash) {
+  const drawing = drawingOf(hash);
+  if (!drawing) return;
+  let remembered = NaN;
+  try { remembered = Number.parseFloat(sessionStorage.getItem('trip-top' + hash)); } catch { /* siehe oben */ }
+  if (Number.isFinite(remembered)) scrollBy({ top: drawing.getBoundingClientRect().top - remembered, behavior: 'instant' });
+  else drawing.scrollIntoView({ block: 'center', behavior: 'instant' });
+  // Die Zeichnung bleibt an dieser Stelle, solange der Seitenwechsel läuft; eine eigene Eingabe beendet das sofort.
+  const top = drawing.getBoundingClientRect().top;
+  const start = performance.now();
+  let released = false;
+  const release = () => { released = true; };
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, release, { once: true, passive: true });
+  (function watch() {
+    if (released) return;
+    const drift = drawing.getBoundingClientRect().top - top;
+    if (Math.abs(drift) > .5) scrollBy({ top: drift, behavior: 'instant' });
+    if (performance.now() - start < 700) requestAnimationFrame(watch);
+  })();
 }
 
 function prepareTrip(event, activation) {
@@ -195,7 +213,8 @@ function prepareTrip(event, activation) {
       && activation.navigationType !== 'traverse' && new URL(activation.entry.url).hash !== project.hash) return;
   const root = document.documentElement;
   let releaseSnapshots;
-  if (!entering && event.type === 'pagereveal') centerDrawing(document.querySelector(project.hash));
+  if (entering && event.type === 'pageswap') rememberDrawing(project.hash);
+  if (!entering && event.type === 'pagereveal') restoreDrawing(project.hash);
   const reset = () => {
     releaseSnapshots?.();
     root.removeAttribute('data-project-trip');
